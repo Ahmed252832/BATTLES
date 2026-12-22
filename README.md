@@ -1,6 +1,6 @@
-# The four battles, in 3D
+# The Prophet’s campaigns, in 3D
 
-An interactive 3D website about four battles from early Islamic history: Badr (624), Uhud (625), the Trench / al-Khandaq (627) and Mu'tah (629).
+An interactive 3D website about six campaigns from early Islamic history: Badr (624), Uhud (625), the Trench / al-Khandaq (627), Khaybar (628), Mu'tah (629) and Tabuk (630).
 
 - Step through each battle, or press Play, and watch the armies move over 3D terrain with day, night and weather.
 - Hover over an army to learn who it was, and double-click it to follow it with the camera.
