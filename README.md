@@ -2,7 +2,7 @@
 
 An interactive 3D website about six campaigns from early Islamic history: Badr (624), Uhud (625), the Trench / al-Khandaq (627), Khaybar (628), Mu'tah (629) and Tabuk (630).
 
-- Step through each battle, or press Play, and watch the armies move over 3D terrain with day, night and weather.
+- Start on the home page, pick a campaign, then step through it or press Play, and watch the armies move over 3D terrain with day, night and weather.
 - Hover over an army to learn who it was, and double-click it to follow it with the camera.
 - Press **T** to switch on the tactical view: zones of control, key ground, threats and lines of movement drawn on the ground.
 - Read the fact file for each battle: background, forces and losses, key people, Quran and hadith references, tactics and lessons, and what happened next.

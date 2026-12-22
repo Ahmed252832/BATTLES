@@ -7,41 +7,160 @@
 <meta name="claude:search" content="An interactive 3D history site for six campaigns of the Prophet’s era: Badr, Uhud, al-Khandaq (the Trench), Khaybar, Mu’tah and Tabuk. Visitors step or play through each one as formation stands, cavalry, forts, towns and dust move over lit desert terrain, switch on a tactical view, and read a fact file with background, key people, Quran and hadith references, tactics and aftermath, plus a map and timeline. Like an animated war-game table or museum diorama; no people are depicted.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f3eadb,#14110d);--ink:light-dark(#22180e,#efe5d2);--mute:light-dark(#6b5943,#b3a386);--panel:light-dark(#fbf7ef,#1c1712);--line:light-dark(#ddcfb4,#382f24);--acc:light-dark(#1b7253,#5fc89b);--sea:light-dark(#a9c3cf,#22384a);--land:light-dark(#eadcbf,#2c241a);--opp:light-dark(#a63a28,#e0705a)}
+:root{color-scheme:light dark;--bg:light-dark(#f5efe3,#11130f);--ink:light-dark(#1f1a12,#efe7d6);--mute:light-dark(#6a5c47,#ada189);--panel:light-dark(#fffaf1,#191b16);--line:light-dark(#e2d6bf,#30332a);--acc:light-dark(#0f6b4f,#4cc79a);--acc2:light-dark(#b5532c,#e58a5f);--gold:light-dark(#a87b2f,#d6ad5c);--deep:light-dark(#0e3b2e,#0b241c);--sea:light-dark(#a9c3cf,#22384a);--land:light-dark(#eadcbf,#2a2a20);--opp:light-dark(#a63a28,#e0705a);--chip:light-dark(#efe5d1,#23261f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Source Sans 3',system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:'Reem Kufi','Source Sans 3',sans-serif;line-height:1.05;margin:0;font-weight:700}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 'Source Sans 3',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Reem Kufi','Source Sans 3',sans-serif;line-height:1.08;margin:0;font-weight:700}
+.ar{font-family:'Amiri',serif;font-weight:700}
 button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+a{color:var(--acc)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+.in{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+.pat{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84' viewBox='0 0 84 84'%3E%3Cg fill='none' stroke='%23d6ad5c' stroke-opacity='.2' stroke-width='1.2'%3E%3Crect x='24' y='24' width='36' height='36'/%3E%3Crect x='24' y='24' width='36' height='36' transform='rotate(45 42 42)'/%3E%3Ccircle cx='42' cy='42' r='9'/%3E%3Cpath d='M0 0 17 17M84 0 67 17M0 84 17 67M84 84 67 67M42 0v12M42 84V72M0 42h12M84 42H72'/%3E%3C/g%3E%3C/svg%3E")}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:999px;border:1px solid transparent;font-weight:700;text-decoration:none;background:var(--acc);color:#fff}
+.btn.ghost{background:transparent;border-color:currentColor;color:inherit}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--chip);color:var(--ink)}
+.tag.win{background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc)}.tag.loss{background:color-mix(in srgb,var(--acc2) 18%,transparent);color:var(--acc2)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-
 <style>
-header{padding:18px clamp(16px,3vw,32px) 14px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end;justify-content:space-between}
-h1{font-size:clamp(30px,4vw,46px)}
-.sub{margin:6px 0 0;color:var(--mute);max-width:64ch}
-#tabs{display:flex;flex-wrap:wrap;gap:6px}
-#tabs button{min-height:44px;padding:6px 16px;border:1px solid var(--line);background:var(--panel);border-radius:999px;font-weight:600;display:flex;gap:8px;align-items:baseline}
-#tabs button small{font-weight:400;color:var(--mute);font-size:13px}
-#tabs button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff}
-#tabs button[aria-selected=true] small{color:#ffffffcc}
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:center;gap:14px 22px;min-height:60px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Reem Kufi',sans-serif;font-weight:700;font-size:19px;color:var(--ink);text-decoration:none;background:none;border:0;padding:0}
+.brand svg{width:30px;height:30px;flex:none}
+.nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nav button,.nav a{flex:none;min-height:40px;padding:8px 14px;border-radius:999px;border:0;background:none;font-weight:600;color:var(--mute);text-decoration:none;display:inline-flex;align-items:center}
+.nav button:hover,.nav a:hover{color:var(--ink)}
+.nav [aria-current=page],.nav [aria-current=page]:hover{background:var(--ink);color:var(--bg)}
+@media(max-width:640px){.nav{margin-left:0;width:100%}.top .in{padding-block:6px}}
 </style>
-<header>
-  <div>
-    <h1>The Prophet’s campaigns, in 3D</h1>
-    <p class="sub">Badr, Uhud, the Trench, Khaybar, Mu’tah and Tabuk, rebuilt as living battle maps. Step through each battle, hover over an army to learn who it was, and read the full story below.</p>
+<header class="top">
+  <div class="in">
+    <button class="brand" data-go="home" aria-label="Home"><svg viewBox="-20 -20 40 40" aria-hidden="true"><rect x="-12" y="-12" width="24" height="24" fill="#0f6b4f"/><rect x="-12" y="-12" width="24" height="24" fill="#0f6b4f" transform="rotate(45)"/><rect x="-7" y="-7" width="14" height="14" fill="none" stroke="#d6ad5c" stroke-width="2"/><rect x="-7" y="-7" width="14" height="14" fill="none" stroke="#d6ad5c" stroke-width="2" transform="rotate(45)"/></svg>Campaigns in 3D</button>
+    <nav class="nav" aria-label="Main">
+      <button data-go="home">Home</button>
+      <button data-go="camp">Explore in 3D</button>
+      <button data-go="timeline">Timeline &amp; map</button>
+      <button data-go="about">About &amp; sources</button>
+      <a href="https://github.com/Ahmed252832/BATTLES">GitHub ↗</a>
+    </nav>
   </div>
-  <nav id="tabs" role="tablist" aria-label="Choose a battle"></nav>
 </header>
 
+<div id="v-home">
 <style>
-main{display:grid;grid-template-columns:minmax(0,1fr) 400px;border-block:1px solid var(--line)}
-.stage{position:relative;height:calc(100vh - 128px);min-height:560px;overflow:hidden;background:#cdb995}
+.hero{background:var(--deep);color:#f5efe3;position:relative;overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px 40px;align-items:center;padding-block:clamp(36px,6vw,72px)}
+.hero .ar{font-size:clamp(26px,3vw,36px);color:#d6ad5c;margin:0 0 6px;display:block;text-align:left}
+.hero h1{font-size:clamp(36px,5.2vw,62px);color:#fff}
+.hero p{font-size:18px;max-width:52ch;color:#e8dfcd;margin:16px 0 24px}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap}
+.hero .btn{background:#d6ad5c;color:#1b1307}
+.hero .btn.ghost{background:transparent;color:#f5efe3}
+.hero svg.pano{width:100%;height:auto;display:block;border-radius:18px;box-shadow:0 18px 50px #0007}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.stats div{padding:22px clamp(12px,2vw,24px);border-right:1px solid var(--line)}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font-family:'Reem Kufi',sans-serif;font-size:clamp(28px,3.4vw,42px);line-height:1;color:var(--acc)}
+.stats span{color:var(--mute);font-size:15px}
+.sec{padding:clamp(40px,5vw,64px) 0}
+.sec h2{font-size:clamp(28px,3.4vw,42px)}
+.sec .lead{color:var(--mute);font-size:18px;max-width:70ch;margin:10px 0 28px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:22px}
+.card{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.card:hover,.card:focus-visible{transform:translateY(-3px);box-shadow:0 14px 34px #0002}
+.card:focus-visible{outline:3px solid var(--gold)}
+.card svg{width:100%;height:auto;display:block}
+.card .cb{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.card h3{font-size:26px}
+.card .ar{font-size:21px;color:var(--gold)}
+.card p{margin:0;font-size:15.5px;color:var(--mute)}
+.card .go{margin-top:auto;font-weight:700;color:var(--acc)}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:22px}
+.how div{padding:18px;border-radius:14px;background:var(--chip)}
+.how svg{width:38px;height:38px;color:var(--acc)}
+.how b{display:block;font-size:18px;margin:8px 0 4px}
+.how p{margin:0;font-size:15.5px;color:var(--mute)}
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(2){border-right:0}.stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+</style>
+<section class="hero pat">
+  <div class="in">
+    <div>
+      <span class="ar" lang="ar" dir="rtl">المغازي</span>
+      <h1>The Prophet’s campaigns, in 3D</h1>
+      <p>Walk the ground of Badr, Uhud, the Trench, Khaybar, Mu’tah and Tabuk. Watch each campaign unfold step by step on living 3D battle maps, switch on the tactical view, and read the full story behind every move.</p>
+      <div class="cta"><button class="btn" data-go="badr">Start with Badr →</button><button class="btn ghost" data-go="timeline">See the timeline</button></div>
+    </div>
+    <svg class="pano" viewBox="0 0 1200 560" role="img" aria-label="Illustration of a desert battlefield at dusk with mountains, palms, a fort and formations">
+      <defs>
+        <linearGradient id="hs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#123f33"/><stop offset=".55" stop-color="#7a6b4a"/><stop offset="1" stop-color="#e2a35e"/></linearGradient>
+        <linearGradient id="hd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c58a50"/><stop offset="1" stop-color="#8a5a33"/></linearGradient>
+        <g id="hp"><path d="M0 0 C3-40 -2-80 4-118" stroke="#1b241a" stroke-width="7" fill="none"/><g fill="#1b241a"><path d="M4-118c-30-6-52 6-66 26 22-12 44-16 66-20z"/><path d="M4-118c30-8 54 2 70 22-24-10-46-14-70-16z"/><path d="M4-118c-14-22-38-32-60-30 22 8 40 18 54 34z"/><path d="M4-118c12-24 34-36 58-36-20 10-36 22-50 40z"/><path d="M4-118c-4-26 4-44 20-56-8 18-10 36-12 58z"/></g></g>
+        <g id="hf"><rect x="-8" y="-60" width="16" height="60" fill="#3a2a20"/></g>
+      </defs>
+      <rect width="1200" height="560" fill="url(#hs)"/>
+      <g fill="#fff"><circle cx="120" cy="70" r="1.6"/><circle cx="260" cy="40" r="1.2"/><circle cx="420" cy="90" r="1.4"/><circle cx="560" cy="30" r="1"/><circle cx="700" cy="60" r="1.5"/><circle cx="1080" cy="50" r="1.3"/><circle cx="980" cy="110" r="1"/><circle cx="330" cy="140" r="1"/></g>
+      <path d="M880 92a44 44 0 1 0 30 76 36 36 0 1 1-30-76z" fill="#f3dfae"/>
+      <path d="M0 330 C120 250 200 270 300 230 C380 200 430 150 520 170 C620 192 660 250 760 240 C860 230 920 180 1010 200 C1090 218 1150 260 1200 250 V560 H0Z" fill="#6b3f2c"/>
+      <path d="M0 360 C140 320 260 340 380 318 C520 292 600 330 720 320 C860 306 980 280 1200 310 V560 H0Z" fill="#8f5a3a" opacity=".9"/>
+      <g transform="translate(820 300)"><path d="M-70 0 L-60 -40 H60 L70 0Z" fill="#4a3526"/><rect x="-55" y="-90" width="110" height="52" fill="#5a4030"/><g fill="#5a4030"><rect x="-70" y="-110" width="26" height="72"/><rect x="44" y="-110" width="26" height="72"/><rect x="-14" y="-130" width="28" height="92"/></g><g fill="#3a2a20"><rect x="-66" y="-118" width="6" height="8"/><rect x="-54" y="-118" width="6" height="8"/><rect x="48" y="-118" width="6" height="8"/><rect x="60" y="-118" width="6" height="8"/><rect x="-10" y="-138" width="6" height="8"/><rect x="4" y="-138" width="6" height="8"/><rect x="-8" y="-66" width="16" height="28"/></g></g>
+      <path d="M0 410 C160 380 300 396 460 384 C640 370 760 400 920 392 C1040 386 1120 372 1200 378 V560 H0Z" fill="url(#hd)"/>
+      <use href="#hp" transform="translate(90 420) scale(1.1)"/><use href="#hp" transform="translate(150 430) scale(.85)"/><use href="#hp" transform="translate(1090 416) scale(1.2)"/><use href="#hp" transform="translate(1030 432) scale(.8)"/><use href="#hp" transform="translate(1150 440) scale(.7)"/>
+      <g transform="translate(300 470)" fill="#0f6b4f">
+        <g id="hrow"><rect x="0" y="0" width="18" height="12" rx="2"/><rect x="24" y="0" width="18" height="12" rx="2"/><rect x="48" y="0" width="18" height="12" rx="2"/><rect x="72" y="0" width="18" height="12" rx="2"/><rect x="96" y="0" width="18" height="12" rx="2"/><rect x="120" y="0" width="18" height="12" rx="2"/><rect x="144" y="0" width="18" height="12" rx="2"/><rect x="168" y="0" width="18" height="12" rx="2"/></g>
+        <use href="#hrow" y="18"/><use href="#hrow" y="36" fill="#0c5a42"/>
+        <path d="M90-6V-54" stroke="#3a2a20" stroke-width="3"/><path d="M90-54h30l-6 9 6 9H90z" fill="#f5efe3"/>
+      </g>
+      <g transform="translate(600 452)" fill="#a8342a">
+        <use href="#hrow"/><use href="#hrow" y="18"/><use href="#hrow" y="36" x="-12"/>
+        <path d="M60-6V-46" stroke="#3a2a20" stroke-width="3"/><path d="M60-46h26l-5 8 5 8H60z" fill="#a8342a"/>
+      </g>
+      <path d="M496 486 C530 470 560 470 590 476" stroke="#d6ad5c" stroke-width="4" fill="none" stroke-dasharray="10 8"/><path d="M590 476l-12-8 2 12z" fill="#d6ad5c"/>
+    </svg>
+  </div>
+</section>
+<div class="in"><div class="stats"><div><b>6</b><span>campaigns, 624–630 CE</span></div><div><b>10</b><span>years from the Hijrah to the Prophet’s death</span></div><div><b>30,000</b><span>men in the largest army, at Tabuk</span></div><div><b>~1,000 km</b><span>from Medina to Mu’tah</span></div></div></div>
+<section class="sec"><div class="in">
+  <h2>Choose a campaign</h2>
+  <p class="lead">Each one opens as a 3D battle map you can orbit, play step by step and read in depth. They are listed in the order they happened.</p>
+  <div class="cards" id="cards"></div>
+</div></section>
+<section class="sec" style="padding-top:0"><div class="in">
+  <h2>How to explore</h2>
+  <p class="lead">Every campaign page works the same way.</p>
+  <div class="how">
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></svg><b>Play the steps</b><p>Press Play or use the arrow keys. Armies move, the light changes, and the story updates at each step.</p></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg><b>Tactical view</b><p>Press T to draw zones of control, key ground, threats and lines of movement onto the terrain.</p></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><b>Follow an army</b><p>Hover over any army to learn who it was, and double-click to follow it with the camera.</p></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 9h8M8 13h6"/></svg><b>Read the fact file</b><p>Background, forces and losses, key people, Quran and hadith references, tactics and aftermath.</p></div>
+  </div>
+</div></section>
+</div>
+
+<div id="v-camp" hidden>
+<style>
+.chead{background:var(--deep);color:#f5efe3}
+.chead .in{padding-block:18px 16px;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:end;justify-content:space-between}
+.crumb{font-size:14px;color:#cfc4ad;margin-bottom:4px}
+.crumb button{all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.chead h1{font-size:clamp(30px,4vw,46px);color:#fff;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline}
+.chead h1 .ar{font-size:.7em;color:#d6ad5c}
+.chead .sub{color:#e0d6c2;font-size:15.5px;margin-top:6px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.chead .tag{background:#ffffff1f;color:#fff}
+#tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+#tabs button{flex:none;min-height:42px;padding:6px 14px;border:1px solid #ffffff40;background:transparent;color:#f5efe3;border-radius:999px;font-weight:600;display:flex;gap:7px;align-items:baseline}
+#tabs button small{font-weight:400;opacity:.7;font-size:12.5px}
+#tabs button[aria-selected=true]{background:#d6ad5c;border-color:#d6ad5c;color:#1b1307}
+main{display:grid;grid-template-columns:minmax(0,1fr) 410px;border-bottom:1px solid var(--line)}
+.stage{position:relative;height:max(500px,calc(100vh - 290px));overflow:hidden;background:#cdb995}
 #c{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
 #c:active{cursor:grabbing}
 #labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -52,57 +171,71 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 400px;border-block:1px sol
 .lb.pl::after{content:"";position:absolute;left:50%;top:100%;width:1.5px;height:12px;background:#fff8eac0}
 .lb.bn{background:#f7f1e3;color:#17110a}
 .lb.bn::before{background:#fff;box-shadow:0 0 0 2px #1f8a62}
-#cap{position:absolute;left:16px;top:14px;max-width:min(560px,72%);color:#fff;text-shadow:0 1px 10px #000a,0 0 2px #0008;pointer-events:none}
+.lb.tc{background:#f2b632;color:#1b1207;font-size:12.5px}
+.lb.tc::before{background:var(--c);border-radius:2px;box-shadow:0 0 0 2px #1b120755}
+#cap{position:absolute;left:16px;top:14px;max-width:min(560px,66%);color:#fff;text-shadow:0 1px 10px #000a,0 0 2px #0008;pointer-events:none}
 #cap .k{font-size:13.5px;font-weight:600;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 #cap .k i{font-style:normal;background:#0006;border:1px solid #ffffff55;border-radius:999px;padding:1px 10px;text-shadow:none}
 #cap h2{font-size:clamp(22px,2.6vw,32px);margin-top:6px;color:#fff}
 #compass{position:absolute;right:14px;top:14px;width:56px;height:56px;pointer-events:none;filter:drop-shadow(0 1px 4px #0007)}
-.hud{position:absolute;left:12px;bottom:14px;font-size:13px;background:#120e0ab8;color:#f3eadb;padding:5px 10px;border-radius:6px;pointer-events:none}
-#prog{position:absolute;left:0;bottom:0;height:4px;background:#5fc89b;width:0}
+.sbtn{position:absolute;right:20px;top:80px;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff70;background:#120e0ab8;color:#fff;font-size:19px}
+#prog{position:absolute;left:0;bottom:0;height:4px;background:#d6ad5c;width:0}
 #tip{position:absolute;left:0;top:0;max-width:300px;background:#120e0af2;color:#efe6d6;padding:10px 13px;border-radius:10px;font-size:14px;line-height:1.45;pointer-events:none;opacity:0;transition:opacity .15s;border-top:3px solid var(--c,#999);z-index:3}
 #tip b{display:block;font-size:15px;margin-bottom:3px;color:#fff}
 #loading{position:absolute;inset:0;display:grid;place-items:center;font-size:17px;color:#3a2c1a;background:#cdb995;z-index:4}
-.panel{background:var(--panel);padding:20px clamp(16px,2vw,24px);display:flex;flex-direction:column;gap:16px;overflow:auto;max-height:calc(100vh - 128px);border-left:1px solid var(--line)}
-.when{font-weight:700;color:var(--acc)}
-.where{color:var(--mute);font-size:15px}
+#mini{position:absolute;right:14px;bottom:14px;width:176px;height:176px;border-radius:12px;border:2px solid #ffffffc0;box-shadow:0 2px 14px #0008;cursor:crosshair;background:#a89070}
+#follow{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:#120e0ae0;color:#fff;padding:6px 8px 6px 14px;border-radius:999px;font-size:14px;display:flex;gap:8px;align-items:center}
+#follow button{border:0;border-radius:999px;padding:4px 12px;background:#5fc89b;color:#0c2a1e;font-weight:700;min-height:32px}
+#tlegend{position:absolute;left:12px;bottom:84px;display:none;gap:6px 14px;flex-wrap:wrap;font-size:12.5px;color:#fff;background:#120e0ac8;padding:7px 11px;border-radius:8px;max-width:calc(100% - 220px)}
+#tlegend span{display:inline-flex;align-items:center;gap:6px}
+#tlegend i{width:14px;height:10px;border-radius:2px;display:inline-block}
+.dock{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px;background:#120e0ad8;backdrop-filter:blur(6px);color:#fff;box-shadow:0 6px 24px #0006}
+.dock button{width:44px;height:44px;border-radius:50%;border:0;background:#ffffff1a;color:#fff;font-size:16px;display:grid;place-items:center}
+.dock button:disabled{opacity:.35;cursor:default}
+.dock #play{width:56px;height:56px;background:#d6ad5c;color:#1b1307;font-size:19px}
+.dock #dockS{font-size:13.5px;font-weight:700;padding:0 10px;white-space:nowrap}
+.panel{background:var(--panel);padding:20px clamp(16px,2vw,24px);display:flex;flex-direction:column;gap:16px;overflow:auto;max-height:max(500px,calc(100vh - 290px));border-left:1px solid var(--line)}
 .br{display:grid;grid-template-columns:6.8em minmax(0,1fr) minmax(0,max-content);gap:10px;align-items:center;font-size:14px;margin-top:6px}
 .tr{height:10px;background:var(--line);border-radius:5px;overflow:hidden}
 .tr i{display:block;height:100%;border-radius:5px}
 .tr i.unk{background-image:repeating-linear-gradient(135deg,#ffffff55 0 4px,transparent 4px 9px)!important}
-.phase{border-top:1px solid var(--line);padding-top:14px}
-.step{font-size:13px;color:var(--mute);font-weight:600}
-#pt{font-size:26px;margin:4px 0 8px}
-#pn{margin:0;font-size:16.5px}
-.why{margin-top:12px;padding:10px 12px;border-radius:8px;background:color-mix(in srgb,var(--acc) 12%,transparent);font-size:15px}
+.now{border-radius:14px;padding:16px;background:var(--bg);border:1px solid var(--line)}
+.step{font-size:13px;color:var(--gold);font-weight:700}
+#pt{font-size:25px;margin:4px 0 8px}
+#pn{margin:0;font-size:16px}
+.why{margin-top:12px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--acc) 12%,transparent);font-size:15px}
 .why b{color:var(--acc)}
-.ctrl{display:flex;gap:8px}
-.ctrl button{flex:1;min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:700}
-.ctrl #play{background:var(--acc);color:#fff;border-color:var(--acc)}
-.ctrl button:disabled{opacity:.4;cursor:default}
-#dots{display:flex;gap:6px;flex-wrap:wrap}
-#dots button{width:44px;height:32px;border-radius:6px;border:1px solid var(--line);background:var(--bg);font-size:13px;font-weight:700}
-#dots button[aria-current=step]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.opts{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
-.opts label{display:flex;gap:6px;align-items:center;min-height:32px;cursor:pointer}
-.opts input{width:18px;height:18px;accent-color:var(--acc)}
-#mini{position:absolute;right:14px;bottom:14px;width:176px;height:176px;border-radius:10px;border:2px solid #ffffffc0;box-shadow:0 2px 14px #0008;cursor:crosshair;background:#a89070}
-.sbtn{position:absolute;right:20px;top:80px;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff70;background:#120e0ab8;color:#fff;font-size:19px}
-#follow{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:#120e0ae0;color:#fff;padding:6px 8px 6px 14px;border-radius:999px;font-size:14px;display:flex;gap:8px;align-items:center}
-#follow[hidden]{display:none}
-#follow button{border:0;border-radius:999px;padding:4px 12px;background:#5fc89b;color:#0c2a1e;font-weight:700;min-height:32px}
-#tlegend{position:absolute;left:12px;bottom:50px;display:none;gap:6px 14px;flex-wrap:wrap;font-size:12.5px;color:#fff;background:#120e0ac8;padding:7px 11px;border-radius:8px;max-width:calc(100% - 220px)}
-#tlegend span{display:inline-flex;align-items:center;gap:6px}
-#tlegend i{width:14px;height:10px;border-radius:2px;display:inline-block}
-.lb.tc{background:#f2b632;color:#1b1207;font-size:12.5px}
-.lb.tc::before{background:var(--c);border-radius:2px;box-shadow:0 0 0 2px #1b120755}
-.tac{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 12px;font-size:14.5px;margin:12px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:8px}
+.tac{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 12px;font-size:14.5px;margin:12px 0 0;padding:10px 12px;border:1px dashed var(--line);border-radius:10px}
 .tac dt{font-weight:700;color:var(--mute)}.tac dd{margin:0}
-.tx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px 26px}
-.tx div{font-size:15.5px}.tx b{display:block;font-size:17px;margin:2px 0 3px}.tx i{font-style:normal;font-size:12.5px;font-weight:700;color:var(--acc)}
-.opts select{font:inherit;min-height:32px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-left:6px}
-@media(max-width:600px){#mini{width:118px;height:118px}#tlegend{max-width:calc(100% - 150px)}}
-@media(max-width:980px){main{grid-template-columns:minmax(0,1fr)}.stage{height:64vh;min-height:400px}.panel{max-height:none;border-left:0;border-top:1px solid var(--line)}#cap{max-width:calc(100% - 90px)}}
+.ph3{font-size:15px;font-family:'Source Sans 3',sans-serif;color:var(--mute);text-transform:none;font-weight:700}
+#dots{list-style:none;margin:0;padding:0;display:grid;gap:4px;counter-reset:s}
+#dots button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:center;padding:7px 8px;border-radius:10px;font-size:15px}
+#dots button:hover{background:var(--chip)}
+#dots button:focus-visible{outline:3px solid var(--gold)}
+#dots span{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);font-size:13px;font-weight:700;color:var(--mute)}
+#dots .done span{background:var(--acc);border-color:var(--acc);color:#fff}
+#dots [aria-current=step]{background:var(--chip);font-weight:700}
+#dots [aria-current=step] span{border-color:var(--gold);background:var(--gold);color:#1b1307}
+details.set{border-top:1px solid var(--line);padding-top:12px}
+details.set summary{cursor:pointer;font-weight:700;min-height:32px}
+.opts{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:14.5px;color:var(--mute);margin-top:8px}
+.opts label{display:flex;gap:6px;align-items:center;min-height:34px;cursor:pointer}
+.opts input{width:18px;height:18px;accent-color:var(--acc)}
+.opts select{font:inherit;min-height:34px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-left:6px}
+.help{font-size:13.5px;color:var(--mute);margin:8px 0 0}
+@media(max-width:980px){main{grid-template-columns:minmax(0,1fr)}.stage{height:66vh;min-height:420px}.panel{max-height:none;border-left:0;border-top:1px solid var(--line)}#cap{max-width:calc(100% - 90px)}}
+@media(max-width:600px){#mini{width:112px;height:112px;bottom:84px}.dock{left:12px;transform:none}#tlegend{max-width:calc(100% - 24px);bottom:150px}}
 </style>
+<section class="chead pat">
+  <div class="in">
+    <div>
+      <div class="crumb"><button data-go="home">Home</button> / Campaigns</div>
+      <h1><span id="cT"></span><span class="ar" lang="ar" dir="rtl" id="cAr"></span></h1>
+      <div class="sub"><span class="tag" id="cO"></span><span id="cD"></span></div>
+    </div>
+    <nav id="tabs" role="tablist" aria-label="Choose a campaign"></nav>
+  </div>
+</section>
 <main>
   <section class="stage" id="stage" aria-label="3D battlefield">
     <canvas id="c"></canvas>
@@ -110,116 +243,178 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 400px;border-block:1px sol
     <div id="cap"><div class="k"><span id="capS"></span><i id="capT"></i></div><h2 id="capH"></h2></div>
     <svg id="compass" viewBox="-30 -30 60 60" aria-hidden="true"><g id="cmp"><circle r="26" fill="#120e0ab0" stroke="#ffffff70"/><path d="M0-21 6 0H-6Z" fill="#e8553f"/><path d="M0 21 6 0H-6Z" fill="#f3eadb"/><text y="-9" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" dy="-14">N</text></g></svg>
     <div id="tip"></div>
-    <div class="hud">Drag to orbit · scroll to zoom · hover an army, double-click to follow · T for tactical view</div>
     <canvas id="mini" aria-label="Mini-map: click to move the camera there"></canvas>
     <button id="fs" class="sbtn" aria-label="Full screen" title="Full screen">⛶</button>
     <div id="follow" hidden>Following <b id="followN"></b> <button id="followX">Stop</button></div>
     <div id="tlegend"><span><i style="background:#1f9a6a"></i>Muslim area of control</span><span><i style="background:#d23b2a"></i>Opponents</span><span><i style="background:#f2b632"></i>Key ground</span><span><i style="background:repeating-linear-gradient(90deg,#fff 0 4px,transparent 4px 7px)"></i>Threat or lost cover</span><span>Grid: 10 units</span></div>
+    <div class="dock"><button id="prev" aria-label="Previous step">◀</button><button id="play" aria-label="Play">▶</button><button id="next" aria-label="Next step">▶▶</button><span id="dockS"></span></div>
     <div id="prog"></div>
     <div id="loading">Preparing the battlefield…</div>
   </section>
   <aside class="panel">
     <div id="meta"></div>
-    <div class="phase" aria-live="polite">
+    <div class="now" aria-live="polite">
       <div class="step" id="stepn"></div>
       <h2 id="pt"></h2>
       <p id="pn"></p>
       <div class="why"><b>Why it matters.</b> <span id="pw"></span></div>
       <dl class="tac" id="tacb"></dl>
     </div>
-    <div class="ctrl">
-      <button id="prev" aria-label="Previous step">◀ Back</button>
-      <button id="play">▶ Play</button>
-      <button id="next" aria-label="Next step">Next ▶</button>
-    </div>
-    <div id="dots" aria-label="Steps"></div>
-    <div class="opts">
-      <label><input type="checkbox" id="lab" checked> Labels</label>
-      <label><input type="checkbox" id="cam" checked> Guided camera</label>
-      <label><input type="checkbox" id="fxo" checked> Weather and dust</label>
-      <label><input type="checkbox" id="tac"> Tactical view (T)</label>
-      <label>Speed <select id="spd"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
-    </div>
+    <div><h3 class="ph3">Steps</h3><ol id="dots" aria-label="Steps"></ol></div>
+    <details class="set" open>
+      <summary>View settings</summary>
+      <div class="opts">
+        <label><input type="checkbox" id="lab" checked> Labels</label>
+        <label><input type="checkbox" id="cam" checked> Guided camera</label>
+        <label><input type="checkbox" id="fxo" checked> Weather and dust</label>
+        <label><input type="checkbox" id="tac"> Tactical view (T)</label>
+        <label>Speed <select id="spd"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
+      </div>
+      <p class="help">Drag to orbit, scroll or pinch to zoom. Hover over an army to see who it was and double-click to follow it. Click a place label to read about it. Arrow keys change step; Esc stops following.</p>
+    </details>
   </aside>
 </main>
-
 <style>
-.file{padding:44px clamp(16px,3vw,32px);background:var(--panel);border-bottom:1px solid var(--line)}
-.in{max-width:1240px;margin:0 auto}
-.file h2,.ww h2{font-size:clamp(30px,3.6vw,44px)}
-.fsub{color:var(--mute);margin:10px 0 28px;max-width:72ch;font-size:17.5px}
+.file{padding:clamp(36px,5vw,56px) 0}
+.file h2{font-size:clamp(28px,3.4vw,42px)}
+.fsub{color:var(--mute);margin:10px 0 18px;max-width:72ch;font-size:18px}
+.fnav{position:sticky;top:60px;z-index:5;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 0;margin-bottom:22px;background:var(--bg);border-bottom:1px solid var(--line)}
+.fnav button{flex:none;min-height:38px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-weight:600;font-size:14.5px}
 .fgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:10px 60px}
-.file h3{font-size:22px;margin:30px 0 12px;color:var(--acc)}
+.file h3{font-size:23px;margin:34px 0 12px;color:var(--acc);display:flex;align-items:center;gap:10px}
+.file h3::before{content:"";width:12px;height:12px;background:var(--gold);transform:rotate(45deg);flex:none}
 .fgrid>div>h3:first-child{margin-top:0}
 .file p,.file li{font-size:16.5px;max-width:68ch;margin:0 0 12px}
 .file ul{padding-left:20px;margin:0}
 .pp{display:grid;gap:12px}
-.pp div{padding-left:12px;border-left:4px solid var(--c)}
+.pp div{padding:2px 0 2px 12px;border-left:4px solid var(--c)}
 .pp b{display:block}
 .pp span{font-size:15px;color:var(--mute)}
 table.st{width:100%;border-collapse:collapse;font-size:15.5px}
-.st th,.st td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.st th,.st td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .st th{font-size:13px;color:var(--mute);font-weight:600}
 .st td:first-child{font-weight:600}
-.qq div{margin-bottom:14px}
-.qq b{color:var(--acc);display:block;font-size:14px}
+.qq div{margin-bottom:14px;padding:12px 14px;border-radius:12px;background:var(--chip)}
+.qq b{color:var(--gold);display:block;font-size:14px}
+.tx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.tx div{font-size:15.5px;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--panel)}
+.tx b{display:block;font-size:17px;margin:2px 0 3px}.tx i{font-style:normal;font-size:12.5px;font-weight:700;color:var(--acc)}
+.cnav{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:44px}
+.cnav button{all:unset;box-sizing:border-box;cursor:pointer;padding:18px 20px;border-radius:14px;border:1px solid var(--line);background:var(--panel)}
+.cnav button:hover{border-color:var(--acc)}
+.cnav button:focus-visible{outline:3px solid var(--gold)}
+.cnav small{display:block;color:var(--mute);font-size:13.5px}
+.cnav b{font-family:'Reem Kufi',sans-serif;font-size:22px}
+.cnav .nx{text-align:right}
 @media(max-width:860px){.fgrid{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="file">
-  <div class="in">
-    <h2 id="fT"></h2>
-    <p class="fsub" id="fS"></p>
-    <div class="fgrid">
-      <div>
-        <h3>Why it happened</h3><div id="fBg"></div>
-        <h3>What happened next</h3><ul id="fAf"></ul>
-        <h3>Did you know?</h3><ul id="fDk"></ul>
-        <h3>Tactics and lessons</h3><div class="tx" id="fTx"></div>
-      </div>
-      <div>
-        <h3>Forces and losses</h3><table class="st" id="fSt"></table>
-        <h3>Key people</h3><div class="pp" id="fPp"></div>
-        <h3 id="fQh">In the Quran</h3><div class="qq" id="fQ"></div>
-      </div>
+<section class="file"><div class="in">
+  <h2 id="fT"></h2>
+  <p class="fsub" id="fS"></p>
+  <nav class="fnav" aria-label="Fact file sections"><button data-s="s-bg">Background</button><button data-s="s-st">Forces</button><button data-s="s-pp">People</button><button data-s="s-q">Quran &amp; hadith</button><button data-s="s-tx">Tactics</button><button data-s="s-af">Aftermath</button><button data-s="s-dk">Did you know?</button></nav>
+  <div class="fgrid">
+    <div>
+      <h3 id="s-bg">Why it happened</h3><div id="fBg"></div>
+      <h3 id="s-af">What happened next</h3><ul id="fAf"></ul>
+      <h3 id="s-dk">Did you know?</h3><ul id="fDk"></ul>
+    </div>
+    <div>
+      <h3 id="s-st">Forces and losses</h3><table class="st" id="fSt"></table>
+      <h3 id="s-pp">Key people</h3><div class="pp" id="fPp"></div>
+      <h3 id="s-q"><span id="fQh">In the Quran</span></h3><div class="qq" id="fQ"></div>
     </div>
   </div>
-</section>
+  <h3 id="s-tx">Tactics and lessons</h3><div class="tx" id="fTx"></div>
+  <nav class="cnav" id="cnav" aria-label="Other campaigns"></nav>
+</div></section>
+</div>
 
+<div id="v-timeline" hidden>
 <style>
-.ww{padding:44px clamp(16px,3vw,32px) 24px}
-.ww .lead{color:var(--mute);margin:10px 0 0;max-width:72ch;font-size:17px}
-.wwg{display:grid;grid-template-columns:minmax(0,410px) minmax(0,1fr);gap:28px 56px;align-items:start;margin-top:24px}
-#map{width:100%;height:auto;display:block;border-radius:12px;background:var(--sea)}
+.wwg{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:28px 56px;align-items:start}
+#map{width:100%;height:auto;display:block;border-radius:16px;background:var(--sea);box-shadow:0 10px 30px #0002}
 #map text{font-family:'Source Sans 3',sans-serif}
 #map .bt{cursor:pointer}
 .tl{list-style:none;margin:0;padding:0;position:relative}
 .tl::before{content:"";position:absolute;left:67px;top:8px;bottom:8px;width:2px;background:var(--line)}
-.tl li{display:grid;grid-template-columns:48px 20px minmax(0,1fr);gap:0 10px;align-items:start;padding:8px 0}
+.tl li{display:grid;grid-template-columns:48px 20px minmax(0,1fr);gap:0 10px;align-items:start;padding:10px 0}
 .tl .y{font-weight:700;color:var(--mute);text-align:right;font-size:15px}
 .tl .d{width:12px;height:12px;border-radius:50%;background:var(--mute);margin:6px 0 0 4px;position:relative;z-index:1}
-.tl .b .d{background:var(--acc);width:18px;height:18px;margin:3px 0 0 1px;box-shadow:0 0 0 4px var(--bg)}
-.tl button{all:unset;cursor:pointer;font-weight:700;color:var(--acc);font-size:18px;text-decoration:underline;text-underline-offset:3px}
-.tl button:focus-visible{outline:3px solid var(--acc)}
+.tl .b .d{background:var(--gold);width:18px;height:18px;margin:3px 0 0 1px;box-shadow:0 0 0 4px var(--bg);border-radius:3px;transform:rotate(45deg)}
+.tl button{all:unset;cursor:pointer;font-weight:700;color:var(--acc);font-size:19px;font-family:'Reem Kufi',sans-serif}
+.tl button:hover{text-decoration:underline}
+.tl button:focus-visible{outline:3px solid var(--gold)}
 .tl strong{font-size:17px}
-.tl p{margin:2px 0 0;font-size:15px;color:var(--mute)}
+.tl p{margin:2px 0 0;font-size:15.5px;color:var(--mute)}
 @media(max-width:860px){.wwg{grid-template-columns:minmax(0,1fr)}}
-footer{padding:20px clamp(16px,3vw,32px) 44px}
-footer p{margin:0 auto 10px;max-width:1240px;color:var(--mute);font-size:15px}
 </style>
-<section class="ww">
-  <div class="in">
-    <h2>Where and when</h2>
-    <p class="lead">All six campaigns fall within the ten years between the Hijrah and the Prophet’s death. Three were fought around Medina, Khaybar lies to its north, and Mu’tah and Tabuk took the Muslims to the Byzantine frontier.</p>
-    <div class="wwg">
-      <svg id="map" role="img" aria-label="Schematic map of western Arabia and southern Syria with the six campaign sites"></svg>
-      <ol class="tl" id="tl"></ol>
-    </div>
+<section class="chead pat"><div class="in" style="padding-block:34px"><div><div class="crumb"><button data-go="home">Home</button> / Timeline</div><h1>Timeline &amp; map</h1><div class="sub">From the Hijrah in 622 to the Prophet’s death in 632</div></div></div></section>
+<section class="sec"><div class="in">
+  <p class="lead">All six campaigns fall within the ten years between the Hijrah and the Prophet’s death. Three were fought around Medina, Khaybar lies to its north, and Mu’tah and Tabuk took the Muslims to the Byzantine frontier. Select a campaign on the map or the timeline to open it in 3D.</p>
+  <div class="wwg">
+    <svg id="map" role="img" aria-label="Schematic map of western Arabia and southern Syria with the six campaign sites"></svg>
+    <ol class="tl" id="tl"></ol>
   </div>
-</section>
-<footer>
-  <p><b>How the scenes were made.</b> Positions and movements are simplified reconstructions from the traditional sira and maghazi accounts (Ibn Ishaq, al-Waqidi, Ibn Sa‘d) and the hadith collections. Terrain is schematic and not to scale; troop numbers are approximate, and the sources sometimes disagree. One stand is roughly 10 fighters, except the Byzantine army at Mu’tah and the defenders of Khaybar, which are drawn at a symbolic size, and Tabuk, where one stand is about 100 men. Al-Hijr is shown beside Tabuk, though it lies about 300 km to the south.</p>
-  <p><b>No people are shown.</b> Out of respect, the Prophet (ﷺ), his companions and every other fighter appear only as formation stands, flags and labels.</p>
-</footer>
+</div></section>
+</div>
+
+<div id="v-about" hidden>
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px 56px}
+.about h2{font-size:28px;margin:30px 0 10px}
+.about>div>h2:first-child{margin-top:0}
+.about p,.about li{font-size:16.5px;max-width:68ch}
+.src{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.src li{padding:12px 14px;border-radius:12px;background:var(--chip);margin:0}
+.src b{display:block}
+.src span{color:var(--mute);font-size:15px}
+.keys{width:100%;border-collapse:collapse;font-size:15.5px}
+.keys td{padding:8px 0;border-bottom:1px solid var(--line)}
+.keys kbd{font:700 13px 'Source Sans 3',sans-serif;padding:2px 8px;border-radius:6px;border:1px solid var(--line);background:var(--panel)}
+@media(max-width:860px){.about{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="chead pat"><div class="in" style="padding-block:34px"><div><div class="crumb"><button data-go="home">Home</button> / About</div><h1>About &amp; sources</h1><div class="sub">How the scenes were made, and where the story comes from</div></div></div></section>
+<section class="sec"><div class="in about">
+  <div>
+    <h2>What this is</h2>
+    <p>An interactive history of six campaigns from the life of the Prophet Muhammad (ﷺ): Badr, Uhud, the Trench, Khaybar, Mu’tah and Tabuk. Each is rebuilt as a 3D battle map with its terrain, towns, water and armies, told in steps, with a tactical view and a fact file.</p>
+    <h2>No people are shown</h2>
+    <p>Out of respect, the Prophet (ﷺ), his companions and every other fighter appear only as formation stands, flags and labels. Animals, buildings and landscape are shown; people are not.</p>
+    <h2>How the scenes were made</h2>
+    <p>Positions and movements are simplified reconstructions from the traditional accounts. Terrain is schematic and not to scale, and troop numbers are approximate; where the sources disagree, the text says so. One stand is roughly 10 fighters, except at Tabuk, where one stand is about 100, and the Byzantine army at Mu’tah and the defenders of Khaybar, which are drawn at a symbolic size. Al-Hijr is shown beside Tabuk, though it lies about 300 km to the south.</p>
+    <p>The tactical zones explain the traditional accounts; their sizes and distances are illustrative. Where a detail comes from Quran commentary (tafsir) instead of the Quran itself, the label says so.</p>
+    <h2>Keyboard</h2>
+    <table class="keys"><tbody><tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Previous or next step</td></tr><tr><td><kbd>T</kbd></td><td>Tactical view on or off</td></tr><tr><td><kbd>Esc</kbd></td><td>Stop following an army</td></tr><tr><td>Double-click</td><td>Follow an army</td></tr></tbody></table>
+  </div>
+  <div>
+    <h2>Main sources</h2>
+    <ul class="src">
+      <li><b>The Quran</b><span>Especially Al-Imran, Al-Anfal, Al-Ahzab, Al-Fath and At-Tawbah.</span></li>
+      <li><b>Sahih al-Bukhari and Sahih Muslim</b><span>Hadith reports on the campaigns and the people in them.</span></li>
+      <li><b>Ibn Ishaq, Sirat Rasul Allah</b><span>The earliest full biography, as edited by Ibn Hisham.</span></li>
+      <li><b>Al-Waqidi, Kitab al-Maghazi</b><span>A detailed history of the campaigns, with numbers and places.</span></li>
+      <li><b>Ibn Sa‘d, al-Tabaqat al-Kabir</b><span>Biographies of the companions and campaign lists.</span></li>
+      <li><b>Al-Tabari, Tarikh al-Rusul wa al-Muluk</b><span>The great early history that gathers many of these reports.</span></li>
+      <li><b>Theophanes the Confessor, Chronographia</b><span>A Byzantine chronicle of the early 9th century that records Mu’tah.</span></li>
+    </ul>
+    <h2>Built with</h2>
+    <p>3D rendering by <a href="https://threejs.org">three.js</a>. The code is open on <a href="https://github.com/Ahmed252832/BATTLES">GitHub</a>.</p>
+  </div>
+</div></section>
+</div>
+
+<style>
+.foot{background:var(--deep);color:#d9cfbb;padding:30px 0}
+.foot .in{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between;align-items:center}
+.foot b{font-family:'Reem Kufi',sans-serif;color:#fff;font-size:18px}
+.foot a,.foot button{color:#d6ad5c;background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;font-size:15px}
+.foot nav{display:flex;gap:16px;flex-wrap:wrap}
+.foot p{margin:4px 0 0;font-size:14.5px;max-width:60ch}
+</style>
+<footer class="foot pat"><div class="in">
+  <div><b>Campaigns in 3D</b><p>An interactive history of the Prophet’s campaigns. Reconstructions are simplified; see About &amp; sources.</p></div>
+  <nav aria-label="Footer"><button data-go="home">Home</button><button data-go="timeline">Timeline &amp; map</button><button data-go="about">About &amp; sources</button><a href="https://github.com/Ahmed252832/BATTLES">GitHub</a></nav>
+</div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
@@ -697,17 +892,19 @@ const TL=[
 /* ====================== UI ====================== */
 const bar=(lab,v,c,txt)=>`<div class="br"><span>${lab}</span><div class="tr"><i class="${v==null?"unk":""}" style="width:${v==null?100:Math.max(3,v/10000*100)}%;background:${c}"></i></div><b>${txt}</b></div>`;
 const bars=f=>bar("Muslims",f.m,COL.m,"~"+f.m.toLocaleString("en"))+bar(f.en,f.e,f.ec,f.e==null?f.eu:"~"+f.e.toLocaleString("en"));
-$("tabs").innerHTML=B.map((b,i)=>`<button role="tab" id="tab${i}" aria-selected="false">${b.name}<small>${b.year}</small></button>`).join("");
-$("tl").innerHTML=TL.map(e=>e.b!=null?`<li class="b"><span class="y">${e.y}</span><span class="d"></span><div><button data-i="${e.b}">${e.b===5?"Expedition":"Battle"} of ${B[e.b].name}</button><p>${e.d}</p></div></li>`:`<li><span class="y">${e.y}</span><span class="d"></span><div><strong>${e.t}</strong><p>${e.d}</p></div></li>`).join("");
+$("tabs").innerHTML=B.map((b,i)=>`<button role="tab" id="tab${i}" aria-selected="false" data-go="${b.id}">${b.name}<small>${b.year.replace(" CE","")}</small></button>`).join("");
+$("tl").innerHTML=TL.map(e=>e.b!=null?`<li class="b"><span class="y">${e.y}</span><span class="d"></span><div><button data-go="${B[e.b].id}">${e.b===5?"Expedition":"Battle"} of ${B[e.b].name.replace(/^The /,"the ")}</button><p>${e.d}</p></div></li>`:`<li><span class="y">${e.y}</span><span class="d"></span><div><strong>${e.t}</strong><p>${e.d}</p></div></li>`).join("");
 
 let cur=0,ph=0,tr=1,hold=0,playing=false,showLabels=true,autoCam=true,fxOn=!RM;
 let loadBattle=()=>{},setPhase=()=>{};
 
 function renderMeta(b){
-  $("meta").innerHTML=`<div class="when">${b.date}</div><div class="where">${b.place}</div>${bars(b.f)}`;
-  $("dots").innerHTML=b.ph.map((p,i)=>`<button data-i="${i}" title="${p.t}" aria-label="Step ${i+1}: ${p.t}">${i+1}</button>`).join("");
+  $("meta").innerHTML=bars(b.f);
+  $("dots").innerHTML=b.ph.map((p,i)=>`<li><button data-i="${i}"><span>${i+1}</span>${p.t}</button></li>`).join("");
+  $("cT").textContent=(b.id==="tabuk"?"Expedition of ":"Battle of ")+b.name.replace(/^The /,"the ");$("cAr").textContent=AR[b.id];$("cD").textContent=b.date+" · "+b.place;$("cO").textContent=OUT[b.id][0];
+  const pv=B[cur-1],nx=B[cur+1];$("cnav").innerHTML=(pv?`<button data-go="${pv.id}"><small>← Previous campaign</small><b>${pv.name}</b></button>`:`<button data-go="home"><small>← Back to</small><b>All campaigns</b></button>`)+(nx?`<button class="nx" data-go="${nx.id}"><small>Next campaign →</small><b>${nx.name}</b></button>`:`<button class="nx" data-go="timeline"><small>Next →</small><b>Timeline &amp; map</b></button>`);
   B.forEach((x,i)=>$("tab"+i).setAttribute("aria-selected",i===cur?"true":"false"));
-  $("fT").textContent=(b.id==="tabuk"?"The Expedition of ":"The Battle of ")+b.name+(b.id==="khandaq"?" (al-Khandaq)":"");
+  $("fT").textContent=(b.id==="tabuk"?"The Expedition of ":"The Battle of ")+b.name.replace(/^The /,"the ")+(b.id==="khandaq"?" (al-Khandaq)":"");
   $("fS").textContent=b.sum;
   $("fBg").innerHTML=b.bg.map(p=>`<p>${p}</p>`).join("");
   $("fAf").innerHTML=b.af.map(p=>`<li>${p}</li>`).join("");
@@ -725,9 +922,37 @@ function renderPhase(){
   const br=P.br;$("tacb").innerHTML=br?`<dt>Advantage</dt><dd>${br.adv}</dd><dt>Key ground</dt><dd>${br.key}</dd><dt>Danger</dt><dd>${br.risk}</dd>`:"";
   $("capS").textContent=`${b.name} · step ${ph+1} of ${b.ph.length}`;$("capT").textContent=TODN[P.tod]||"";$("capH").textContent=P.t;
   $("prev").disabled=ph===0;$("next").disabled=ph===b.ph.length-1;
-  [...$("dots").children].forEach((d,i)=>{if(i===ph)d.setAttribute("aria-current","step");else d.removeAttribute("aria-current")});
+  [...$("dots").querySelectorAll("button")].forEach((d,i)=>{d.classList.toggle("done",i<ph);if(i===ph)d.setAttribute("aria-current","step");else d.removeAttribute("aria-current")});$("dockS").textContent=`Step ${ph+1} / ${b.ph.length}`;
 }
-function updPlay(){$("play").textContent=playing?"❚❚ Pause":"▶ Play"}
+function updPlay(){$("play").textContent=playing?"❚❚":"▶";$("play").setAttribute("aria-label",playing?"Pause":"Play")}
+const AR={badr:"غزوة بدر",uhud:"غزوة أحد",khandaq:"غزوة الخندق",khaybar:"غزوة خيبر",mutah:"معركة مؤتة",tabuk:"غزوة تبوك"};
+const OUT={badr:["Victory","win"],uhud:["Setback","loss"],khandaq:["Siege repelled","win"],khaybar:["Victory","win"],mutah:["Fighting withdrawal",""],tabuk:["No battle",""]};
+function thumb(id){
+  const P={badr:["#24425a","#e2b07a","#c99560"],uhud:["#3b4c7a","#ef9c66","#c98b5c"],khandaq:["#4f86cf","#e9d6b2","#cdb184"],khaybar:["#123f33","#c89a5e","#a88a5c"],mutah:["#5d8fd0","#ead8b0","#b9a06f"],tabuk:["#4f86cf","#f0c890","#d0a978"]}[id];
+  const palm=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0C2-20-1-40 2-58" stroke="#22301f" stroke-width="4" fill="none"/><g fill="#2f5a2a"><path d="M2-58c-16-4-28 3-35 13 12-6 23-8 35-10z"/><path d="M2-58c16-5 29 1 37 12-13-6-25-8-37-9z"/><path d="M2-58c-7-12-20-17-32-16 12 4 21 10 29 18z"/><path d="M2-58c6-13 18-19 31-19-11 5-19 12-27 21z"/></g></g>`;
+  const fort=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="${c}"><rect x="-22" y="-26" width="44" height="26"/><rect x="-28" y="-36" width="12" height="36"/><rect x="16" y="-36" width="12" height="36"/><rect x="-6" y="-46" width="14" height="46"/></g>`;
+  const rows=(x,y,c,n)=>Array.from({length:n},(_,i)=>`<rect x="${x+(i%8)*14}" y="${y+Math.floor(i/8)*10}" width="11" height="7" rx="1.5" fill="${c}"/>`).join("");
+  let f="";
+  if(id==="badr")f=`<ellipse cx="150" cy="150" rx="44" ry="8" fill="#2c6870" opacity=".75"/>${[122,150,178].map(x=>`<circle cx="${x}" cy="146" r="7" fill="#b8a789"/><circle cx="${x}" cy="146" r="4" fill="#22474f"/>`).join("")}${palm(262,162,.9)}${palm(288,168,.7)}${rows(40,172,"#0f6b4f",16)}${rows(196,118,"#a8342a",24)}<circle cx="300" cy="40" r="12" fill="#f3dfae"/>`;
+  if(id==="uhud")f=`<path d="M0 112 C60 58 120 46 180 68 C240 36 300 56 360 100 V200 H0Z" fill="#7a3f28"/><path d="M0 132 C90 120 200 126 360 128 V200 H0Z" fill="#c08a5a"/><ellipse cx="256" cy="150" rx="30" ry="12" fill="#a86a44"/>${rows(100,140,"#0f6b4f",16)}${rows(248,136,"#7fd0a8",3)}${rows(150,176,"#a8342a",24)}`;
+  if(id==="khandaq")f=`<path d="M0 132 C90 124 180 120 360 132" stroke="#3a2a1c" stroke-width="9" fill="none"/><path d="M0 141 C90 133 180 129 360 141" stroke="#c4a979" stroke-width="4" fill="none"/>${rows(56,148,"#0f6b4f",24)}${rows(70,96,"#a8342a",24)}${rows(214,92,"#cf7d26",24)}${[24,60,252,292,322].map(x=>`<rect x="${x}" y="172" width="24" height="16" fill="#e3d1ae"/><rect x="${x}" y="170" width="24" height="3" fill="#a88a64"/>`).join("")}${palm(196,198,.6)}`;
+  if(id==="khaybar")f=`<ellipse cx="90" cy="132" rx="52" ry="17" fill="#6b5e4c"/><ellipse cx="262" cy="122" rx="58" ry="19" fill="#6b5e4c"/>${fort(90,126,1,"#4c4238")}${fort(262,116,1.15,"#4c4238")}${palm(28,192,.8)}${palm(172,198,.9)}${palm(334,192,.8)}${rows(132,160,"#0f6b4f",16)}`;
+  if(id==="mutah")f=`<path d="M0 120 C80 100 160 112 240 98 C300 90 330 100 360 96 V200 H0Z" fill="#9c9161" opacity=".85"/>${rows(46,96,"#5d4fa3",40)}${rows(200,96,"#cf7d26",24)}${rows(120,160,"#0f6b4f",16)}<path d="M176 156V130" stroke="#3a2a20" stroke-width="2"/><path d="M176 130h14l-3 4 3 4h-14z" fill="#fff"/>`;
+  if(id==="tabuk")f=`<path d="M14 140 L36 88 H108 L130 140Z" fill="#9a5638"/><path d="M228 140 L250 78 H328 L350 140Z" fill="#8a4f36"/><ellipse cx="182" cy="150" rx="34" ry="7" fill="#2c6870"/>${palm(162,150,.6)}${palm(204,152,.7)}${rows(70,170,"#0f6b4f",40)}`;
+  return `<svg viewBox="0 0 360 200" aria-hidden="true"><defs><linearGradient id="g${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P[0]}"/><stop offset="1" stop-color="${P[1]}"/></linearGradient></defs><rect width="360" height="200" fill="url(#g${id})"/><path d="M0 118 C80 104 160 112 240 106 C300 102 330 110 360 106 V200 H0Z" fill="${P[2]}"/>${f}</svg>`;
+}
+$("cards").innerHTML=B.map(b=>`<button class="card" data-go="${b.id}" aria-label="Open ${b.name} in 3D">${thumb(b.id)}<span class="cb"><span class="row"><h3>${b.name}</h3><span class="ar" lang="ar" dir="rtl">${AR[b.id]}</span></span><span class="row"><span class="tag ${OUT[b.id][1]}">${OUT[b.id][0]}</span><small>${b.date.split("·")[1].trim()}</small></span><p>${b.sum}</p><span>${bars(b.f)}</span><span class="go">Explore in 3D →</span></span></button>`).join("");
+const VIEWS=["home","camp","timeline","about"];let view="home",loaded=false,started=false;
+function show(v){view=v;for(const k of VIEWS)$("v-"+k).hidden=k!==v;document.querySelectorAll(".nav [data-go]").forEach(b=>{if(b.dataset.go===v)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});window.__viewOn=v==="camp"}
+function go(r){
+  if(r==="camp")r=B[cur].id;
+  const bi=B.findIndex(b=>b.id===r);
+  if(bi>=0){show("camp");if(!loaded||bi!==cur){playing=false;updPlay();loadBattle(bi);loaded=true}if(!started&&window.__start3d){started=true;window.__start3d()}}
+  else{r=VIEWS.includes(r)?r:"home";show(r);if(location.hash!=="#"+r)history.replaceState(null,"","#"+r)}
+  scrollTo({top:0,behavior:"auto"});
+}
+function nav(r){if(r==="camp")r=B[cur].id;const h="#"+r;if(location.hash===h)go(r);else location.hash=h}
+
 
 /* ---------- Map ---------- */
 {
@@ -1363,6 +1588,7 @@ const ease=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2;
 const dmy=new THREE.Object3D();let last=performance.now(),time=0;
 function frame(now){
   requestAnimationFrame(frame);
+  if(window.__viewOn===false){last=now;return}
   const dt=Math.min(.05,(now-last)/1000);last=now;time+=dt;
   if(tr<1)tr=Math.min(1,tr+dt*spd/DUR);
   else if(playing){hold+=dt*spd;if(hold>HOLD){if(ph<B[cur].ph.length-1)setPhase(ph+1);else{playing=false;updPlay()}}}
@@ -1409,16 +1635,15 @@ function frame(now){
 window.__aim=(p,t)=>aimCam({p,t},true);window.__start3d=()=>{$("loading").remove();requestAnimationFrame(frame)};
 $("tac").addEventListener("change",e=>setTac(e.target.checked));
 $("spd").addEventListener("change",e=>{spd=+e.target.value});
-addEventListener("keydown",e=>{if(e.target.closest&&e.target.closest("input,textarea,select"))return;if(e.key==="t"||e.key==="T")setTac(!tacOn);if(e.key==="Escape")stopFollow()});
+addEventListener("keydown",e=>{if(view!=="camp")return;if(e.target.closest&&e.target.closest("input,textarea,select"))return;if(e.key==="t"||e.key==="T")setTac(!tacOn);if(e.key==="Escape")stopFollow()});
 $("fxo").addEventListener("change",e=>{fxOn=e.target.checked;const P=B[cur].ph[ph];setFx(P.fx,P.fxc);if(!fxOn)for(let k=0;k<DN;k++)dL[k]=0});
 }
 if(RM)$("fxo").checked=false;
 
 /* ====================== EVENTS ====================== */
-const pick=i=>{playing=false;updPlay();loadBattle(i)};
-B.forEach((b,i)=>$("tab"+i).addEventListener("click",()=>pick(i)));
-$("tl").addEventListener("click",e=>{const r=e.target.closest("button[data-i]");if(!r)return;pick(+r.dataset.i);scrollTo({top:0,behavior:RM?"auto":"smooth"})});
-const mapPick=e=>{const g=e.target.closest(".bt");if(!g)return;pick(+g.dataset.i);scrollTo({top:0,behavior:RM?"auto":"smooth"})};
+document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(!g)return;e.preventDefault();nav(g.dataset.go)});
+document.querySelector(".fnav").addEventListener("click",e=>{const b=e.target.closest("button[data-s]");if(b)$(b.dataset.s).scrollIntoView({behavior:RM?"auto":"smooth",block:"start"})});
+const mapPick=e=>{const g=e.target.closest(".bt");if(!g)return;nav(B[+g.dataset.i].id)};
 $("map").addEventListener("click",mapPick);$("map").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();mapPick(e)}});
 $("prev").addEventListener("click",()=>{playing=false;updPlay();setPhase(ph-1)});
 $("next").addEventListener("click",()=>{playing=false;updPlay();setPhase(ph+1)});
@@ -1426,15 +1651,14 @@ $("play").addEventListener("click",()=>{playing=!playing;if(playing&&ph===B[cur]
 $("dots").addEventListener("click",e=>{const d=e.target.closest("button");if(!d)return;playing=false;updPlay();setPhase(+d.dataset.i)});
 $("lab").addEventListener("change",e=>{showLabels=e.target.checked});
 $("cam").addEventListener("change",e=>{autoCam=e.target.checked});
-addEventListener("keydown",e=>{if(e.target.closest&&e.target.closest("input,textarea,#map"))return;if(e.key==="ArrowRight"){setPhase(ph+1);e.preventDefault()}if(e.key==="ArrowLeft"){setPhase(ph-1);e.preventDefault()}});
-addEventListener("hashchange",()=>{const i=B.findIndex(b=>"#"+b.id===location.hash);if(i>=0&&i!==cur)pick(i)});
+addEventListener("keydown",e=>{if(view!=="camp")return;if(e.target.closest&&e.target.closest("input,textarea,select,#map"))return;if(e.key==="ArrowRight"){setPhase(ph+1);e.preventDefault()}if(e.key==="ArrowLeft"){setPhase(ph-1);e.preventDefault()}});
+addEventListener("hashchange",()=>go(location.hash.slice(1)||"home"));
 
 window.claude?.hot?.snapshot(()=>({cur,ph}));
 const start=d=>{
-  const hi=B.findIndex(b=>"#"+b.id===location.hash);
-  loadBattle(hi>=0?hi:Math.min(B.length-1,d?.cur|0));
-  if(d&&d.cur===cur&&d.ph)setPhase(d.ph,true);
-  if(window.__start3d)window.__start3d();
+  if(d&&d.cur!=null)cur=Math.min(B.length-1,d.cur|0);
+  go(location.hash.slice(1)||"home");
+  if(view==="camp"&&d&&d.cur===cur&&d.ph)setPhase(d.ph,true);
 };
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
