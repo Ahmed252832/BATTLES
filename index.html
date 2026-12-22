@@ -809,32 +809,40 @@ const B=[
  sum:"A night attack on the Maritsa river. A small Ottoman force surprised a far larger Serbian army in its camp, killed both its leaders and opened the Balkans to Ottoman expansion.",
  cmd:"Ottomans: Lala Şahin Pasha, with Evrenos Bey (some sources name Hacı İlbey). Serbs: King Vukašin Mrnjavčević and his brother, Despot Jovan Uglješa.",
  out:"Decisive Ottoman victory. Both Serbian leaders were killed, and the southern Serbian lords became Ottoman vassals.",
- cam:{p:[90,80,112],t:[0,0,0]},gr:["#8f9c62","#6b6450","#77874f"],seed:83,
- bumps:[[-86,-96,16,30],[64,-104,14,28],[96,84,10,26],[-100,70,10,24]],
+ cam:{p:[92,78,114],t:[-6,0,-4]},gr:["#8f9c62","#6b6450","#77874f"],seed:83,
+ bumps:[[-86,-100,16,30],[64,-106,14,28],[100,86,10,26],[-104,76,10,24],[-124,-20,8,22]],
  water:[{pts:[[-50,-135],[-40,-80],[-47,-30],[-38,10],[-45,60],[-36,135]],w:10,d:2.4}],
- props:[{k:"pavilions",x:8,z:-2,n:46,r:30,w:14},{k:"town",x:-84,z:42,w:30,d:22,bs:9,style:"stone",gardens:.2,tw:0,camels:0},{k:"church",x:-78,z:24},
-  {k:"fields",x:50,z:64,cols:4,rows:3,pw:7,pd:6,crop:"wheat",walls:1},{k:"fields",x:-96,z:-20,cols:3,rows:3,pw:7,pd:6,crop:"wheat",walls:1},
-  {k:"fires",pts:[[-4,-8],[14,6],[24,-16],[0,16],[-14,-20],[30,10]],from:1,to:2},
-  {k:"clear",r:[-40,-44,52,40]},{k:"clear",r:[-36,78,44,114]},{k:"clear",r:[56,-92,134,4]},
-  {k:"trees",x:70,z:-60,n:80,r:30,r0:0},{k:"trees",x:-96,z:-64,n:60,r:30,r0:0},{k:"trees",x:84,z:74,n:60,r:30,r0:0},{k:"trees",x:0,z:0,n:160,r:130,r0:84}],
- places:[{t:"The Maritsa",x:-45,z:-66,d:"The Maritsa (Evros in Greek, Meriç in Turkish) flows south to the Aegean. Thousands of fleeing Serbs drowned in it."},{t:"Chernomen",x:-84,z:42,d:"Today the village of Ormenio in Greece; it gives the battle its other name."},{t:"→ Edirne (Adrianople)",x:136,z:0,d:"The Ottoman capital in Europe, about 30 km to the east, which the Serbian army hoped to take by surprise."},{t:"↖ To Serres and Macedonia",x:-116,z:-112,d:"The Serbian lords’ lands lay to the west, around Serres and in Macedonia."}],
+ roads:[{pts:[[-150,-70],[-100,-48],[-46,-26],[-10,-8],[44,2],[150,-2]],w:2.4},{pts:[[-92,-46],[-90,0],[-84,40]],w:1.8}],
+ props:[{k:"pavilions",x:8,z:-2,n:44,r:30,w:16,noble:6,horses:12},{k:"ford",x:-46,z:-26},{k:"mill",x:-62,z:56},{k:"town",x:-90,z:44,w:32,d:24,bs:9,style:"balkan",gardens:.25,tw:0,camels:0},{k:"church",x:-80,z:24},
+  {k:"fields",x:50,z:66,cols:4,rows:3,pw:7,pd:6,crop:"wheat",walls:1,hay:1},{k:"fields",x:-104,z:-8,cols:3,rows:3,pw:7,pd:6,crop:"wheat",walls:1,hay:1},{k:"fields",x:-116,z:-60,cols:3,rows:2,pw:7,pd:6,crop:"wheat",walls:1,hay:1},
+  {k:"fires",pts:[[-4,-8],[14,6],[24,-16],[0,16],[-14,-20],[30,10],[-22,4]],from:2,to:3},
+  {k:"fires",pts:[[0,6],[14,-4],[-8,-10],[20,10],[6,-18],[-16,12]],from:4,to:5,big:1},
+  {k:"clear",r:[-40,-44,52,40]},{k:"clear",r:[-126,-74,-52,24]},{k:"clear",r:[-52,-46,-2,-4]},{k:"clear",r:[56,-92,134,4]},
+  {k:"trees",kind:"oak",x:72,z:-60,n:90,r:30,r0:0},{k:"trees",kind:"oak",x:-100,z:-102,n:50,r:24,r0:0},{k:"trees",kind:"oak",x:86,z:76,n:70,r:30,r0:0},{k:"trees",kind:"oak",x:0,z:0,n:200,r:135,r0:86},
+  {k:"grass",n:3600}],
+ places:[{t:"The Maritsa",x:-44,z:-72,d:"The Maritsa (Evros in Greek, Meriç in Turkish) flows south to the Aegean. Thousands of fleeing Serbs drowned in it."},{t:"Ford",x:-46,z:-26,d:"In the scene, the army crosses the river at a stony ford on the road east; the exact crossing place is not recorded."},{t:"Chernomen",x:-90,z:44,d:"Today the village of Ormenio in Greece; it gives the battle its other name."},{t:"→ Edirne (Adrianople)",x:136,z:-2,d:"The Ottoman capital in Europe, about 30 km to the east, which the Serbian army hoped to take by surprise."},{t:"↖ To Serres and Macedonia",x:-120,z:-118,d:"The Serbian lords’ lands lay to the west, around Serres and in Macedonia."}],
  groups:[
-  {name:"Serbian infantry",col:"q",n:360,c:30,sp:1.5,fl:4,i:"The bulk of the Serbian army. Sources give the whole force anything from 20,000 to 70,000 men; here one stand is about 100.",s:[{x:-10,z:98,c:30,a:-90,l:"Serbian army marches east"},{x:0,z:6,c:30,lo:1.5,l:"Serbian camp at Chernomen"},{x:0,z:6,c:30,lo:1.7,f:1,l:"Caught asleep"},{x:-34,z:10,c:18,lo:2,n:200,f:1,l:"Flight into the river"},{x:-62,z:18,c:14,lo:2.3,n:60,l:"Survivors scatter"}]},
-  {name:"Serbian heavy cavalry",col:"q2",cav:1,n:160,c:20,sp:2,fl:3,i:"Armoured knights and nobles of the Serbian lords. Their heavy armour became a deadly burden in the river.",s:[{x:18,z:100,c:12,a:-90},{x:24,z:-16,c:16,lo:1.4},{x:24,z:-16,c:16,lo:1.6,f:1},{x:-30,z:-20,c:12,lo:2,n:80,f:1},{x:-64,z:-16,c:10,lo:2.3,n:30,l:""}]},
-  {name:"Lala Şahin Pasha’s raiders",col:"m",cav:1,n:20,c:10,sp:2.2,fl:2,i:"Ottoman frontier cavalry under Lala Şahin Pasha, beylerbey of Rumelia. Estimates of the whole Ottoman force run from 800 to about 4,000.",s:[{x:122,z:-34,c:10,a:90,l:"Ottoman frontier force"},{x:84,z:-22,c:10,a:90},{x:32,z:4,c:10,a:90,f:1,l:"Night attack from the east"},{x:-12,z:8,c:10,a:90,f:1,l:"Pursuit to the river"},{x:-20,z:8,c:10,a:90,l:"Ottoman victory"}]},
-  {name:"Evrenos Bey’s raiders",col:"m",cav:1,n:20,c:10,sp:2.2,fl:1,i:"Raiders under Evrenos Bey, one of the great Ottoman frontier commanders.",s:[{x:122,z:-72,c:10,a:90,l:""},{x:64,z:-66,c:10,a:135},{x:18,z:-36,c:10,a:135,f:1,l:"Evrenos strikes from the north"},{x:-16,z:-26,c:10,a:90,f:1,l:""},{x:-24,z:-24,c:10,a:90,l:""}]}
+  {name:"Serbian infantry",col:"q",n:360,c:30,sp:1.5,fl:4,i:"The bulk of the Serbian army. Sources give the whole force anything from 20,000 to 70,000 men; here one stand is about 100.",s:[{x:-98,z:-44,c:24,lo:1.4,a:-90,l:"Serbian army gathers (20,000–70,000)"},{x:-22,z:-22,c:14,a:-90,l:"Crossing the Maritsa"},{x:0,z:6,c:30,lo:1.5,l:"Serbian camp at Chernomen"},{x:0,z:6,c:30,lo:1.5,l:"The camp sleeps"},{x:0,z:6,c:30,lo:1.7,f:1,l:"Caught asleep"},{x:-34,z:10,c:18,lo:2,n:200,f:1,l:"Flight into the river"},{x:-68,z:22,c:14,lo:2.4,n:60,l:"Survivors on the west bank"}]},
+  {name:"Serbian heavy cavalry",col:"q2",cav:1,n:160,c:20,sp:2,fl:3,i:"Armoured knights and nobles of the Serbian lords. Their heavy armour became a deadly burden in the river.",s:[{x:-102,z:6,c:12,a:-90},{x:-62,z:-38,c:10,a:-60},{x:24,z:-16,c:16,lo:1.4},{x:24,z:-16,c:16,lo:1.4},{x:24,z:-16,c:16,lo:1.6,f:1},{x:-30,z:-20,c:12,lo:2,n:80,f:1},{x:-70,z:-14,c:10,lo:2.4,n:30,l:""}]},
+  {name:"Lala Şahin Pasha’s raiders",col:"m",cav:1,n:20,c:10,sp:2.2,fl:2,i:"Ottoman frontier cavalry under Lala Şahin Pasha, beylerbey of Rumelia. Estimates of the whole Ottoman force run from 800 to about 4,000.",s:[{x:126,z:-34,c:10,a:90,l:"Ottoman frontier force at Edirne"},{x:120,z:-32,c:10,a:90,l:""},{x:96,z:-26,c:10,a:90,l:"Lala Şahin Pasha decides to strike"},{x:70,z:-20,c:10,a:90,l:"Raiders gather in the woods"},{x:32,z:4,c:10,a:90,f:1,l:"Night attack from the east"},{x:-12,z:8,c:10,a:90,f:1,l:"Pursuit to the river"},{x:-18,z:6,c:10,a:90,l:"Ottoman victory"}]},
+  {name:"Evrenos Bey’s raiders",col:"m",cav:1,n:20,c:10,sp:2.2,fl:1,i:"Raiders under Evrenos Bey, one of the great Ottoman frontier commanders.",s:[{x:126,z:-72,c:10,a:90,l:""},{x:122,z:-72,c:10,a:90,l:""},{x:92,z:-72,c:10,a:110,l:""},{x:60,z:-64,c:10,a:135,l:""},{x:18,z:-36,c:10,a:135,f:1,l:"Evrenos strikes from the north"},{x:-16,z:-26,c:10,a:90,f:1,l:""},{x:-24,z:-24,c:10,a:90,l:""}]},
+  {name:"Ottoman scouts",col:"m",cav:1,n:3,c:3,sp:2.2,fl:0,i:"A small scouting party; Ottoman tradition tells of the camp being watched before the decision to attack at night.",s:[{x:70,z:-20,o:0},{x:70,z:-20,o:0},{x:70,z:-20,o:0},{x:42,z:-10,c:3,a:90,l:"Scouts watch the camp"},{x:42,z:-10,o:0},{x:42,z:-10,o:0},{x:42,z:-10,o:0}]}
  ],
  ph:[
-  {t:"The march on Edirne",tod:"day",n:"With Sultan Murad I away in Anatolia, Despot Jovan Uglješa and his brother King Vukašin led a large Serbian army east down the Maritsa valley. They aimed to strike the Ottoman capital at Edirne by surprise and drive the Ottomans out of Europe.",
-   w:"Striking while the Sultan and his main army were away looked like the Serbs’ best chance.",ar:[{p:[[-60,120],[-30,104],[0,98]],c:"q"},{p:[[150,-30],[136,-32]],c:"m"}]},
-  {t:"Camp at Chernomen",tod:"dusk",n:"The army camped near the village of Chernomen, about 30 km west of Edirne, with the river close behind it. Lala Şahin Pasha, the Ottoman commander in Europe, had far fewer men, but he chose to attack instead of waiting for the Sultan.",
-   w:"A huge camp with a river at its back had nowhere to go if it was surprised.",ar:[{p:[[-6,90],[0,50],[2,22]],c:"q"},{p:[[120,-30],[96,-24]],c:"m"},{p:[[120,-72],[76,-66]],c:"m"}]},
-  {t:"The night raid",tod:"night",n:"In the dark, Ottoman raiders under Lala Şahin Pasha and Evrenos Bey fell on the sleeping camp from more than one side. The Serbs were caught unprepared, and panic spread through the tents before the army could form up.",
-   w:"Surprise at night cancels out numbers: an army that cannot form up cannot fight.",ar:[{p:[[80,-20],[50,-6],[36,2]],c:"m"},{p:[[60,-64],[34,-48],[22,-38]],c:"m"}],cam:{p:[64,40,54],t:[8,0,-4]}},
+  {t:"The army gathers",tod:"day",n:"Despot Jovan Uglješa brought his army up from Serres, and his brother King Vukašin marched to join him from his lands in the west. Together they gathered a host that the sources number anywhere from 20,000 to 70,000 men.",
+   w:"Uniting the two brothers’ forces gave the Serbs a huge advantage in numbers.",ar:[{p:[[-150,-70],[-124,-58],[-112,-50]],c:"q"},{p:[[-150,30],[-128,16],[-112,8]],c:"q2"}]},
+  {t:"Across the Maritsa",tod:"day",n:"With Sultan Murad I away in Anatolia, the army crossed the Maritsa and marched east towards Edirne, the Ottoman capital in Europe, hoping to take it by surprise.",
+   w:"Crossing the river put Ottoman land in front of the army and a river behind it.",ar:[{p:[[-90,-46],[-60,-34],[-28,-22]],c:"q"},{p:[[-96,0],[-80,-26],[-66,-36]],c:"q2"}],cam:{p:[-6,44,30],t:[-40,0,-28]}},
+  {t:"Camp at Chernomen",tod:"dusk",n:"The army camped near the village of Chernomen, about 30 km west of Edirne, with the river close behind it. Lala Şahin Pasha, the Ottoman commander in Europe, had only a small frontier force, but he chose to attack instead of waiting for the Sultan.",
+   w:"A huge camp with a river at its back had nowhere to go if it was surprised.",ar:[{p:[[-14,-16],[-6,-6],[0,2]],c:"q"},{p:[[126,-32],[104,-28]],c:"m"},{p:[[126,-72],[100,-72]],c:"m"}]},
+  {t:"Scouts in the dark",tod:"night",n:"Ottoman tradition tells of the camp being watched before the decision was made to strike at night. Lala Şahin Pasha and Evrenos Bey gathered their riders in the woods to the east and north, ready to attack while the camp slept.",
+   w:"Knowing exactly where the enemy slept made a night attack possible.",ar:[{p:[[96,-26],[80,-22]],c:"m"},{p:[[92,-72],[68,-66]],c:"m"}],mist:1,cam:{p:[78,32,22],t:[30,0,-12]}},
+  {t:"The night raid",tod:"night",n:"In the dark, the Ottoman riders fell on the sleeping camp from more than one side. The Serbs were caught unprepared, and panic spread through the tents before they could arm themselves or form up.",
+   w:"Surprise at night cancels out numbers: an army that cannot form up cannot fight.",ar:[{p:[[80,-20],[50,-6],[36,2]],c:"m"},{p:[[60,-64],[34,-48],[22,-38]],c:"m"}],mist:1,smoke:[[0,6],[14,-4],[-8,-10],[20,10],[6,-18],[-16,12]],cam:{p:[62,38,56],t:[6,0,-2]}},
   {t:"Into the river",tod:"night",n:"Unable to form up in the dark, the Serbian army broke. Thousands were cut down, and thousands more drowned trying to cross the Maritsa, many weighed down by their armour. King Vukašin and Despot Uglješa were both killed; their bodies were never found.",
-   w:"A river at the rear turned a defeat into a catastrophe.",ar:[{p:[[-4,6],[-24,8],[-44,12]],c:"q"},{p:[[16,-20],[-14,-22],[-40,-18]],c:"q2"}],cam:{p:[16,36,64],t:[-34,0,0]}},
-  {t:"Aftermath",tod:"dawn",n:"By morning the Serbian army had ceased to exist. Later legend said the Maritsa ran red with blood. With both leaders dead, southern Serbia and Macedonia lay open to the Ottomans.",
-   w:"One night decided the fate of the southern Balkans for generations.",ar:[{p:[[-50,16],[-80,-30],[-116,-100]],c:"x"}]}
+   w:"A river at the rear turned a defeat into a catastrophe.",ar:[{p:[[-4,6],[-24,8],[-44,12]],c:"q"},{p:[[16,-20],[-14,-22],[-40,-18]],c:"q2"}],mist:1,splash:1,smoke:[[0,6],[14,-4],[-8,-10],[20,10]],cam:{p:[14,34,62],t:[-36,0,0]}},
+  {t:"Dawn on the Maritsa",tod:"dawn",n:"By morning the Serbian army had ceased to exist. Later legend said the Maritsa ran red with blood. With both leaders dead, southern Serbia and Macedonia lay open to the Ottomans.",
+   w:"One night decided the fate of the southern Balkans for generations.",ar:[{p:[[-50,16],[-82,-30],[-118,-100]],c:"x"}],mist:1}
  ],
  bg:["In the 1360s the Ottomans crossed into Europe and took Edirne (Adrianople), which became their capital. Their raids pressed on the Serbian lords of Macedonia and Thrace, where the empire of Stefan Dušan had broken into rival domains after his death.",
   "Despot Jovan Uglješa, ruling around Serres, was closest to the danger. With Sultan Murad I away in Anatolia, he and his brother King Vukašin gathered a large army to strike at Edirne and drive the Ottomans out.",
@@ -856,23 +864,25 @@ const B=[
   "The last Nemanjić emperor, Stefan Uroš V, died childless a few months later, and the Serbian empire finally broke apart.",
   "The Bulgarian tsar Ivan Šišman and the Byzantine emperor John V Palaiologos also became vassals of Sultan Murad I.",
   "The defeat opened the Balkans to the Ottomans and led on to the Battle of Kosovo in 1389."],
- dk:["The battle is also called Chernomen, after the village; in Turkish it is Çirmen, or the Second Battle of Meriç.","Some historians think an earlier Ottoman victory on the Maritsa, known in Turkish as Sırp Sındığı, may be a confused memory of this battle."]}
+ dk:["The battle is also called Chernomen, after the village; in Turkish it is Çirmen, or the Second Battle of Meriç.","Some historians think an earlier Ottoman victory on the Maritsa, known in Turkish as Sırp Sındığı, may be a confused memory of this battle.","In the scene, the burning tents, the ford and the mill are artistic details; the sources describe the panic and the drownings, not the camp’s layout."]}
 
 ];
 
 const TD={
  maritsa:{tx:[
   {h:"Striking while the ruler is away",p:"Strategy",t:"The Serbs planned to hit Edirne while Murad I was in Anatolia, but the frontier commander did not wait for his Sultan."},
+  {h:"Reconnaissance",p:"Intelligence",t:"Watching the camp first told the Ottomans where to strike and that a night attack could work."},
   {h:"The night attack",p:"Surprise",t:"Falling on a sleeping camp in darkness meant the Serbian numbers never came into play."},
-  {h:"Guarding the camp",p:"Security",t:"A huge army that does not secure its camp is open to a small, fast force."},
   {h:"Ground at the rear",p:"Terrain",t:"With the river behind them, fleeing men were trapped, and armour made the crossing deadly."},
   {h:"Losing the leaders",p:"Command",t:"The deaths of both commanders left no one to rally the army and broke southern Serbian power."}],
   ph:[
-  {br:{adv:"Serbs: numbers",key:"The road to Edirne",risk:"Marching deep into Ottoman land"},tz:[{t:"line",pts:[[0,98],[60,60],[132,10]],c:"q",dash:1,l:"Planned march on Edirne"},{t:"circle",x:122,z:-52,r:24,c:"m",l:"Small Ottoman frontier force"}]},
+  {br:{adv:"Serbs: numbers",key:"Uniting the two armies",risk:"A slow, unwieldy host"},tz:[{t:"circle",x:-100,z:-26,r:30,c:"q",l:"Serbian host gathers"},{t:"circle",x:124,z:-52,r:26,c:"m",l:"Small Ottoman frontier force"}]},
+  {br:{adv:"Serbs: numbers",key:"The ford over the Maritsa",risk:"A river at their backs"},tz:[{t:"circle",x:-46,z:-26,r:8,c:"k",l:"Ford"},{t:"line",pts:[[-30,-20],[44,2],[132,-2]],c:"q",dash:1,l:"March on Edirne"}]},
   {br:{adv:"Serbs: numbers",key:"The camp by the river",risk:"Surprise at night"},tz:[{t:"circle",x:4,z:0,r:32,c:"q",l:"Serbian camp"},{t:"band",pts:[[-47,-60],[-40,0],[-44,60]],w:14,c:"k",l:"River at the camp’s back"}]},
+  {br:{adv:"Ottomans: knowledge",key:"The woods east and north",risk:"Being discovered before the attack"},tz:[{t:"circle",x:68,z:-20,r:14,c:"m",dash:1,l:"Raiders hidden in the woods"},{t:"circle",x:60,z:-64,r:14,c:"m",dash:1},{t:"ring",x:4,z:0,r:32,c:"q",l:"Camp asleep"}]},
   {br:{adv:"Ottomans: surprise",key:"The sleeping camp",risk:"Being overwhelmed if the Serbs form up"},tz:[{t:"line",pts:[[84,-22],[36,2]],c:"m",l:"Lala Şahin’s attack"},{t:"line",pts:[[64,-66],[20,-36]],c:"m",l:"Evrenos’s attack"},{t:"ring",x:4,z:0,r:32,c:"q",dash:1,l:"Camp in panic"}]},
   {br:{adv:"Ottomans",key:"The river crossing",risk:"None for the Ottomans"},tz:[{t:"band",pts:[[-47,-40],[-40,0],[-44,50]],w:12,c:"q",l:"Thousands drown"}]},
-  {br:{adv:"Decisive Ottoman victory",key:"Southern Serbia",risk:"None left on the field"},tz:[{t:"line",pts:[[-44,16],[-116,-100]],c:"x",dash:1,l:"Road to Macedonia lies open"}]}]},
+  {br:{adv:"Decisive Ottoman victory",key:"Southern Serbia",risk:"None left on the field"},tz:[{t:"line",pts:[[-50,16],[-118,-100]],c:"x",dash:1,l:"Road to Macedonia lies open"}]}]},
  khaybar:{tx:[
   {h:"Speed and surprise",p:"Surprise",t:"A fast night march and a dawn arrival caught Khaybar before it could organise its defence."},
   {h:"Isolating the enemy",p:"Strategy",t:"Placing the army between Khaybar and the Ghatafan cut it off from its allies before the fighting began."},
@@ -1078,7 +1088,7 @@ controls.enableDamping=true;controls.dampingFactor=.08;controls.maxPolarAngle=1.
 const LC=h=>new THREE.Color(h).convertSRGBToLinear();
 const hemi=new THREE.HemisphereLight(0xffffff,0x000000,.5);scene.add(hemi);
 const sun=new THREE.DirectionalLight(0xffffff,2);sun.castShadow=true;sun.shadow.mapSize.set(small?1024:2048,small?1024:2048);
-{const s=sun.shadow.camera;s.left=-130;s.right=130;s.top=130;s.bottom=-130;s.near=10;s.far=700}
+{const s=sun.shadow.camera;s.left=-100;s.right=100;s.top=100;s.bottom=-100;s.near=10;s.far=700}
 sun.shadow.bias=-.0005;sun.shadow.normalBias=.05;scene.add(sun,sun.target);
 
 /* sky + stars */
@@ -1146,14 +1156,14 @@ function buildTerrain(b){
   for(let j=0;j<=NG;j++)for(let i=0;i<=NG;i++){const k=j*(NG+1)+i;HG[k]=rawH(b,-SZ/2+i*ST,-SZ/2+j*ST);WG[k]=WETV}
   if(terrain){scene.remove(terrain);disposeAll(terrain)}
   const g=new THREE.PlaneGeometry(SZ,SZ,NG,NG);g.rotateX(-Math.PI/2);
-  const p=g.attributes.position,cols=new Float32Array(p.count*3),s1=LC(b.gr[0]),s2=LC(b.gr[2]),rk=LC(b.gr[1]),lv=LC("#2c2724"),dk=LC("#8c7656"),wet=LC("#6c553a"),tn=LC("#d6c09a"),t=new THREE.Color(),r=rng(9);
+  const p=g.attributes.position,cols=new Float32Array(p.count*3),s1=LC(b.gr[0]),s2=LC(b.gr[2]),rk=LC(b.gr[1]),lv=LC("#2c2724"),dk=LC("#8c7656"),wet=LC("#6c553a"),tn=LC("#d6c09a"),dirt=LC("#86704e"),RD=(b.roads||[]).map(q=>{const P=smooth(q.pts,2);return {P,w:q.w,bb:bbox(P,q.w+1)}}),t=new THREE.Color(),r=rng(9);
   for(let i=0;i<p.count;i++){
     p.setY(i,HG[i]);const x=p.getX(i),z=p.getZ(i),h=HG[i],sl=slope(x,z);
     t.copy(s1).lerp(s2,Math.max(0,Math.min(1,fbm(x*.04+50,z*.04)*2.2-.6)));
     const low=Math.max(0,Math.min(1,(-h-.6)/2));if(low>0)t.lerp(dk,low*.35);
     const ra=Math.min(1,Math.max(0,(sl-.32)*2.2)+Math.max(0,(h-11)/12));if(ra>0)t.lerp(rk,ra);
     const l=lavaAmt(b,x,z);if(l>0)t.lerp(lv,l*.92);
-    const wv=WG[i];if(wv>0)t.lerp(wet,wv*.65);const ta=townAmt(b,x,z);if(ta>0)t.lerp(tn,ta*.45);
+    const wv=WG[i];if(wv>0)t.lerp(wet,wv*.65);const ta=townAmt(b,x,z);if(ta>0)t.lerp(tn,ta*.45);for(const q of RD){if(x<q.bb[0]||x>q.bb[2]||z<q.bb[1]||z>q.bb[3])continue;const dd=polyD(x,z,q.P)[0];if(dd<q.w)t.lerp(dirt,(1-dd/q.w)*.8)}
     const big=.8+.32*fbm(x*.012+7,z*.012),rip=1+Math.sin(x*.9+z*.35+fbm(x*.05,z*.05)*5)*.035,n=(.93+r()*.1)*big*rip;cols[i*3]=t.r*n;cols[i*3+1]=t.g*n;cols[i*3+2]=t.b*n}
   g.setAttribute("color",new THREE.BufferAttribute(cols,3));g.computeVertexNormals();TCOL=cols;TB=null;
   if(b.trench){
@@ -1259,6 +1269,7 @@ function fieldsB(P,f,r,canals){
     const cx=x0+c*(f.pw+cw)+cw+f.pw/2,cz=z0+q*(f.pd+gp)+f.pd/2,y=Math.min(H(cx-f.pw/2,cz-f.pd/2),H(cx+f.pw/2,cz+f.pd/2),H(cx+f.pw/2,cz-f.pd/2),H(cx-f.pw/2,cz+f.pd/2),H(cx,cz))-.05,crop=crops[(r()*crops.length)|0],fallow=r()<.15;
     part(P,GB,"#6e5236",cx,y+.05,cz,f.pw,.45,f.pd);
     const nr=Math.round(f.pd/.65);for(let k=0;k<nr;k++)part(P,GB,fallow?"#7d5f3f":crop,cx,y+.33,cz-f.pd/2+(k+.5)*f.pd/nr,f.pw-.3,fallow?.12:.3+r()*.14,fallow?.3:.44);
+    if(f.hay&&r()<.6)for(let k=0;k<2;k++)part(P,GK,"#c9a54a",cx+(k-.5)*f.pw*.45,y+1.3,cz+(r()-.5)*f.pd*.4,1.9,1.9,1.9);
     if(f.walls){for(const [dx,dz,sx,sz] of [[0,-f.pd/2-.25,f.pw+.6,.38],[0,f.pd/2+.25,f.pw+.6,.38],[-f.pw/2-.25,0,.38,f.pd],[f.pw/2+.25,0,.38,f.pd]])for(let k=0;k<3;k++)part(P,GD,["#a89a80","#958a72","#b3a68c"][k],cx+dx+(sx>1?(k-1)*sx/3:0),y+.35,cz+dz+(sz>1?(k-1)*sz/3:0),sx>1?sx/3+.2:.55,.75,sz>1?sz/3+.2:.55,0,r(),0)}
     else{part(P,GB,"#9c8058",cx,y+.3,cz+f.pd/2+.22,f.pw,.28,.3);part(P,GB,"#9c8058",cx,y+.3,cz-f.pd/2-.22,f.pw,.28,.3)}
   }
@@ -1271,13 +1282,13 @@ function mkFires(p,r){
   if(!GLM){GLM=new THREE.SpriteMaterial({map:dU.tex.value,color:LC("#ff8a2a"),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,toneMapped:false});GLM.userData.keep=true}
   const g=new THREE.Group(),Q=[],fl=[];
   for(const [x,z] of p.pts){const y=H(x,z);for(let k=0;k<3;k++)part(Q,GC,"#3e2a1a",x,y+.18,z,.2,1.5,.2,Math.PI/2,k*1.05,0);for(let k=0;k<8;k++){const a=k/8*6.283;part(Q,GD,"#6f675c",x+Math.cos(a)*.95,y+.12,z+Math.sin(a)*.95,.38,.3,.38,r(),r(),0)}
-    const flame=new THREE.Mesh(GK,FLM);flame.position.set(x,y+.8,z);const glow=new THREE.Sprite(GLM);glow.position.set(x,y+1.3,z);glow.scale.set(9,9,1);g.add(flame,glow);fl.push({flame,glow,ph:r()*6})}
+    const flame=new THREE.Mesh(GK,FLM);flame.position.set(x,y+.8,z);const glow=new THREE.Sprite(GLM);glow.position.set(x,y+1.3,z);const sc=p.big?1.9:1;glow.scale.set(9*sc,9*sc,1);g.add(flame,glow);fl.push({flame,glow,ph:r()*6,sc})}
   const base=new THREE.Mesh(merge(Q),VMAT);base.castShadow=true;g.add(base);g.userData={from:p.from??0,to:p.to??99,k:"fires",fl};return g;
 }
-let VPOS={palm:[],acacia:[],tree:[]},CLR=[];const VEG={};
+let VPOS={palm:[],acacia:[],tree:[],oak:[],grass:[]},CLR=[];const VEG={};
 function blockedV(x,z,m){for(const a of CLR)if(x>a[0]&&x<a[2]&&z>a[1]&&z<a[3])return true;return blocked(x,z,m)||lavaAmt(CB,x,z)>.05||slope(x,z)>.4}
-function vegGeos(kind){if(VEG[kind])return VEG[kind];const r=rng(kind.length*131+7),out=[];for(let v=0;v<6;v++){const P=[];if(kind==="palm")palm(P,0,0,r,0);else if(kind==="acacia")acacia(P,0,0,r,0);else tree(P,0,0,r,0);const g=merge(P);g.userData.keep=true;out.push(g)}return VEG[kind]=out}
-function buildVeg(r){const d=new THREE.Object3D();for(const kind in VPOS){const L=VPOS[kind];if(!L.length)continue;const geos=vegGeos(kind),bk=geos.map(()=>[]);L.forEach(p=>bk[(r()*geos.length)|0].push(p));bk.forEach((L2,v)=>{if(!L2.length)return;const im=new THREE.InstancedMesh(geos[v],VMAT,L2.length);L2.forEach(([x,z,s],i)=>{d.position.set(x,H(x,z)-.05,z);d.rotation.set(0,r()*6.283,0);d.scale.setScalar(s||(.82+r()*.36));d.updateMatrix();im.setMatrixAt(i,d.matrix)});im.castShadow=im.receiveShadow=true;im.userData={from:0,to:99,k:"veg"};propG.add(im)})}}
+function vegGeos(kind){if(VEG[kind])return VEG[kind];const r=rng(kind.length*131+7),out=[];for(let v=0;v<6;v++){const P=[];if(kind==="palm")palm(P,0,0,r,0);else if(kind==="acacia")acacia(P,0,0,r,0);else if(kind==="oak")oak(P,0,0,r,0);else if(kind==="grass")grassTuft(P,r);else tree(P,0,0,r,0);const g=merge(P);g.userData.keep=true;out.push(g)}return VEG[kind]=out}
+function buildVeg(r){const d=new THREE.Object3D();for(const kind in VPOS){const L=VPOS[kind];if(!L.length)continue;const geos=vegGeos(kind),bk=geos.map(()=>[]);L.forEach(p=>bk[(r()*geos.length)|0].push(p));bk.forEach((L2,v)=>{if(!L2.length)return;const im=new THREE.InstancedMesh(geos[v],VMAT,L2.length);L2.forEach(([x,z,s],i)=>{d.position.set(x,H(x,z)-.05,z);d.rotation.set(0,r()*6.283,0);d.scale.setScalar(s||(.82+r()*.36));d.updateMatrix();im.setMatrixAt(i,d.matrix)});im.castShadow=kind!=="grass";im.receiveShadow=true;im.userData={from:0,to:99,k:"veg"};propG.add(im)})}}
 const MUD=["#d9c3a0","#cdb38a","#e3d1ae","#c7a77e","#d4b994"],STONE=["#cfc1a4","#bfae8f","#d9cdb3","#b8a88c","#c6b89c"];
 function Wf(x,z,ry){const cs=Math.cos(ry),sn=Math.sin(ry);return (dx,dz)=>[x+dx*cs+dz*sn,z-dx*sn+dz*cs]}
 function courtyard(P,x,z,w,d,ry,r,cols){
@@ -1337,6 +1348,7 @@ function town(P,t,r){
     if(k===0&&t.market){bazaar(P,c.x,c.z,bs,ry,r);return}
     if(k%10===5){wellPlaza(P,c.x,c.z,bs,ry,r);return}
     const gp=t.gardens??.2;
+    if(t.style==="balkan"){if(ty<gp){const W=Wf(c.x,c.z,ry);for(let k2=0;k2<4;k2++){const [a,b2]=W((r()-.5)*bs*.7,(r()-.5)*bs*.7);VPOS.oak.push([a,b2,.6+r()*.3])}return}const W=Wf(c.x,c.z,ry),q=bs/4;for(const [dx,dz] of [[-q,-q],[q,q],[q,-q]]){if(r()<.15)continue;const [a,b2]=W(dx,dz);houseB(P,a,b2,r,bs/2-.6,bs/2-1.2,ry+(r()<.5?0:Math.PI/2))}return}
     if(ty<gp+c.dc*.25){garden(P,c.x,c.z,bs,bs,ry,r,t.style==="stone");return}
     if(ty<gp+.4)courtyard(P,c.x,c.z,bs-.6,bs-.6,ry,r,cols);
     else{const W=Wf(c.x,c.z,ry),q=bs/4;for(const [dx,dz] of [[-q,-q],[q,-q],[-q,q],[q,q]]){if(r()<.1)continue;const [a,b2]=W(dx+(r()-.5)*.5,dz+(r()-.5)*.5);house(P,a,b2,r,cols,bs/2-.8-r()*.7,bs/2-.8-r()*.7,ry)}}
@@ -1372,10 +1384,23 @@ function tombs(P,p,r){
 }
 function pavilions(P,p,r){
   const cl=["#f1ece0","#b8312a","#e6dcc4","#2e4f8a","#f1ece0","#c9a24a"];let made=0;
+  for(let k=0;k<(p.noble||0);k++){
+    const a0=k/(p.noble)*6.283+.4,x=p.x+Math.cos(a0)*p.r*.45,z=p.z+Math.sin(a0)*p.r*.45;if(nearW(x,z,1.4))continue;
+    const y=H(x,z),R=2.6+r()*.8,h=2.4,c1=["#b8312a","#2e4f8a","#7a2a5a"][k%3],c2="#f1ece0";
+    for(let q=0;q<12;q++){const a=q/12*6.283;part(P,GB,q%2?c1:c2,x+Math.cos(a)*R,y+h/2,z+Math.sin(a)*R,2*R*Math.sin(Math.PI/12)+.06,h,.12,0,-(a+Math.PI/2),0)}
+    part(P,GK,c1,x,y+h+1.2,z,R*2.35,2.4,R*2.35);
+    for(let q=0;q<16;q++){const a=q/16*6.283;part(P,GB,q%2?c2:"#c9a24a",x+Math.cos(a)*(R+.1),y+h-.15,z+Math.sin(a)*(R+.1),.9,.45,.08,0,-(a+Math.PI/2),0)}
+    part(P,GS,"#d6ad5c",x,y+h+2.55,z,.45,.45,.45);
+    part(P,GC,"#4a3624",x+R+1.4,y+3.5,z,.1,7,.1);part(P,GB,c1,x+R+2.3,y+6.2,z,1.8,1.1,.05);part(P,GB,c2,x+R+2.3,y+6.2,z+.03,1.8,.25,.05);
+    part(P,GB,"#2a1f16",x,y+1,z+R+.02,1.1,2,.06);
+  }
   for(let t=0;t<p.n*4&&made<p.n;t++){const a=r()*6.283,d=Math.sqrt(r())*p.r,x=p.x+Math.cos(a)*d,z=p.z+Math.sin(a)*d;if(nearW(x,z,1.3))continue;const y=H(x,z),s=1.5+r()*1.6,c=cl[(r()*cl.length)|0],rf=c==="#f1ece0"||c==="#e6dcc4"?["#b8312a","#2e4f8a","#c9a24a"][(r()*3)|0]:"#f1ece0";
-    part(P,GC,c,x,y+s*.35,z,s*1.6,s*.7,s*1.6);part(P,GK,rf,x,y+s*.7+s*.45,z,s*1.8,s*.9,s*1.8);part(P,GC,"#5a4330",x,y+s*1.6+.5,z,.06,1,.06);part(P,GB,cl[1+((r()*3)|0)],x+.35,y+s*1.6+.85,z,.7,.3,.03);made++}
+    part(P,GC,c,x,y+s*.35,z,s*1.6,s*.7,s*1.6);part(P,GK,rf,x,y+s*.7+s*.45,z,s*1.8,s*.9,s*1.8);
+    for(let q=0;q<8;q++){const a2=q/8*6.283;part(P,GB,rf,x+Math.cos(a2)*s*.82,y+s*.66,z+Math.sin(a2)*s*.82,s*.55,.22,.05,0,-(a2+Math.PI/2),0)}
+    part(P,GC,"#5a4330",x,y+s*1.6+.5,z,.06,1,.06);part(P,GB,cl[1+((r()*3)|0)],x+.35,y+s*1.6+.85,z,.7,.3,.03);part(P,GB,"#2a1f16",x,y+s*.3,z+s*.8,.5,s*.6,.05);made++}
   for(let k=0;k<(p.w||0);k++){const a=k/(p.w)*6.283+r()*.2,x=p.x+Math.cos(a)*(p.r+4),z=p.z+Math.sin(a)*(p.r+4);if(nearW(x,z,1.3))continue;const y=H(x,z),ry=a+Math.PI/2,W=Wf(x,z,ry);
     part(P,GB,"#7a5a3a",x,y+.95,z,1.4,.7,2.6,0,ry,0);part(P,GB,"#e9e2d0",x,y+1.6,z,1.5,.6,2.2,0,ry,0);for(const [dx,dz] of [[-.75,-.9],[.75,-.9],[-.75,.9],[.75,.9]]){const [a2,b2]=W(dx,dz);part(P,GC,"#4a3624",a2,y+.5,b2,.9,.1,.9,0,ry,Math.PI/2)}}
+  if(p.horses){const hx=p.x+p.r*.6,hz=p.z+p.r*.75,hc=["#6b4a32","#4a3424","#8a6a4a","#2e2620","#a08060"];part(P,GB,"#5a4330",hx,H(hx,hz)+1.1,hz,p.horses*1.3,.05,.05);for(let k=0;k<p.horses;k++){const x=hx-p.horses*.65+k*1.3;horse(P,x,hz+1,Math.PI,hc[(r()*hc.length)|0])}}
 }
 function church(P,x,z,r){
   const y=H(x,z)-.3,c="#d8cdb6",rf="#9a4f36";
@@ -1385,14 +1410,51 @@ function church(P,x,z,r){
   for(const s of [-1,1])for(let k=0;k<3;k++)part(P,GB,"#3a3028",x+s*2.53,y+2.6,z-2.5+k*2.5,.06,.9,.4);
   AV.push([x-4,z-6,x+4,z+8]);
 }
+const GT3=keep(new THREE.CylinderGeometry(.5,.5,1,3));
+function houseB(P,x,z,r,W,D,RY){
+  const w=W??3+r()*2.2,d=D??2.6+r()*1.6,h=2.1+r()*1.2,y=H(x,z)-.4,ry=RY??r()*6.28,cs=Math.cos(ry),sn=Math.sin(ry),Wp=(dx,dz)=>[x+dx*cs+dz*sn,z-dx*sn+dz*cs],
+    wc=["#ece5d4","#ddcca6","#e6d8ba","#d3c3a2"][(r()*4)|0],rc=["#a8452c","#b5532f","#8f3d28","#9c4a30"][(r()*4)|0],sh=["#4a6a5a","#3f5a7a","#6a4a32"][(r()*3)|0],top=y+.7+h;
+  part(P,GB,"#8f8577",x,y+.35,z,w+.14,.7,d+.14,0,ry,0);
+  part(P,GB,wc,x,y+.7+h/2,z,w,h,d,0,ry,0);
+  const rh=1.2+r()*.6,sz=rh/.75;
+  part(P,GT3,rc,x,top+.25*sz,z,(d+.7)/.866,w+.55,sz,-Math.PI/2,ry,Math.PI/2);
+  part(P,GB,shade(rc,.8),x,top+.02,z,w+.6,.1,d+.7,0,ry,0);
+  let [a,b2]=Wp(w*.28,-d*.12);part(P,GB,"#8f8577",a,top+rh*.75,b2,.5,1.5,.5,0,ry,0);
+  [a,b2]=Wp(-w*.15,d/2+.03);part(P,GB,"#5a3a24",a,y+1.45,b2,.75,1.5,.07,0,ry,0);
+  for(const k of [.25,-.42])for(const side of [1,-1]){if(side<0&&k<0)continue;[a,b2]=Wp(k*w,side*(d/2+.03));part(P,GB,"#2c2016",a,y+.7+h*.62,b2,.5,.55,.05,0,ry,0);for(const s2 of [-1,1]){[a,b2]=Wp(k*w+s2*.38,side*(d/2+.05));part(P,GB,sh,a,y+.7+h*.62,b2,.22,.6,.04,0,ry,0)}}
+  if(r()<.35){[a,b2]=Wp(-w/2-.9,0);part(P,GB,"#6a4f33",a,y+1.1,b2,1.6,.1,d*.9,0,ry,.25);for(const s2 of [-1,1]){const [c1,c2]=Wp(-w/2-1.5,s2*d*.38);part(P,GC,"#5a4330",c1,y+.6,c2,.1,1.2,.1)}}
+}
+function mill(P,x,z,r){
+  houseB(P,x,z,r,4.6,3.4,0);const y=H(x,z),wx=x+3.3;
+  part(P,GT,"#4a3624",wx,y+1.5,z,3.2,3.2,1.6,0,Math.PI/2,0);part(P,GT,"#4a3624",wx+.5,y+1.5,z,3.2,3.2,1.6,0,Math.PI/2,0);
+  for(let k=0;k<10;k++){const a=k/10*6.283;part(P,GB,"#6a4f33",wx+.25,y+1.5+Math.sin(a)*1.45,z+Math.cos(a)*1.45,.7,.1,.55,a,0,0)}
+  part(P,GC,"#3a2a1c",wx+.25,y+1.5,z,.25,1.2,.25,0,0,Math.PI/2);
+  part(P,GB,"#6a4f33",wx-.6,y+2.8,z,1.6,.2,.4);AV.push([x-4,z-4,x+6,z+4]);
+}
+function horse(P,x,z,ry,c){
+  const y=H(x,z),W=Wf(x,z,ry);const b=(dx,dy,dz,sx,sy,sz,col,rx)=>{const [a,b2]=W(dx,dz);part(P,GB,col,a,y+dy,b2,sx,sy,sz,rx||0,ry,0)};
+  b(0,1.0,0,.5,.5,1.25,c);for(const [lx,lz] of [[-.17,-.45],[.17,-.45],[-.17,.45],[.17,.45]])b(lx,.42,lz,.13,.8,.13,shade(c,.8));
+  b(0,1.35,-.65,.25,.62,.3,c,-.55);b(0,1.62,-.88,.22,.25,.5,c);b(0,1.05,.68,.1,.5,.1,"#2a1f16",.6);
+}
+function oak(P,x,z,r,Y){
+  const y=Y??H(x,z),h=2.4+r()*1.6,pal=["#6f7d3a","#7f8a3c","#a88a34","#b0702a","#8a4426","#5f6f34","#c08a30","#7a8f44"];
+  part(P,GC,"#4e3e30",x,y+h/2,z,.42,h,.42);
+  for(let k=0;k<3;k++){const a=r()*6.283;part(P,GC,"#4e3e30",x+Math.cos(a)*.6,y+h*.85,z+Math.sin(a)*.6,.18,1.6,.18,Math.sin(a)*.7,0,-Math.cos(a)*.7)}
+  const n=6+((r()*3)|0);for(let k=0;k<n;k++){const a=r()*6.283,d=r()*1.5;part(P,GS,pal[(r()*pal.length)|0],x+Math.cos(a)*d,y+h+.5+r()*1.7,z+Math.sin(a)*d,2+r()*1.3,1.6+r()*.9,2+r()*1.3)}
+}
+function grassTuft(P,r){const gc=["#7d8f45","#8a9a4c","#6b7d3a","#a59a55","#94a256","#b0a060"];for(let k=0;k<5;k++){const a=r()*6.283,d=r()*.3;part(P,GK4,gc[(r()*gc.length)|0],Math.cos(a)*d,.3,Math.sin(a)*d,.1,.6+r()*.5,.1,(r()-.5)*.7,0,(r()-.5)*.7)}}
+function ford(P,p,r){const w=CB._w[0];if(!w)return;const q=w.P.reduce((m,pt)=>Math.hypot(pt[0]-p.x,pt[1]-p.z)<Math.hypot(m[0]-p.x,m[1]-p.z)?pt:m,w.P[0]),wy=H(q[0],q[1])+w.d*.45;for(let i=0;i<46;i++){const x=p.x+(r()-.5)*w.w*1.8,z=p.z+(r()-.5)*5,s=.7+r()*.9;part(P,GD,["#8f897e","#a09a8e","#7a756c"][i%3],x,wy-.12,z,s,.45,s,r(),r()*3,0)}}
 function mkProp(p,r,canals){
   const P=[];let obj=null;
   if(p.k==="city"||p.k==="village"){const cols=p.k==="city"?["#d9c3a0","#cdb38a","#e3d1ae","#c7a77e"]:["#cfc1a4","#bfae8f","#d9cdb3"];let made=0;for(let t=0;t<p.n*5&&made<p.n;t++){const a=r()*6.283,d=Math.sqrt(r())*p.r,x=p.x+Math.cos(a)*d,z=p.z+Math.sin(a)*d;if(blocked(x,z,1.7))continue;house(P,x,z,r,cols);made++}}
   if(p.k==="palms"){let made=0;for(let t=0;t<p.n*5&&made<p.n;t++){const a=r()*6.283,d=p.r0+Math.sqrt(r())*(p.r-p.r0),x=p.x+Math.cos(a)*d,z=p.z+Math.sin(a)*d;if(blockedV(x,z,.95))continue;VPOS.palm.push([x,z]);made++}}
-  if(p.k==="trees"){let made=0;for(let t=0;t<p.n*5&&made<p.n;t++){const a=r()*6.283,d=p.r0+Math.sqrt(r())*(p.r-p.r0),x=p.x+Math.cos(a)*d,z=p.z+Math.sin(a)*d;if(blockedV(x,z,1.1))continue;VPOS.tree.push([x,z]);made++}}
+  if(p.k==="trees"){let made=0;for(let t=0;t<p.n*5&&made<p.n;t++){const a=r()*6.283,d=p.r0+Math.sqrt(r())*(p.r-p.r0),x=p.x+Math.cos(a)*d,z=p.z+Math.sin(a)*d;if(blockedV(x,z,1.1))continue;VPOS[p.kind||"tree"].push([x,z]);made++}}
   if(p.k==="acacias"){let made=0;for(let t=0;t<p.n*14&&made<p.n;t++){const x=(r()-.5)*230,z=(r()-.5)*230;if(Math.abs(x)<64&&Math.abs(z)<60)continue;if(blockedV(x,z,1.2))continue;VPOS.acacia.push([x,z]);made++}}
   if(p.k==="grove"){for(let i=0;i<p.rows;i++)for(let j=0;j<p.cols;j++){const x=p.x+(j-(p.cols-1)/2)*p.sp+(r()-.5),z=p.z+(i-(p.rows-1)/2)*p.sp+(r()-.5);VPOS.tree.push([x,z])}AV.push([p.x-p.cols*p.sp/2-2,p.z-p.rows*p.sp/2-2,p.x+p.cols*p.sp/2+2,p.z+p.rows*p.sp/2+2])}
   if(p.k==="town")town(P,p,r);
+  if(p.k==="mill")mill(P,p.x,p.z,r);
+  if(p.k==="ford")ford(P,p,r);
+  if(p.k==="grass"){let made=0;for(let t=0;t<p.n*2&&made<p.n;t++){const x=(r()-.5)*290,z=(r()-.5)*290;if(blocked(x,z,1.05)||slope(x,z)>.6)continue;VPOS.grass.push([x,z,.6+r()*.7]);made++}}
   if(p.k==="pavilions")pavilions(P,p,r);
   if(p.k==="church")church(P,p.x,p.z,r);
   if(p.k==="fortress")fortress(P,p.x,p.z,p.s||12,r);
@@ -1451,9 +1513,9 @@ function buildTrench(b,r){
   trenchMesh.userData={from:0,to:99,k:"tm"};trenchDeco.userData={from:0,to:99,k:"td"};propG.add(trenchMesh,trenchDeco);
 }
 let propG=new THREE.Group();scene.add(propG);
-const PRI={clear:-1,church:0,fortress:0,tombs:0,pavilions:2,mosque:0,fort:0,hawd:0,fields:1,grove:1,towers:2,town:2.5,city:3,village:3,wells:3,hut:3,camp:3,palms:4,trees:4,acacias:5};
+const PRI={clear:-1,church:0,mill:0,ford:0,grass:9,fortress:0,tombs:0,pavilions:2,mosque:0,fort:0,hawd:0,fields:1,grove:1,towers:2,town:2.5,city:3,village:3,wells:3,hut:3,camp:3,palms:4,trees:4,acacias:5};
 function buildProps(b){
-  scene.remove(propG);disposeAll(propG);propG=new THREE.Group();const r=rng(b.seed*97);AV=[];CLR=[];VPOS={palm:[],acacia:[],tree:[]};CB=b;
+  scene.remove(propG);disposeAll(propG);propG=new THREE.Group();const r=rng(b.seed*97);AV=[];CLR=[];VPOS={palm:[],acacia:[],tree:[],oak:[],grass:[]};CB=b;
   const canals=[],P=[];
   buildTrench(b,r);
   for(const p of [...b.props].sort((a,c)=>(PRI[a.k]??6)-(PRI[c.k]??6))){const o=mkProp(p,r,canals);if(o)propG.add(o)}
@@ -1556,6 +1618,26 @@ const dust=new THREE.Points(dGeo,new THREE.ShaderMaterial({uniforms:dU,transpare
  vertexShader:"attribute float a;attribute float s;varying float va;uniform float sc;void main(){va=a;vec4 mv=modelViewMatrix*vec4(position,1.0);gl_PointSize=s*sc/max(1.0,-mv.z);gl_Position=projectionMatrix*mv;}",
  fragmentShader:"uniform sampler2D tex;uniform vec3 col;varying float va;void main(){vec4 t=texture2D(tex,gl_PointCoord);gl_FragColor=vec4(col,t.a*va);}"}));
 dust.frustumCulled=false;dust.renderOrder=3;scene.add(dust);
+function mkPS(n,col){
+  const pos=new Float32Array(n*3),vel=new Float32Array(n*3),a=new Float32Array(n),s=new Float32Array(n),s0=new Float32Array(n),L=new Float32Array(n),M=new Float32Array(n),am=new Float32Array(n);let i0=0;
+  const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.BufferAttribute(pos,3));g.setAttribute("a",new THREE.BufferAttribute(a,1));g.setAttribute("s",new THREE.BufferAttribute(s,1));
+  const u={tex:dU.tex,col:{value:new THREE.Color(col)},sc:dU.sc};
+  const pts=new THREE.Points(g,new THREE.ShaderMaterial({uniforms:u,transparent:true,depthWrite:false,vertexShader:dust.material.vertexShader,fragmentShader:dust.material.fragmentShader}));pts.frustumCulled=false;pts.renderOrder=3;scene.add(pts);
+  return {u,emit(x,y,z,sz,vx,vy,vz,life,amax){const i=i0++%n;pos[i*3]=x;pos[i*3+1]=y;pos[i*3+2]=z;vel[i*3]=vx;vel[i*3+1]=vy;vel[i*3+2]=vz;s0[i]=sz;L[i]=M[i]=life;am[i]=amax},
+    step(dt){for(let i=0;i<n;i++){if(L[i]>0){L[i]-=dt;const t=1-L[i]/M[i];pos[i*3]+=vel[i*3]*dt;pos[i*3+1]+=vel[i*3+1]*dt;pos[i*3+2]+=vel[i*3+2]*dt;s[i]=s0[i]*(1+t*1.5);a[i]=Math.sin(Math.PI*Math.min(1,t))*am[i]}else a[i]=0}g.attributes.position.needsUpdate=g.attributes.a.needsUpdate=g.attributes.s.needsUpdate=true},
+    clear(){L.fill(0)}};
+}
+const SMK=mkPS(900,"#3d3833"),MST=mkPS(800,"#e4eaf0");
+function stepFX2(dt){
+  const P=B[cur].ph[ph],R=Math.random;
+  if(fxOn&&tr>.3){
+    if(P.smoke)for(const [x,z] of P.smoke)if(R()<dt*7)SMK.emit(x+(R()-.5)*2,H(x,z)+2.2,z+(R()-.5)*2,3+R()*2,.9+(R()-.5),2.2+R(),(R()-.5),4.5,.55);
+    const w=CB._w[0];
+    if(P.mist&&w)for(let k=0;k<2;k++){if(R()>dt*22)continue;const q=w.P[(R()*w.P.length)|0];MST.emit(q[0]+(R()-.5)*w.w*1.6,H(q[0],q[1])+w.d*.45+.9,q[1]+(R()-.5)*4,10+R()*8,(R()-.5)*.6,.12,(R()-.5)*.6,7,.2)}
+    if(P.splash&&w)for(let k=0;k<3;k++){const n=w.P.length,q=w.P[Math.floor(n*(.38+R()*.24))];MST.emit(q[0]+(R()-.5)*w.w*.9,H(q[0],q[1])+w.d*.45+.25,q[1]+(R()-.5)*3,1+R(),(R()-.5)*2,3+R()*2.5,(R()-.5)*2,.9,.7)}
+  }
+  MST.u.col.value.set("#e4eaf0").lerp(todC.top,.3*todC.st);SMK.step(dt);MST.step(dt);
+}
 function puff(x,y,z,s,vx,vy,vz,life){const i=dI++%DN;dPos[i*3]=x;dPos[i*3+1]=y;dPos[i*3+2]=z;dV[i*3]=vx;dV[i*3+1]=vy;dV[i*3+2]=vz;dS0[i]=s;dL[i]=dM[i]=life}
 function stepDust(dt){for(let i=0;i<DN;i++){if(dL[i]>0){dL[i]-=dt;const t=1-dL[i]/dM[i];dPos[i*3]+=dV[i*3]*dt;dPos[i*3+1]+=dV[i*3+1]*dt;dPos[i*3+2]+=dV[i*3+2]*dt;dS[i]=dS0[i]*(1+t*1.6);dA[i]=Math.sin(Math.PI*Math.min(1,t))*.34}else dA[i]=0}dGeo.attributes.position.needsUpdate=true;dGeo.attributes.a.needsUpdate=true;dGeo.attributes.s.needsUpdate=true}
 
@@ -1672,7 +1754,7 @@ loadBattle=i=>{
   if(tacMesh)scene.remove(tacMesh);tacMesh=new THREE.Mesh(terrain.geometry,tacMat);tacMesh.renderOrder=1;scene.add(tacMesh);buildMiniBase(b);
   placeLabs.forEach(p=>p.e.remove());
   placeLabs=b.places.map(p=>{const e=mkLabel(p.t,"pl");const o={...p,e};e.addEventListener("click",ev=>{ev.stopPropagation();const r=stage.getBoundingClientRect();showTip(p.t,p.d,ev.clientX-r.left,ev.clientY-r.top,"#8a6b45");pinned=true});return o});
-  for(let k=0;k<DN;k++)dL[k]=0;
+  for(let k=0;k<DN;k++)dL[k]=0;SMK.clear();MST.clear();
   renderMeta(b);setPhase(0,true);growT=0;
   const c=b.ph[0].cam||b.cam;aimCam(c,false,{p:new THREE.Vector3(c.p[0]*1.6,c.p[1]*1.7+40,c.p[2]*1.6),t:new THREE.Vector3(...c.t)});
   if(location.hash!=="#"+b.id)history.replaceState(null,"","#"+b.id);
@@ -1707,17 +1789,18 @@ function frame(now){
   }
   for(const p of propG.children){
     const u=p.userData;p.visible=ph>=u.from&&ph<=u.to;
-    if(u.k==="fires"&&p.visible)for(const f of u.fl){const q=1+.22*Math.sin(time*13+f.ph)+.12*Math.sin(time*31+f.ph*2);f.flame.scale.set(.62,1.25*q,.62);f.glow.material.opacity=.42+.18*Math.sin(time*9+f.ph)}
+    if(u.k==="fires"&&p.visible)for(const f of u.fl){const q=1+.22*Math.sin(time*13+f.ph)+.12*Math.sin(time*31+f.ph*2);f.flame.scale.set(.62*f.sc,1.25*q*f.sc,.62*f.sc);f.glow.material.opacity=.42+.18*Math.sin(time*9+f.ph)}
     if(u.pulse){p.scale.setScalar(1+Math.sin(time*3)*.06);p.material.opacity=.6+Math.sin(time*3)*.3}
   }
   if(TB){const f=ph===0?growT:1;setTrench(f);if(trenchDeco)trenchDeco.visible=f>=.999}
   WATER.normalMap.offset.y-=dt*.05;WATER.normalMap.offset.x=Math.sin(time*.3)*.02;
   for(const m of arrowMats)m.opacity=.9*Math.min(1,k*1.3);
   for(const t of arrowTex)t.offset.x-=dt*.9;
-  stepFx(dt);dU.col.value.set("#d9c6a2").lerp(todC.top,.35*todC.st);stepDust(dt);
+  stepFx(dt);dU.col.value.set("#d9c6a2").lerp(todC.top,.35*todC.st);stepDust(dt);stepFX2(dt);
   if(ct<1){ct=Math.min(1,ct+dt/cdur);const kk=ease(ct);camera.position.lerpVectors(camF.p,camT.p,kk);camera.position.y+=Math.sin(Math.PI*kk)*camF.p.distanceTo(camT.p)*.12;controls.target.lerpVectors(camF.t,camT.t,kk)}
   if(followG){_fa.set(followG.cC.x,H(followG.cC.x,followG.cC.z),followG.cC.z);_fb.copy(_fa).sub(controls.target).multiplyScalar(Math.min(1,dt*4));controls.target.add(_fb);camera.position.add(_fb)}
   controls.update();
+  {const sx=Math.round(controls.target.x/4)*4,sz=Math.round(controls.target.z/4)*4;sun.target.position.set(sx,0,sz);sun.position.set(sx+todC.d.x*260,todC.d.y*260,sz+todC.d.z*260)}
   sky.position.copy(camera.position);stars.position.copy(camera.position);
   renderer.render(scene,camera);
   tacMat.opacity+=((tacOn?.95:0)-tacMat.opacity)*Math.min(1,dt*5);tacMesh&&(tacMesh.visible=tacMat.opacity>.01);
