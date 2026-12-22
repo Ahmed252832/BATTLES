@@ -1,0 +1,21 @@
+# The four battles, in 3D
+
+An interactive 3D website about four battles from early Islamic history: Badr (624), Uhud (625), the Trench / al-Khandaq (627) and Mu'tah (629).
+
+- Step through each battle, or press Play, and watch the armies move over 3D terrain with day, night and weather.
+- Hover over an army to learn who it was, and double-click it to follow it with the camera.
+- Press **T** to switch on the tactical view: zones of control, key ground, threats and lines of movement drawn on the ground.
+- Read the fact file for each battle: background, forces and losses, key people, Quran and hadith references, tactics and lessons, and what happened next.
+
+No people are depicted. The Prophet (ﷺ), his companions and all fighters are shown only as formation stands, flags and labels.
+
+## Running it
+
+It is a single file. Open `index.html` in a browser, or host it with GitHub Pages:
+Settings → Pages → Deploy from a branch → `main` / root.
+
+The 3D view uses [three.js](https://threejs.org) r128, loaded from a CDN, so an internet connection is needed.
+
+## Sources and accuracy
+
+Positions and movements are simplified reconstructions from the traditional sira and maghazi accounts (Ibn Ishaq, al-Waqidi, Ibn Sa'd) and the hadith collections. Terrain and distances are schematic, and troop numbers are approximate.
