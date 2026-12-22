@@ -134,6 +134,11 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,[t
   <div class="cards" id="cards"></div>
 </div></section>
 <section class="sec" style="padding-top:0"><div class="in">
+  <h2>Later battles</h2>
+  <p class="lead">Battles from later Islamic history, built in the same way.</p>
+  <div class="cards" id="cards2"></div>
+</div></section>
+<section class="sec" style="padding-top:0"><div class="in">
   <h2>How to explore</h2>
   <p class="lead">Every campaign page works the same way.</p>
   <div class="how">
@@ -158,6 +163,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,[t
 #tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
 #tabs button{flex:none;min-height:42px;padding:6px 14px;border:1px solid #ffffff40;background:transparent;color:#f5efe3;border-radius:999px;font-weight:600;display:flex;gap:7px;align-items:baseline}
 #tabs button small{font-weight:400;opacity:.7;font-size:12.5px}
+#tabs .tsep{flex:none;align-self:center;font-size:12.5px;font-weight:700;color:#cfc4ad;padding:0 2px 0 8px;border-left:1px solid #ffffff40}
 #tabs button[aria-selected=true]{background:#d6ad5c;border-color:#d6ad5c;color:#1b1307}
 main{display:grid;grid-template-columns:minmax(0,1fr) 410px;border-bottom:1px solid var(--line)}
 .stage{position:relative;height:max(500px,calc(100vh - 290px));overflow:hidden;background:#cdb995}
@@ -355,6 +361,8 @@ table.st{width:100%;border-collapse:collapse;font-size:15.5px}
     <svg id="map" role="img" aria-label="Schematic map of western Arabia and southern Syria with the six campaign sites"></svg>
     <ol class="tl" id="tl"></ol>
   </div>
+  <h2 style="font-size:30px;margin-top:48px">Later battles</h2>
+  <ol class="tl" id="tl2" style="margin-top:14px;max-width:760px"></ol>
 </div></section>
 </div>
 
@@ -377,11 +385,11 @@ table.st{width:100%;border-collapse:collapse;font-size:15.5px}
 <section class="sec"><div class="in about">
   <div>
     <h2>What this is</h2>
-    <p>An interactive history of six campaigns from the life of the Prophet Muhammad (ﷺ): Badr, Uhud, the Trench, Khaybar, Mu’tah and Tabuk. Each is rebuilt as a 3D battle map with its terrain, towns, water and armies, told in steps, with a tactical view and a fact file.</p>
+    <p>An interactive history of six campaigns from the life of the Prophet Muhammad (ﷺ): Badr, Uhud, the Trench, Khaybar, Mu’tah and Tabuk. Each is rebuilt as a 3D battle map with its terrain, towns, water and armies, told in steps, with a tactical view and a fact file. Later battles, starting with Maritsa (1371), are built in the same way.</p>
     <h2>No people are shown</h2>
     <p>Out of respect, the Prophet (ﷺ), his companions and every other fighter appear only as formation stands, flags and labels. Animals, buildings and landscape are shown; people are not.</p>
     <h2>How the scenes were made</h2>
-    <p>Positions and movements are simplified reconstructions from the traditional accounts. Terrain is schematic and not to scale, and troop numbers are approximate; where the sources disagree, the text says so. One stand is roughly 10 fighters, except at Tabuk, where one stand is about 100, and the Byzantine army at Mu’tah and the defenders of Khaybar, which are drawn at a symbolic size. Al-Hijr is shown beside Tabuk, though it lies about 300 km to the south.</p>
+    <p>Positions and movements are simplified reconstructions from the traditional accounts. Terrain is schematic and not to scale, and troop numbers are approximate; where the sources disagree, the text says so. One stand is roughly 10 fighters, except at Tabuk and Maritsa, where one stand is about 100, and the Byzantine army at Mu’tah and the defenders of Khaybar, which are drawn at a symbolic size. Al-Hijr is shown beside Tabuk, though it lies about 300 km to the south.</p>
     <p>The tactical zones explain the traditional accounts; their sizes and distances are illustrative. Where a detail comes from Quran commentary (tafsir) instead of the Quran itself, the label says so.</p>
     <h2>Keyboard</h2>
     <table class="keys"><tbody><tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Previous or next step</td></tr><tr><td><kbd>T</kbd></td><td>Tactical view on or off</td></tr><tr><td><kbd>Esc</kbd></td><td>Stop following an army</td></tr><tr><td>Double-click</td><td>Follow an army</td></tr></tbody></table>
@@ -396,6 +404,7 @@ table.st{width:100%;border-collapse:collapse;font-size:15.5px}
       <li><b>Ibn Sa‘d, al-Tabaqat al-Kabir</b><span>Biographies of the companions and campaign lists.</span></li>
       <li><b>Al-Tabari, Tarikh al-Rusul wa al-Muluk</b><span>The great early history that gathers many of these reports.</span></li>
       <li><b>Theophanes the Confessor, Chronographia</b><span>A Byzantine chronicle of the early 9th century that records Mu’tah.</span></li>
+      <li><b>For Maritsa</b><span>Modern histories of the Ottoman Balkans, including John V. A. Fine’s and George Ostrogorsky’s; troop numbers there are especially uncertain.</span></li>
     </ul>
     <h2>Built with</h2>
     <p>3D rendering by <a href="https://threejs.org">three.js</a>. The code is open on <a href="https://github.com/Ahmed252832/BATTLES">GitHub</a>.</p>
@@ -794,10 +803,76 @@ const B=[
   "Ka‘b ibn Malik and his two companions were forgiven after fifty days; Ka‘b’s account is among the most detailed narrations in Sahih al-Bukhari.",
   "Tabuk was the Prophet’s last expedition. Within a few years of his death, Muslim armies crossed this frontier into Syria."],
  dk:["Surah At-Tawbah, much of which concerns Tabuk, is the only surah that does not begin with the Basmala.","The army had so few mounts that men took turns riding, and it was so short of supplies that it is remembered as the Army of Hardship (Jaysh al-‘Usrah)."]}
+,
+{id:"maritsa",era:"later",name:"Maritsa",year:"1371 CE",date:"773 AH · 26 September 1371 CE",place:"Chernomen (today Ormenio, Greece), on the Maritsa river west of Edirne",
+ f:{ml:"Ottomans",m:2400,mt:"800–4,000",e:45000,et:"20,000–70,000",en:"Serbs",ec:COL.q},
+ sum:"A night attack on the Maritsa river. A small Ottoman force surprised a far larger Serbian army in its camp, killed both its leaders and opened the Balkans to Ottoman expansion.",
+ cmd:"Ottomans: Lala Şahin Pasha, with Evrenos Bey (some sources name Hacı İlbey). Serbs: King Vukašin Mrnjavčević and his brother, Despot Jovan Uglješa.",
+ out:"Decisive Ottoman victory. Both Serbian leaders were killed, and the southern Serbian lords became Ottoman vassals.",
+ cam:{p:[90,80,112],t:[0,0,0]},gr:["#8f9c62","#6b6450","#77874f"],seed:83,
+ bumps:[[-86,-96,16,30],[64,-104,14,28],[96,84,10,26],[-100,70,10,24]],
+ water:[{pts:[[-50,-135],[-40,-80],[-47,-30],[-38,10],[-45,60],[-36,135]],w:10,d:2.4}],
+ props:[{k:"pavilions",x:8,z:-2,n:46,r:30,w:14},{k:"town",x:-84,z:42,w:30,d:22,bs:9,style:"stone",gardens:.2,tw:0,camels:0},{k:"church",x:-78,z:24},
+  {k:"fields",x:50,z:64,cols:4,rows:3,pw:7,pd:6,crop:"wheat",walls:1},{k:"fields",x:-96,z:-20,cols:3,rows:3,pw:7,pd:6,crop:"wheat",walls:1},
+  {k:"fires",pts:[[-4,-8],[14,6],[24,-16],[0,16],[-14,-20],[30,10]],from:1,to:2},
+  {k:"clear",r:[-40,-44,52,40]},{k:"clear",r:[-36,78,44,114]},{k:"clear",r:[56,-92,134,4]},
+  {k:"trees",x:70,z:-60,n:80,r:30,r0:0},{k:"trees",x:-96,z:-64,n:60,r:30,r0:0},{k:"trees",x:84,z:74,n:60,r:30,r0:0},{k:"trees",x:0,z:0,n:160,r:130,r0:84}],
+ places:[{t:"The Maritsa",x:-45,z:-66,d:"The Maritsa (Evros in Greek, Meriç in Turkish) flows south to the Aegean. Thousands of fleeing Serbs drowned in it."},{t:"Chernomen",x:-84,z:42,d:"Today the village of Ormenio in Greece; it gives the battle its other name."},{t:"→ Edirne (Adrianople)",x:136,z:0,d:"The Ottoman capital in Europe, about 30 km to the east, which the Serbian army hoped to take by surprise."},{t:"↖ To Serres and Macedonia",x:-116,z:-112,d:"The Serbian lords’ lands lay to the west, around Serres and in Macedonia."}],
+ groups:[
+  {name:"Serbian infantry",col:"q",n:360,c:30,sp:1.5,fl:4,i:"The bulk of the Serbian army. Sources give the whole force anything from 20,000 to 70,000 men; here one stand is about 100.",s:[{x:-10,z:98,c:30,a:-90,l:"Serbian army marches east"},{x:0,z:6,c:30,lo:1.5,l:"Serbian camp at Chernomen"},{x:0,z:6,c:30,lo:1.7,f:1,l:"Caught asleep"},{x:-34,z:10,c:18,lo:2,n:200,f:1,l:"Flight into the river"},{x:-62,z:18,c:14,lo:2.3,n:60,l:"Survivors scatter"}]},
+  {name:"Serbian heavy cavalry",col:"q2",cav:1,n:160,c:20,sp:2,fl:3,i:"Armoured knights and nobles of the Serbian lords. Their heavy armour became a deadly burden in the river.",s:[{x:18,z:100,c:12,a:-90},{x:24,z:-16,c:16,lo:1.4},{x:24,z:-16,c:16,lo:1.6,f:1},{x:-30,z:-20,c:12,lo:2,n:80,f:1},{x:-64,z:-16,c:10,lo:2.3,n:30,l:""}]},
+  {name:"Lala Şahin Pasha’s raiders",col:"m",cav:1,n:20,c:10,sp:2.2,fl:2,i:"Ottoman frontier cavalry under Lala Şahin Pasha, beylerbey of Rumelia. Estimates of the whole Ottoman force run from 800 to about 4,000.",s:[{x:122,z:-34,c:10,a:90,l:"Ottoman frontier force"},{x:84,z:-22,c:10,a:90},{x:32,z:4,c:10,a:90,f:1,l:"Night attack from the east"},{x:-12,z:8,c:10,a:90,f:1,l:"Pursuit to the river"},{x:-20,z:8,c:10,a:90,l:"Ottoman victory"}]},
+  {name:"Evrenos Bey’s raiders",col:"m",cav:1,n:20,c:10,sp:2.2,fl:1,i:"Raiders under Evrenos Bey, one of the great Ottoman frontier commanders.",s:[{x:122,z:-72,c:10,a:90,l:""},{x:64,z:-66,c:10,a:135},{x:18,z:-36,c:10,a:135,f:1,l:"Evrenos strikes from the north"},{x:-16,z:-26,c:10,a:90,f:1,l:""},{x:-24,z:-24,c:10,a:90,l:""}]}
+ ],
+ ph:[
+  {t:"The march on Edirne",tod:"day",n:"With Sultan Murad I away in Anatolia, Despot Jovan Uglješa and his brother King Vukašin led a large Serbian army east down the Maritsa valley. They aimed to strike the Ottoman capital at Edirne by surprise and drive the Ottomans out of Europe.",
+   w:"Striking while the Sultan and his main army were away looked like the Serbs’ best chance.",ar:[{p:[[-60,120],[-30,104],[0,98]],c:"q"},{p:[[150,-30],[136,-32]],c:"m"}]},
+  {t:"Camp at Chernomen",tod:"dusk",n:"The army camped near the village of Chernomen, about 30 km west of Edirne, with the river close behind it. Lala Şahin Pasha, the Ottoman commander in Europe, had far fewer men, but he chose to attack instead of waiting for the Sultan.",
+   w:"A huge camp with a river at its back had nowhere to go if it was surprised.",ar:[{p:[[-6,90],[0,50],[2,22]],c:"q"},{p:[[120,-30],[96,-24]],c:"m"},{p:[[120,-72],[76,-66]],c:"m"}]},
+  {t:"The night raid",tod:"night",n:"In the dark, Ottoman raiders under Lala Şahin Pasha and Evrenos Bey fell on the sleeping camp from more than one side. The Serbs were caught unprepared, and panic spread through the tents before the army could form up.",
+   w:"Surprise at night cancels out numbers: an army that cannot form up cannot fight.",ar:[{p:[[80,-20],[50,-6],[36,2]],c:"m"},{p:[[60,-64],[34,-48],[22,-38]],c:"m"}],cam:{p:[64,40,54],t:[8,0,-4]}},
+  {t:"Into the river",tod:"night",n:"Unable to form up in the dark, the Serbian army broke. Thousands were cut down, and thousands more drowned trying to cross the Maritsa, many weighed down by their armour. King Vukašin and Despot Uglješa were both killed; their bodies were never found.",
+   w:"A river at the rear turned a defeat into a catastrophe.",ar:[{p:[[-4,6],[-24,8],[-44,12]],c:"q"},{p:[[16,-20],[-14,-22],[-40,-18]],c:"q2"}],cam:{p:[16,36,64],t:[-34,0,0]}},
+  {t:"Aftermath",tod:"dawn",n:"By morning the Serbian army had ceased to exist. Later legend said the Maritsa ran red with blood. With both leaders dead, southern Serbia and Macedonia lay open to the Ottomans.",
+   w:"One night decided the fate of the southern Balkans for generations.",ar:[{p:[[-50,16],[-80,-30],[-116,-100]],c:"x"}]}
+ ],
+ bg:["In the 1360s the Ottomans crossed into Europe and took Edirne (Adrianople), which became their capital. Their raids pressed on the Serbian lords of Macedonia and Thrace, where the empire of Stefan Dušan had broken into rival domains after his death.",
+  "Despot Jovan Uglješa, ruling around Serres, was closest to the danger. With Sultan Murad I away in Anatolia, he and his brother King Vukašin gathered a large army to strike at Edirne and drive the Ottomans out.",
+  "Sources give the Serbian army anything from 20,000 to 70,000 men. The Ottoman frontier force under Lala Şahin Pasha was far smaller, estimated at between 800 and about 4,000."],
+ st:[["Fighting men","800–4,000","20,000–70,000"],["Leaders killed","None","Both: Vukašin and Uglješa"],["Losses","Light","Most of the army, killed or drowned"]],
+ pp:[
+  {n:"Lala Şahin Pasha",r:"Beylerbey of Rumelia, the first Ottoman governor of the European provinces; led the night attack."},
+  {n:"Evrenos Bey",r:"Ottoman frontier commander and founder of a famous family of raider lords."},
+  {n:"Sultan Murad I",r:"The Ottoman ruler, away in Anatolia during the campaign; the victory greatly strengthened his hold on the Balkans."},
+  {n:"King Vukašin Mrnjavčević",r:"Co-ruler of Serbia and lord of lands in Macedonia; killed in the battle, his body never found.",e:1},
+  {n:"Despot Jovan Uglješa",r:"Lord of Serres and planner of the campaign; killed with his brother.",e:1},
+  {n:"Prince Marko",r:"Vukašin’s son, who became an Ottoman vassal; remembered as Kraljević Marko, a hero of Serbian and Bulgarian epic songs.",x:1},
+  {n:"Emperor Stefan Uroš V",r:"The last Serbian emperor of the Nemanjić line; he died childless a few months after the battle.",x:1}],
+ qh:"In the chronicles and songs",
+ q:[{r:"Ottoman chronicles",t:"Later Ottoman histories remembered the victory as a great frontier triumph, and sometimes confused it with an earlier clash on the Maritsa known as Sırp Sındığı."},
+  {r:"Serbian and Bulgarian epic poetry",t:"The deaths of Vukašin and Uglješa, and the life of Vukašin’s son Marko, became favourite themes of the South Slavic epic songs."},
+  {r:"Modern historians",t:"Maritsa is widely seen as the start of Ottoman dominance over the southern Slavs, and as the prelude to the Battle of Kosovo in 1389."}],
+ af:["Southern Serbia fell under Ottoman power: Vukašin’s son Marko and other lords of Macedonia became Ottoman vassals, owing tribute and troops.",
+  "The last Nemanjić emperor, Stefan Uroš V, died childless a few months later, and the Serbian empire finally broke apart.",
+  "The Bulgarian tsar Ivan Šišman and the Byzantine emperor John V Palaiologos also became vassals of Sultan Murad I.",
+  "The defeat opened the Balkans to the Ottomans and led on to the Battle of Kosovo in 1389."],
+ dk:["The battle is also called Chernomen, after the village; in Turkish it is Çirmen, or the Second Battle of Meriç.","Some historians think an earlier Ottoman victory on the Maritsa, known in Turkish as Sırp Sındığı, may be a confused memory of this battle."]}
 
 ];
 
 const TD={
+ maritsa:{tx:[
+  {h:"Striking while the ruler is away",p:"Strategy",t:"The Serbs planned to hit Edirne while Murad I was in Anatolia, but the frontier commander did not wait for his Sultan."},
+  {h:"The night attack",p:"Surprise",t:"Falling on a sleeping camp in darkness meant the Serbian numbers never came into play."},
+  {h:"Guarding the camp",p:"Security",t:"A huge army that does not secure its camp is open to a small, fast force."},
+  {h:"Ground at the rear",p:"Terrain",t:"With the river behind them, fleeing men were trapped, and armour made the crossing deadly."},
+  {h:"Losing the leaders",p:"Command",t:"The deaths of both commanders left no one to rally the army and broke southern Serbian power."}],
+  ph:[
+  {br:{adv:"Serbs: numbers",key:"The road to Edirne",risk:"Marching deep into Ottoman land"},tz:[{t:"line",pts:[[0,98],[60,60],[132,10]],c:"q",dash:1,l:"Planned march on Edirne"},{t:"circle",x:122,z:-52,r:24,c:"m",l:"Small Ottoman frontier force"}]},
+  {br:{adv:"Serbs: numbers",key:"The camp by the river",risk:"Surprise at night"},tz:[{t:"circle",x:4,z:0,r:32,c:"q",l:"Serbian camp"},{t:"band",pts:[[-47,-60],[-40,0],[-44,60]],w:14,c:"k",l:"River at the camp’s back"}]},
+  {br:{adv:"Ottomans: surprise",key:"The sleeping camp",risk:"Being overwhelmed if the Serbs form up"},tz:[{t:"line",pts:[[84,-22],[36,2]],c:"m",l:"Lala Şahin’s attack"},{t:"line",pts:[[64,-66],[20,-36]],c:"m",l:"Evrenos’s attack"},{t:"ring",x:4,z:0,r:32,c:"q",dash:1,l:"Camp in panic"}]},
+  {br:{adv:"Ottomans",key:"The river crossing",risk:"None for the Ottomans"},tz:[{t:"band",pts:[[-47,-40],[-40,0],[-44,50]],w:12,c:"q",l:"Thousands drown"}]},
+  {br:{adv:"Decisive Ottoman victory",key:"Southern Serbia",risk:"None left on the field"},tz:[{t:"line",pts:[[-44,16],[-116,-100]],c:"x",dash:1,l:"Road to Macedonia lies open"}]}]},
  khaybar:{tx:[
   {h:"Speed and surprise",p:"Surprise",t:"A fast night march and a dawn arrival caught Khaybar before it could organise its defence."},
   {h:"Isolating the enemy",p:"Strategy",t:"Placing the army between Khaybar and the Ghatafan cut it off from its allies before the fighting began."},
@@ -890,9 +965,9 @@ const TL=[
 ];
 
 /* ====================== UI ====================== */
-const bar=(lab,v,c,txt)=>`<div class="br"><span>${lab}</span><div class="tr"><i class="${v==null?"unk":""}" style="width:${v==null?100:Math.max(3,v/10000*100)}%;background:${c}"></i></div><b>${txt}</b></div>`;
-const bars=f=>bar("Muslims",f.m,COL.m,"~"+f.m.toLocaleString("en"))+bar(f.en,f.e,f.ec,f.e==null?f.eu:"~"+f.e.toLocaleString("en"));
-$("tabs").innerHTML=B.map((b,i)=>`<button role="tab" id="tab${i}" aria-selected="false" data-go="${b.id}">${b.name}<small>${b.year.replace(" CE","")}</small></button>`).join("");
+const bar=(lab,v,c,txt,mx)=>`<div class="br"><span>${lab}</span><div class="tr"><i class="${v==null?"unk":""}" style="width:${v==null?100:Math.max(3,Math.min(100,v/mx*100))}%;background:${c}"></i></div><b>${txt}</b></div>`;
+const bars=f=>{const mx=f.e==null?f.m*3:Math.max(f.m,f.e);return bar(f.ml||"Muslims",f.m,COL.m,f.mt||"~"+f.m.toLocaleString("en"),mx)+bar(f.en,f.e,f.ec,f.et||(f.e==null?f.eu:"~"+f.e.toLocaleString("en")),mx)};
+$("tabs").innerHTML=B.map((b,i)=>(b.era&&!B[i-1].era?`<span class="tsep">Later</span>`:"")+`<button role="tab" id="tab${i}" aria-selected="false" data-go="${b.id}">${b.name}<small>${b.year.replace(" CE","")}</small></button>`).join("");
 $("tl").innerHTML=TL.map(e=>e.b!=null?`<li class="b"><span class="y">${e.y}</span><span class="d"></span><div><button data-go="${B[e.b].id}">${e.b===5?"Expedition":"Battle"} of ${B[e.b].name.replace(/^The /,"the ")}</button><p>${e.d}</p></div></li>`:`<li><span class="y">${e.y}</span><span class="d"></span><div><strong>${e.t}</strong><p>${e.d}</p></div></li>`).join("");
 
 let cur=0,ph=0,tr=1,hold=0,playing=false,showLabels=true,autoCam=true,fxOn=!RM;
@@ -909,7 +984,7 @@ function renderMeta(b){
   $("fBg").innerHTML=b.bg.map(p=>`<p>${p}</p>`).join("");
   $("fAf").innerHTML=b.af.map(p=>`<li>${p}</li>`).join("");
   $("fDk").innerHTML=b.dk.map(p=>`<li>${p}</li>`).join("");
-  $("fSt").innerHTML=`<thead><tr><th></th><th>Muslims</th><th>${b.f.en}</th></tr></thead><tbody>${b.st.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</tbody>`;
+  $("fSt").innerHTML=`<thead><tr><th></th><th>${b.f.ml||"Muslims"}</th><th>${b.f.en}</th></tr></thead><tbody>${b.st.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</tbody>`;
   $("fPp").innerHTML=b.pp.map(p=>`<div style="--c:${p.e?b.f.ec:p.x?COL.x:COL.m}"><b>${p.n}</b><span>${p.r}</span></div>`).join("");
   $("fQh").textContent=b.qh;
   $("fQ").innerHTML=b.q.map(q=>`<div><b>${q.r}</b>${q.t}</div>`).join("");
@@ -925,10 +1000,10 @@ function renderPhase(){
   [...$("dots").querySelectorAll("button")].forEach((d,i)=>{d.classList.toggle("done",i<ph);if(i===ph)d.setAttribute("aria-current","step");else d.removeAttribute("aria-current")});$("dockS").textContent=`Step ${ph+1} / ${b.ph.length}`;
 }
 function updPlay(){$("play").textContent=playing?"❚❚":"▶";$("play").setAttribute("aria-label",playing?"Pause":"Play")}
-const AR={badr:"غزوة بدر",uhud:"غزوة أحد",khandaq:"غزوة الخندق",khaybar:"غزوة خيبر",mutah:"معركة مؤتة",tabuk:"غزوة تبوك"};
-const OUT={badr:["Victory","win"],uhud:["Setback","loss"],khandaq:["Siege repelled","win"],khaybar:["Victory","win"],mutah:["Fighting withdrawal",""],tabuk:["No battle",""]};
+const AR={badr:"غزوة بدر",uhud:"غزوة أحد",khandaq:"غزوة الخندق",khaybar:"غزوة خيبر",mutah:"معركة مؤتة",tabuk:"غزوة تبوك",maritsa:"معركة ماريتسا"};
+const OUT={badr:["Victory","win"],uhud:["Setback","loss"],khandaq:["Siege repelled","win"],khaybar:["Victory","win"],mutah:["Fighting withdrawal",""],tabuk:["No battle",""],maritsa:["Ottoman victory","win"]};
 function thumb(id){
-  const P={badr:["#24425a","#e2b07a","#c99560"],uhud:["#3b4c7a","#ef9c66","#c98b5c"],khandaq:["#4f86cf","#e9d6b2","#cdb184"],khaybar:["#123f33","#c89a5e","#a88a5c"],mutah:["#5d8fd0","#ead8b0","#b9a06f"],tabuk:["#4f86cf","#f0c890","#d0a978"]}[id];
+  const P={badr:["#24425a","#e2b07a","#c99560"],uhud:["#3b4c7a","#ef9c66","#c98b5c"],khandaq:["#4f86cf","#e9d6b2","#cdb184"],khaybar:["#123f33","#c89a5e","#a88a5c"],mutah:["#5d8fd0","#ead8b0","#b9a06f"],tabuk:["#4f86cf","#f0c890","#d0a978"],maritsa:["#0b1630","#3a4a6a","#5f7048"]}[id];
   const palm=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0C2-20-1-40 2-58" stroke="#22301f" stroke-width="4" fill="none"/><g fill="#2f5a2a"><path d="M2-58c-16-4-28 3-35 13 12-6 23-8 35-10z"/><path d="M2-58c16-5 29 1 37 12-13-6-25-8-37-9z"/><path d="M2-58c-7-12-20-17-32-16 12 4 21 10 29 18z"/><path d="M2-58c6-13 18-19 31-19-11 5-19 12-27 21z"/></g></g>`;
   const fort=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="${c}"><rect x="-22" y="-26" width="44" height="26"/><rect x="-28" y="-36" width="12" height="36"/><rect x="16" y="-36" width="12" height="36"/><rect x="-6" y="-46" width="14" height="46"/></g>`;
   const rows=(x,y,c,n)=>Array.from({length:n},(_,i)=>`<rect x="${x+(i%8)*14}" y="${y+Math.floor(i/8)*10}" width="11" height="7" rx="1.5" fill="${c}"/>`).join("");
@@ -938,10 +1013,12 @@ function thumb(id){
   if(id==="khandaq")f=`<path d="M0 132 C90 124 180 120 360 132" stroke="#3a2a1c" stroke-width="9" fill="none"/><path d="M0 141 C90 133 180 129 360 141" stroke="#c4a979" stroke-width="4" fill="none"/>${rows(56,148,"#0f6b4f",24)}${rows(70,96,"#a8342a",24)}${rows(214,92,"#cf7d26",24)}${[24,60,252,292,322].map(x=>`<rect x="${x}" y="172" width="24" height="16" fill="#e3d1ae"/><rect x="${x}" y="170" width="24" height="3" fill="#a88a64"/>`).join("")}${palm(196,198,.6)}`;
   if(id==="khaybar")f=`<ellipse cx="90" cy="132" rx="52" ry="17" fill="#6b5e4c"/><ellipse cx="262" cy="122" rx="58" ry="19" fill="#6b5e4c"/>${fort(90,126,1,"#4c4238")}${fort(262,116,1.15,"#4c4238")}${palm(28,192,.8)}${palm(172,198,.9)}${palm(334,192,.8)}${rows(132,160,"#0f6b4f",16)}`;
   if(id==="mutah")f=`<path d="M0 120 C80 100 160 112 240 98 C300 90 330 100 360 96 V200 H0Z" fill="#9c9161" opacity=".85"/>${rows(46,96,"#5d4fa3",40)}${rows(200,96,"#cf7d26",24)}${rows(120,160,"#0f6b4f",16)}<path d="M176 156V130" stroke="#3a2a20" stroke-width="2"/><path d="M176 130h14l-3 4 3 4h-14z" fill="#fff"/>`;
+  if(id==="maritsa")f=`<path d="M70 108 C90 140 60 170 90 200 H150 C120 170 150 140 120 108Z" fill="#2c4f62"/><circle cx="300" cy="36" r="10" fill="#e9e2c8"/>${[200,230,260,290,320].map((x,i)=>`<path d="M${x-12} ${142+i%2*8}l12-16 12 16z" fill="${i%2?"#b8312a":"#e9e2d0"}"/>`).join("")}${rows(180,160,"#a8342a",24)}${rows(250,110,"#0f6b4f",8)}<path d="M240 118 C220 126 214 138 220 150" stroke="#d6ad5c" stroke-width="3" fill="none" stroke-dasharray="6 5"/>`;
   if(id==="tabuk")f=`<path d="M14 140 L36 88 H108 L130 140Z" fill="#9a5638"/><path d="M228 140 L250 78 H328 L350 140Z" fill="#8a4f36"/><ellipse cx="182" cy="150" rx="34" ry="7" fill="#2c6870"/>${palm(162,150,.6)}${palm(204,152,.7)}${rows(70,170,"#0f6b4f",40)}`;
   return `<svg viewBox="0 0 360 200" aria-hidden="true"><defs><linearGradient id="g${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P[0]}"/><stop offset="1" stop-color="${P[1]}"/></linearGradient></defs><rect width="360" height="200" fill="url(#g${id})"/><path d="M0 118 C80 104 160 112 240 106 C300 102 330 110 360 106 V200 H0Z" fill="${P[2]}"/>${f}</svg>`;
 }
-$("cards").innerHTML=B.map(b=>`<button class="card" data-go="${b.id}" aria-label="Open ${b.name} in 3D">${thumb(b.id)}<span class="cb"><span class="row"><h3>${b.name}</h3><span class="ar" lang="ar" dir="rtl">${AR[b.id]}</span></span><span class="row"><span class="tag ${OUT[b.id][1]}">${OUT[b.id][0]}</span><small>${b.date.split("·")[1].trim()}</small></span><p>${b.sum}</p><span>${bars(b.f)}</span><span class="go">Explore in 3D →</span></span></button>`).join("");
+const card=b=>`<button class="card" data-go="${b.id}" aria-label="Open ${b.name} in 3D">${thumb(b.id)}<span class="cb"><span class="row"><h3>${b.name}</h3><span class="ar" lang="ar" dir="rtl">${AR[b.id]}</span></span><span class="row"><span class="tag ${OUT[b.id][1]}">${OUT[b.id][0]}</span><small>${b.date.split("·")[1].trim()}</small></span><p>${b.sum}</p><span>${bars(b.f)}</span><span class="go">Explore in 3D →</span></span></button>`;
+$("cards").innerHTML=B.filter(b=>!b.era).map(card).join("");$("cards2").innerHTML=B.filter(b=>b.era).map(card).join("");$("tl2").innerHTML=B.filter(b=>b.era).map(b=>`<li class="b"><span class="y">${b.year.replace(" CE","")}</span><span class="d"></span><div><button data-go="${b.id}">Battle of ${b.name}</button><p>${b.sum}</p></div></li>`).join("");
 const VIEWS=["home","camp","timeline","about"];let view="home",loaded=false,started=false;
 function show(v){view=v;for(const k of VIEWS)$("v-"+k).hidden=k!==v;document.querySelectorAll(".nav [data-go]").forEach(b=>{if(b.dataset.go===v)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});window.__viewOn=v==="camp"}
 function go(r){
@@ -1293,6 +1370,21 @@ function tombs(P,p,r){
     AV.push([x-w/2-2,z-w/2-2,x+w/2+2,z+w/2+2]);
   }
 }
+function pavilions(P,p,r){
+  const cl=["#f1ece0","#b8312a","#e6dcc4","#2e4f8a","#f1ece0","#c9a24a"];let made=0;
+  for(let t=0;t<p.n*4&&made<p.n;t++){const a=r()*6.283,d=Math.sqrt(r())*p.r,x=p.x+Math.cos(a)*d,z=p.z+Math.sin(a)*d;if(nearW(x,z,1.3))continue;const y=H(x,z),s=1.5+r()*1.6,c=cl[(r()*cl.length)|0],rf=c==="#f1ece0"||c==="#e6dcc4"?["#b8312a","#2e4f8a","#c9a24a"][(r()*3)|0]:"#f1ece0";
+    part(P,GC,c,x,y+s*.35,z,s*1.6,s*.7,s*1.6);part(P,GK,rf,x,y+s*.7+s*.45,z,s*1.8,s*.9,s*1.8);part(P,GC,"#5a4330",x,y+s*1.6+.5,z,.06,1,.06);part(P,GB,cl[1+((r()*3)|0)],x+.35,y+s*1.6+.85,z,.7,.3,.03);made++}
+  for(let k=0;k<(p.w||0);k++){const a=k/(p.w)*6.283+r()*.2,x=p.x+Math.cos(a)*(p.r+4),z=p.z+Math.sin(a)*(p.r+4);if(nearW(x,z,1.3))continue;const y=H(x,z),ry=a+Math.PI/2,W=Wf(x,z,ry);
+    part(P,GB,"#7a5a3a",x,y+.95,z,1.4,.7,2.6,0,ry,0);part(P,GB,"#e9e2d0",x,y+1.6,z,1.5,.6,2.2,0,ry,0);for(const [dx,dz] of [[-.75,-.9],[.75,-.9],[-.75,.9],[.75,.9]]){const [a2,b2]=W(dx,dz);part(P,GC,"#4a3624",a2,y+.5,b2,.9,.1,.9,0,ry,Math.PI/2)}}
+}
+function church(P,x,z,r){
+  const y=H(x,z)-.3,c="#d8cdb6",rf="#9a4f36";
+  part(P,GB,c,x,y+2,z,5,4,9);part(P,GB,rf,x-1.35,y+4.55,z,3.3,.25,9.6,0,0,.6);part(P,GB,rf,x+1.35,y+4.55,z,3.3,.25,9.6,0,0,-.6);
+  part(P,GC,c,x,y+1.7,z+4.6,3.6,3.4,3.6);part(P,GC,c,x,y+5.6,z,2.1,1.8,2.1);part(P,GS,rf,x,y+6.6,z,2.3,1.8,2.3);
+  part(P,GB,"#3a2a1c",x,y+7.9,z,.12,1,.12);part(P,GB,"#3a2a1c",x,y+8.05,z,.6,.12,.12);part(P,GB,"#3a2a1c",x,y+1.1,z-4.55,1,2.2,.1);
+  for(const s of [-1,1])for(let k=0;k<3;k++)part(P,GB,"#3a3028",x+s*2.53,y+2.6,z-2.5+k*2.5,.06,.9,.4);
+  AV.push([x-4,z-6,x+4,z+8]);
+}
 function mkProp(p,r,canals){
   const P=[];let obj=null;
   if(p.k==="city"||p.k==="village"){const cols=p.k==="city"?["#d9c3a0","#cdb38a","#e3d1ae","#c7a77e"]:["#cfc1a4","#bfae8f","#d9cdb3"];let made=0;for(let t=0;t<p.n*5&&made<p.n;t++){const a=r()*6.283,d=Math.sqrt(r())*p.r,x=p.x+Math.cos(a)*d,z=p.z+Math.sin(a)*d;if(blocked(x,z,1.7))continue;house(P,x,z,r,cols);made++}}
@@ -1301,6 +1393,8 @@ function mkProp(p,r,canals){
   if(p.k==="acacias"){let made=0;for(let t=0;t<p.n*14&&made<p.n;t++){const x=(r()-.5)*230,z=(r()-.5)*230;if(Math.abs(x)<64&&Math.abs(z)<60)continue;if(blockedV(x,z,1.2))continue;VPOS.acacia.push([x,z]);made++}}
   if(p.k==="grove"){for(let i=0;i<p.rows;i++)for(let j=0;j<p.cols;j++){const x=p.x+(j-(p.cols-1)/2)*p.sp+(r()-.5),z=p.z+(i-(p.rows-1)/2)*p.sp+(r()-.5);VPOS.tree.push([x,z])}AV.push([p.x-p.cols*p.sp/2-2,p.z-p.rows*p.sp/2-2,p.x+p.cols*p.sp/2+2,p.z+p.rows*p.sp/2+2])}
   if(p.k==="town")town(P,p,r);
+  if(p.k==="pavilions")pavilions(P,p,r);
+  if(p.k==="church")church(P,p.x,p.z,r);
   if(p.k==="fortress")fortress(P,p.x,p.z,p.s||12,r);
   if(p.k==="tombs")tombs(P,p,r);
   if(p.k==="clear")CLR.push(p.r);
@@ -1357,7 +1451,7 @@ function buildTrench(b,r){
   trenchMesh.userData={from:0,to:99,k:"tm"};trenchDeco.userData={from:0,to:99,k:"td"};propG.add(trenchMesh,trenchDeco);
 }
 let propG=new THREE.Group();scene.add(propG);
-const PRI={clear:-1,fortress:0,tombs:0,mosque:0,fort:0,hawd:0,fields:1,grove:1,towers:2,town:2.5,city:3,village:3,wells:3,hut:3,camp:3,palms:4,trees:4,acacias:5};
+const PRI={clear:-1,church:0,fortress:0,tombs:0,pavilions:2,mosque:0,fort:0,hawd:0,fields:1,grove:1,towers:2,town:2.5,city:3,village:3,wells:3,hut:3,camp:3,palms:4,trees:4,acacias:5};
 function buildProps(b){
   scene.remove(propG);disposeAll(propG);propG=new THREE.Group();const r=rng(b.seed*97);AV=[];CLR=[];VPOS={palm:[],acacia:[],tree:[]};CB=b;
   const canals=[],P=[];
