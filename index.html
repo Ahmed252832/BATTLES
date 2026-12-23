@@ -872,45 +872,55 @@ const B=[
  cmd:"Ottomans: Sultan Mehmed II, with Zaganos Pasha, Karaca Pasha and Ishak Pasha. Defenders: Emperor Constantine XI Palaiologos, with the Genoese commander Giovanni Giustiniani.",
  out:"Ottoman conquest. Constantine XI was killed, the Byzantine Empire ended, and the city became the Ottoman capital.",
  cam:{p:[-150,104,150],t:[14,0,-4]},gr:["#b9a77b","#7a6a52","#9d9a66"],seed:97,
- bumps:[[20,-30,6,26],[70,-10,7,24],[120,8,5,22],[-6,32,5,24],[90,-146,10,28],[40,-152,9,26],[-120,-112,8,30],[-132,64,6,28]],
+ bumps:[[20,-30,6,26],[70,-10,7,24],[120,8,5,22],[-6,32,5,24],[90,-146,10,28],[40,-152,9,26],[-120,-112,8,30],[-132,64,6,28],[124,-176,9,22]],
  water:[{pts:[[-110,-94],[-40,-86],[20,-88],[80,-92],[140,-86],[200,-72]],w:14,d:3,lvl:-1.2},{pts:[[176,-200],[168,-120],[172,-60],[180,0],[190,90],[196,200]],w:28,d:3,lvl:-1.2},{pts:[[-220,120],[-60,112],[60,116],[220,108]],w:40,d:3,lvl:-1.2}],
- roads:[{pts:[[-180,-6],[-120,-6],[-60,-6]],w:2.4},{pts:[[-36,-6],[20,-4],[70,-2],[100,-14],[120,-20]],w:2.6}],
+ roads:[{pts:[[-180,-6],[-120,-6],[-60,-6]],w:2.4},{pts:[[-36,-6],[20,-4],[70,-2],[100,-14],[120,-20]],w:2.6},{pts:[[-180,-44],[-120,-44],[-62,-40]],w:2}],
  props:[{k:"landwalls",pts:[[-42,-76],[-46,-40],[-40,-6],[-44,30],[-38,62],[-34,82]],gates:[[-42,-6,0],[-45,-40,0],[-40,62,0]]},
-  {k:"seawall",pts:[[-36,-75],[20,-76],[80,-80],[136,-74],[152,-56]]},{k:"seawall",pts:[[-30,76],[40,78],[100,80],[146,70],[152,40]]},{k:"seawall",pts:[[150,-60],[154,-20],[156,20],[150,52]]},
-  {k:"hagia",x:118,z:-22},{k:"hippodrome",x:96,z:26},{k:"church",x:40,z:-40},{k:"church",x:-14,z:-52},{k:"church",x:62,z:44},{k:"galata",x:112,z:-114},
-  {k:"town",x:72,z:-2,w:150,d:140,bs:11,style:"balkan",gardens:.32,tw:0,camels:0},{k:"town",x:110,z:-118,w:48,d:24,bs:9,style:"balkan",gardens:.1,tw:.1,camels:0},
-  {k:"pavilions",x:-104,z:4,n:60,r:34,w:10,noble:3,horses:16,cols:["#f1ece0","#2e6b4a","#e6dcc4","#b8312a","#f1ece0","#c9a24a"],ncols:["#b8312a","#2e6b4a","#b8312a"]},
+  {k:"seawall",pts:[[-36,-75],[20,-76],[80,-80],[136,-74],[152,-56]]},{k:"seawall",pts:[[-30,76],[40,78],[100,80],[146,70],[152,40]]},{k:"seawall",pts:[[150,-60],[154,-20],[156,20],[150,52]]},{k:"seawall",pts:[[82,-104],[136,-104],[142,-138],[104,-146],[82,-132],[82,-104]]},
+  {k:"rumeli",x:130,z:-170},{k:"hagia",x:118,z:-22},{k:"minaret",x:130,z:-11,from:9},{k:"hippodrome",x:96,z:26},{k:"palace",x:-18,z:-60},{k:"church",x:40,z:-40},{k:"church",x:-10,z:-38},{k:"church",x:62,z:44},{k:"church",x:20,z:50},{k:"galata",x:112,z:-118},
+  {k:"town",x:72,z:-2,w:150,d:140,bs:11,style:"balkan",gardens:.3,tw:0,camels:0},{k:"town",x:110,z:-125,w:52,d:34,bs:8,style:"balkan",gardens:.05,tw:.12,camels:0},
+  {k:"pavilions",x:-104,z:4,n:64,r:34,w:12,noble:3,horses:18,cols:["#f1ece0","#2e6b4a","#e6dcc4","#b8312a","#f1ece0","#c9a24a"],ncols:["#b8312a","#2e6b4a","#b8312a"]},
   {k:"cannons",pts:[[-64,-30],[-66,-6,1],[-62,18],[-60,44],[-70,-52]]},
-  {k:"breach",x:-38,z:-6,from:1},{k:"chain",pts:[[112,-75],[112,-102]]},{k:"pontoon",pts:[[-24,-100],[-24,-74]],from:4},
-  {k:"fires",pts:[[-90,-20],[-110,10],[-96,26],[-118,-14]],from:4,to:5},{k:"fires",pts:[[-30,-8],[-22,4],[-28,-20],[-16,-12]],from:5,to:6,big:1},
-  {k:"clear",r:[-136,-66,-48,64]},{k:"clear",r:[-36,-44,4,34]},
-  {k:"trees",kind:"oak",x:-140,z:-110,n:60,r:40,r0:0},{k:"trees",kind:"tree",x:60,z:-150,n:60,r:40,r0:0},{k:"trees",kind:"oak",x:-150,z:70,n:40,r:30,r0:0},{k:"grass",n:2200}],
- places:[{t:"Theodosian Walls",x:-56,z:56,d:"Built in the 5th century: a moat, an outer wall and a taller inner wall with towers, running about 6.5 km from the Sea of Marmara to the Golden Horn."},{t:"St Romanus Gate",x:-40,z:-10,d:"The weakest stretch, in the valley of the Lycus stream; the guns battered it, and the final assault broke through near here."},{t:"Golden Horn",x:0,z:-98,d:"The city’s harbour, closed to the Ottoman fleet by a great chain."},{t:"The chain",x:114,z:-90,d:"A floating boom of timber and iron stretched from the city to Galata."},{t:"Galata (Genoese)",x:112,z:-122,d:"A Genoese colony across the Golden Horn, officially neutral during the siege."},{t:"Hagia Sophia",x:118,z:-22,d:"Justinian’s great church of the 530s; after the conquest Mehmed II made it a mosque."},{t:"Hippodrome",x:96,z:26,d:"The old chariot-racing ground at the heart of the city."},{t:"Mehmed II’s tent",x:-96,z:-2,d:"The Sultan’s camp faced the St Romanus gate, where he expected the decisive fight."},{t:"Sea of Marmara",x:40,z:124,d:"The sea along the city’s southern walls."},{t:"Bosphorus",x:178,z:-130,d:"The strait between Europe and Asia; Mehmed’s fortress of Rumeli Hisarı, built in 1452, controlled it to the north."},{t:"Overland route",x:96,z:-156,d:"In the scene, the line the ships were hauled over the hills behind Galata on greased logs."}],
+  {k:"breach",x:-38,z:-6,from:2},{k:"chain",pts:[[112,-75],[112,-102]]},{k:"pontoon",pts:[[-24,-100],[-24,-74]],from:5},
+  {k:"siegetower",x:-60,z:30,from:6,to:6},{k:"mines",pts:[[-60,-58],[-62,-50]],from:6},
+  {k:"fires",pts:[[-60,30]],from:6,to:6,big:1},
+  {k:"fires",pts:[[-90,-20],[-110,10],[-96,26],[-118,-14],[-80,40],[-84,-46],[-120,30],[-76,-30],[-100,-36],[-130,0],[-72,52],[-92,52]],from:7,to:8},
+  {k:"fires",pts:[[-30,-8],[-22,4],[-28,-20],[-16,-12]],from:8,to:9,big:1},
+  {k:"clear",r:[-136,-66,-48,64]},{k:"clear",r:[-36,-44,4,34]},{k:"clear",r:[-176,-60,-136,60]},
+  {k:"trees",kind:"oak",x:-140,z:-110,n:60,r:40,r0:0},{k:"trees",kind:"tree",x:60,z:-156,n:60,r:40,r0:0},{k:"trees",kind:"oak",x:-150,z:80,n:40,r:30,r0:0},{k:"trees",kind:"tree",x:110,z:-176,n:30,r:26,r0:12},{k:"grass",n:2200}],
+ places:[{t:"Theodosian Walls",x:-56,z:56,d:"Built in the 5th century: a moat, an outer wall and a taller inner wall with towers, running about 6.5 km from the Sea of Marmara to the Golden Horn."},{t:"St Romanus Gate",x:-40,z:-10,d:"The weakest stretch, in the valley of the Lycus stream; the guns battered it, and the final assault broke through near here."},{t:"Blachernae",x:-18,z:-62,d:"The palace quarter at the northern end of the land walls, where the Ottomans dug their mines."},{t:"Golden Horn",x:0,z:-98,d:"The city’s harbour, closed to the Ottoman fleet by a great chain."},{t:"The chain",x:114,z:-90,d:"A floating boom of timber and iron stretched from the city to Galata."},{t:"Galata (Genoese)",x:112,z:-128,d:"A walled Genoese colony across the Golden Horn, officially neutral during the siege."},{t:"Rumeli Hisarı",x:130,z:-172,d:"Mehmed’s fortress on the Bosphorus, built in 1452 and called Boğazkesen, the ‘throat-cutter’. Shown much closer to the city than it really is."},{t:"Hagia Sophia",x:118,z:-22,d:"Justinian’s great church of the 530s; after the conquest Mehmed II made it a mosque."},{t:"Hippodrome",x:96,z:26,d:"The old chariot-racing ground at the heart of the city."},{t:"Mehmed II’s tent",x:-96,z:-2,d:"The Sultan’s camp faced the St Romanus gate, where he expected the decisive fight."},{t:"Sea of Marmara",x:40,z:124,d:"The sea along the city’s southern walls."},{t:"Bosphorus",x:180,z:-120,d:"The strait between Europe and Asia, linking the Black Sea and the Sea of Marmara."},{t:"Overland route",x:96,z:-158,d:"In the scene, the line the ships were hauled over the hills behind Galata on greased logs."}],
  groups:[
-  {name:"Rumelian troops",col:"m",n:80,c:8,sp:1.6,fl:3,i:"Troops from the European provinces under Karaca Pasha, facing the northern stretch of the land walls. Here one stand is about 200 men.",s:[{x:-84,z:-44,c:8,a:-90,lo:1.2,l:"Rumelian troops (Karaca Pasha)"},{x:-66,z:-40,c:8,a:-90},{x:-66,z:-40,c:8,a:-90},{x:-66,z:-40,c:8,a:-90},{x:-66,z:-40,c:8,a:-90},{x:-56,z:-38,c:8,a:-90,f:1,l:""},{x:-8,z:-36,c:10,a:-90,lo:1.5,l:"Ottomans pour into the city"}]},
-  {name:"Anatolian troops",col:"m",n:80,c:8,sp:1.6,fl:3,i:"Troops from Anatolia under Ishak Pasha, the second wave of the final assault.",s:[{x:-86,z:40,c:8,a:-90,lo:1.2,l:"Anatolian troops (Ishak Pasha)"},{x:-66,z:38,c:8,a:-90},{x:-66,z:38,c:8,a:-90},{x:-66,z:38,c:8,a:-90},{x:-66,z:38,c:8,a:-90},{x:-56,z:10,c:8,a:-90,f:1,l:"Second wave: Anatolians"},{x:-6,z:18,c:10,a:-90,lo:1.5,l:""}]},
-  {name:"Janissaries",col:"m",n:40,c:8,sp:1.6,fl:2,i:"The Sultan’s elite infantry, held back for the decisive third wave.",s:[{x:-96,z:-4,c:8,a:-90,l:"Janissaries"},{x:-84,z:-4,c:8,a:-90},{x:-84,z:-4,c:8,a:-90},{x:-84,z:-4,c:8,a:-90},{x:-84,z:-4,c:8,a:-90},{x:-50,z:-5,c:8,a:-90,f:1,l:"Third wave: the Janissaries break in"},{x:-16,z:-6,c:8,a:-90,l:""}]},
-  {name:"Irregulars (azaps and başıbozuks)",col:"g",n:80,c:10,sp:1.6,fl:2,i:"Lightly armed irregular troops, sent first to wear the defenders down.",s:[{x:-74,z:14,c:10,a:-90,lo:1.4},{x:-64,z:16,c:10,a:-90,lo:1.3},{x:-64,z:16,c:10,a:-90,lo:1.3},{x:-64,z:16,c:10,a:-90,lo:1.3},{x:-64,z:16,c:10,a:-90,lo:1.3},{x:-50,z:-22,c:10,a:-90,f:1,n:50,l:"First wave: irregulars"},{x:-24,z:30,c:10,a:-90,lo:1.6,n:40,l:""}]},
-  {name:"Defenders (~7,000)",col:"b",n:35,c:35,sp:1.6,fl:3,i:"About 7,000 men, around 2,000 of them foreign volunteers, spread along some 20 km of walls.",s:[{x:-33,z:-8,c:35,a:-90},{x:-33,z:-8,c:35,a:-90},{x:-33,z:-8,c:35,a:-90},{x:-33,z:-8,c:35,a:-90},{x:-33,z:-8,c:35,a:-90,l:"Defenders stretched thin"},{x:-33,z:-8,c:35,a:-90,f:1,n:28},{x:24,z:0,c:12,lo:2,n:10,l:"Resistance collapses"}]},
-  {name:"Giustiniani’s Genoese (700)",col:"b",n:4,c:4,sp:1.6,fl:1,i:"Giovanni Giustiniani’s 700 professional soldiers, holding the most battered stretch of wall.",s:[{x:-30,z:-6,c:4,a:-90},{x:-30,z:-6,c:4,a:-90,l:"Giustiniani holds the breach"},{x:-30,z:-6,c:4,a:-90,l:""},{x:-30,z:-6,c:4,a:-90,l:""},{x:-30,z:-6,c:4,a:-90,l:""},{x:-28,z:-4,c:4,a:-90,f:1,l:"Giustiniani is wounded"},{x:20,z:-10,o:0}]},
-  {name:"Ottoman fleet",col:"m",ship:1,n:14,c:7,sp:4.6,fl:0,i:"Part of the Ottoman fleet; sources say around 70 ships were hauled overland into the Golden Horn.",s:[{x:170,z:-110,c:3,a:0,l:"Ottoman fleet in the Bosphorus"},{x:170,z:-110,c:3,a:0},{x:162,z:-56,c:4,a:-20,f:1,l:"The fleet attacks the relief ships"},{x:92,z:-152,c:7,a:90,l:"Ships hauled over the hills"},{x:-4,z:-88,c:7,a:90,l:"Ottoman ships in the Golden Horn"},{x:-4,z:-88,c:7,a:90,l:""},{x:-4,z:-88,c:7,a:90,l:""}]},
-  {name:"Defending fleet",col:"b",ship:1,n:6,c:3,sp:4.6,fl:0,i:"The ships of the Byzantines and their Venetian and Genoese allies, sheltering behind the chain.",s:[{x:92,z:-88,c:3,a:-90,l:"Defending ships behind the chain"},{x:92,z:-88,c:3,a:-90},{x:92,z:-88,c:3,a:-90},{x:92,z:-88,c:3,a:-90},{x:92,z:-88,c:3,a:-90},{x:92,z:-88,c:3,a:-90},{x:92,z:-88,c:3,a:-90,l:""}]},
-  {name:"Relief ships",col:"b",ship:1,n:4,c:2,sp:4.6,fl:0,i:"Three Genoese ships and a grain ship that fought their way through the Ottoman fleet on 20 April.",s:[{x:150,z:116,o:0},{x:120,z:112,c:2,a:-60,l:"Relief ships approach"},{x:168,z:-40,c:2,a:0,f:1,l:"Relief ships break through"},{x:100,z:-82,c:2,a:-90,l:""},{x:100,z:-82,c:2,a:-90,l:""},{x:100,z:-82,c:2,a:-90,l:""},{x:100,z:-82,c:2,a:-90,l:""}]}
+  {name:"Rumelian troops",col:"m",n:80,c:8,sp:1.6,fl:3,i:"Troops from the European provinces under Karaca Pasha, facing the northern stretch of the land walls. Here one stand is about 200 men.",s:[{x:-160,z:-40,c:8,a:-90,lo:1.6,l:"Ottoman army gathers"},{x:-84,z:-44,c:8,a:-90,lo:1.2,l:"Rumelian troops (Karaca Pasha)"},{x:-66,z:-40,c:8,a:-90},{x:-66,z:-40,c:8,a:-90},{x:-66,z:-40,c:8,a:-90},{x:-66,z:-40,c:8,a:-90},{x:-66,z:-40,c:8,a:-90},{x:-62,z:-40,c:8,a:-90,l:""},{x:-56,z:-38,c:8,a:-90,f:1,l:""},{x:-8,z:-36,c:10,a:-90,lo:1.5,l:"Ottomans pour into the city"}]},
+  {name:"Anatolian troops",col:"m",n:80,c:8,sp:1.6,fl:3,i:"Troops from Anatolia under Ishak Pasha, the second wave of the final assault.",s:[{x:-160,z:40,c:8,a:-90,lo:1.6,l:""},{x:-86,z:40,c:8,a:-90,lo:1.2,l:"Anatolian troops (Ishak Pasha)"},{x:-66,z:38,c:8,a:-90},{x:-66,z:38,c:8,a:-90},{x:-66,z:38,c:8,a:-90},{x:-66,z:38,c:8,a:-90},{x:-66,z:38,c:8,a:-90},{x:-64,z:22,c:8,a:-90,l:"Moving up for the assault"},{x:-56,z:10,c:8,a:-90,f:1,l:"Second wave: Anatolians"},{x:-6,z:18,c:10,a:-90,lo:1.5,l:""}]},
+  {name:"Janissaries",col:"m",n:40,c:8,sp:1.6,fl:2,i:"The Sultan’s elite infantry, held back for the decisive third wave.",s:[{x:-168,z:-4,c:8,a:-90,l:""},{x:-96,z:-4,c:8,a:-90,l:"Janissaries"},{x:-84,z:-4,c:8,a:-90},{x:-84,z:-4,c:8,a:-90},{x:-84,z:-4,c:8,a:-90},{x:-84,z:-4,c:8,a:-90},{x:-84,z:-4,c:8,a:-90},{x:-72,z:-4,c:8,a:-90,l:"Janissaries held in reserve"},{x:-50,z:-5,c:8,a:-90,f:1,l:"Third wave: the Janissaries break in"},{x:-16,z:-6,c:8,a:-90,l:""}]},
+  {name:"Irregulars (azaps and başıbozuks)",col:"g",n:80,c:10,sp:1.6,fl:2,i:"Lightly armed irregular troops, sent first to wear the defenders down.",s:[{x:-150,z:14,c:10,a:-90,lo:1.6},{x:-74,z:14,c:10,a:-90,lo:1.4},{x:-64,z:16,c:10,a:-90,lo:1.3},{x:-64,z:16,c:10,a:-90,lo:1.3},{x:-64,z:16,c:10,a:-90,lo:1.3},{x:-64,z:16,c:10,a:-90,lo:1.3},{x:-64,z:16,c:10,a:-90,lo:1.3},{x:-62,z:-20,c:10,a:-90,lo:1.3,l:""},{x:-50,z:-22,c:10,a:-90,f:1,n:50,l:"First wave: irregulars"},{x:-24,z:30,c:10,a:-90,lo:1.6,n:40,l:""}]},
+  {name:"Miners from Novo Brdo",col:"g",n:3,c:3,sp:1.6,fl:0,i:"Serbian silver miners in Ottoman service, set to tunnel under the walls.",s:[{x:-66,z:-54,o:0},{x:-66,z:-54,o:0},{x:-66,z:-54,o:0},{x:-66,z:-54,o:0},{x:-66,z:-54,o:0},{x:-66,z:-54,o:0},{x:-66,z:-54,c:3,a:-90,l:"Miners tunnel towards the walls"},{x:-66,z:-54,o:0},{x:-66,z:-54,o:0},{x:-66,z:-54,o:0}]},
+  {name:"Defenders (~7,000)",col:"b",n:35,c:35,sp:1.6,fl:3,i:"About 7,000 men, around 2,000 of them foreign volunteers, spread along some 20 km of walls.",s:[{x:-33,z:-8,c:35,a:-90,l:"Defenders (~7,000)"},{x:-33,z:-8,c:35,a:-90},{x:-33,z:-8,c:35,a:-90},{x:-33,z:-8,c:35,a:-90},{x:-33,z:-8,c:35,a:-90},{x:-33,z:-8,c:35,a:-90,l:"Defenders stretched thin"},{x:-33,z:-8,c:35,a:-90,l:"Defenders countermine"},{x:-33,z:-8,c:35,a:-90,l:"The last night on the walls"},{x:-33,z:-8,c:35,a:-90,f:1,n:28},{x:24,z:0,c:12,lo:2,n:10,l:"Resistance collapses"}]},
+  {name:"Giustiniani’s Genoese (700)",col:"b",n:4,c:4,sp:1.6,fl:1,i:"Giovanni Giustiniani’s 700 professional soldiers, holding the most battered stretch of wall.",s:[{x:-30,z:-6,c:4,a:-90,l:""},{x:-30,z:-6,c:4,a:-90,l:""},{x:-30,z:-6,c:4,a:-90,l:"Giustiniani holds the breach"},{x:-30,z:-6,c:4,a:-90,l:""},{x:-30,z:-6,c:4,a:-90,l:""},{x:-30,z:-6,c:4,a:-90,l:""},{x:-30,z:-6,c:4,a:-90,l:""},{x:-30,z:-6,c:4,a:-90,l:""},{x:-28,z:-4,c:4,a:-90,f:1,l:"Giustiniani is wounded"},{x:20,z:-10,o:0}]},
+  {name:"Ottoman fleet",col:"m",ship:1,n:14,c:7,sp:4.6,fl:0,i:"Part of the Ottoman fleet; sources say around 70 ships were hauled overland into the Golden Horn.",s:[{x:172,z:-146,c:3,a:0,l:"Ottoman fleet in the Bosphorus"},{x:170,z:-110,c:3,a:0,l:""},{x:170,z:-110,c:3,a:0,l:""},{x:162,z:-56,c:4,a:-20,f:1,l:"The fleet attacks the relief ships"},{x:92,z:-154,c:7,a:90,l:"Ships hauled over the hills"},{x:-4,z:-88,c:7,a:90,l:"Ottoman ships in the Golden Horn"},{x:-4,z:-88,c:7,a:90,l:""},{x:-4,z:-88,c:7,a:90,l:""},{x:-4,z:-88,c:7,a:90,l:""},{x:-4,z:-88,c:7,a:90,l:""}]},
+  {name:"Defending fleet",col:"b",ship:1,n:6,c:3,sp:4.6,fl:0,i:"The ships of the Byzantines and their Venetian and Genoese allies, sheltering behind the chain.",s:[{x:92,z:-88,c:3,a:-90,l:"Defending ships behind the chain"},{x:92,z:-88,c:3,a:-90,l:""},{x:92,z:-88,c:3,a:-90,l:""},{x:92,z:-88,c:3,a:-90,l:""},{x:92,z:-88,c:3,a:-90,l:""},{x:70,z:-88,c:3,a:-90,l:"Night attack on the Ottoman ships fails"},{x:92,z:-88,c:3,a:-90,l:""},{x:92,z:-88,c:3,a:-90,l:""},{x:92,z:-88,c:3,a:-90,l:""},{x:92,z:-88,c:3,a:-90,l:""}]},
+  {name:"Relief ships",col:"b",ship:1,n:4,c:2,sp:4.6,fl:0,i:"Three Genoese ships and a grain ship that fought their way through the Ottoman fleet on 20 April.",s:[{x:150,z:116,o:0},{x:150,z:116,o:0},{x:120,z:112,c:2,a:-60,l:"Relief ships approach"},{x:168,z:-40,c:2,a:0,f:1,l:"Relief ships break through"},{x:100,z:-82,c:2,a:-90,l:""},{x:100,z:-82,c:2,a:-90,l:""},{x:100,z:-82,c:2,a:-90,l:""},{x:100,z:-82,c:2,a:-90,l:""},{x:100,z:-82,c:2,a:-90,l:""},{x:100,z:-82,c:2,a:-90,l:""}]}
  ],
  ph:[
-  {t:"The siege begins",tod:"day",n:"On 6 April 1453 the 21-year-old Sultan Mehmed II began the siege. His army, which modern historians put at 60,000–80,000 men, faced about 7,000 defenders, around 2,000 of them foreign volunteers, under Emperor Constantine XI. A great chain closed the Golden Horn to the Ottoman fleet.",
-   w:"The walls had held for a thousand years; the question was whether they could stand against gunpowder.",ar:[{p:[[-180,-6],[-150,-6],[-120,-4]],c:"m"}]},
+  {t:"The throat-cutter fortress",tod:"day",n:"In 1452 Mehmed II built the fortress of Rumeli Hisarı on the European shore of the Bosphorus in just a few months. Its guns could stop ships sailing to and from the Black Sea, cutting the city off from help in the north. The Ottomans called it Boğazkesen, the ‘throat-cutter’.",
+   w:"Before the first shot at the walls, Mehmed had isolated the city.",cam:{p:[64,46,-112],t:[136,0,-160]}},
+  {t:"The army arrives",tod:"day",n:"In early April the Ottoman army arrived and camped before the land walls, with Mehmed’s tent facing the St Romanus gate. Modern historians put it at 60,000–80,000 men, against about 7,000 defenders under Emperor Constantine XI, around 2,000 of them foreign volunteers. The siege began on 6 April.",
+   w:"The walls had held for a thousand years; the question was whether they could stand against gunpowder.",ar:[{p:[[-150,-40],[-110,-42],[-92,-44]],c:"m"},{p:[[-158,-4],[-120,-4],[-104,-4]],c:"m"},{p:[[-150,40],[-110,40],[-94,40]],c:"m"}]},
   {t:"The great guns",tod:"day",n:"Mehmed’s cannons pounded the land walls day after day; the largest bombard was about 9 metres long. The defenders, led at the weakest stretch by the Genoese commander Giovanni Giustiniani and his 700 men, repaired the damage each night with earth, timber and barrels.",
-   w:"Artillery on this scale was new: it turned a fortress that had never fallen into one that could be broken.",smoke:[[-58,-30],[-54,-6],[-56,18],[-54,44],[-64,-52]],cam:{p:[-96,30,32],t:[-46,0,-8]}},
+   w:"Artillery on this scale was new: it turned a fortress that had never fallen into one that could be broken.",smoke:[[-60,-30],[-60,-6],[-58,18],[-56,44],[-66,-52]],flash:[[-61.4,-30],[-60.6,-6],[-59.4,18],[-57.4,44],[-67.4,-52]],impact:[[-48,-30],[-46,-6],[-49,18],[-44,44],[-50,-52]],cam:{p:[-96,30,32],t:[-46,0,-8]}},
   {t:"Battle off the point",tod:"day",n:"On 20 April, three Genoese ships and a grain ship fought their way through the Ottoman fleet and reached the defenders behind the chain, a heavy blow to Ottoman morale.",
-   w:"At sea the defenders still had the advantage, so the Ottomans needed another way into the Golden Horn.",ar:[{p:[[120,112],[166,60],[170,-30]],c:"b"},{p:[[170,-104],[164,-64]],c:"m"}],cam:{p:[120,56,40],t:[160,0,-40]}},
-  {t:"Ships over the hills",tod:"night",n:"Two days later Mehmed had dozens of ships hauled on greased logs over the hills behind Galata and lowered into the Golden Horn, bypassing the chain.",
-   w:"Moving the fleet overland outflanked the chain and opened a new front along the harbour walls.",ar:[{p:[[166,-120],[140,-152],[100,-154],[56,-130],[26,-96]],c:"m"}],cam:{p:[40,64,-40],t:[90,0,-130]}},
-  {t:"The long siege",tod:"dusk",n:"Through May the Ottomans dug tunnels under the walls, which the defenders found and destroyed, and laid a pontoon bridge across the Golden Horn. Inside, the garrison was exhausted, short of food and spread thin along the walls.",
-   w:"Pressure on every side wore the small garrison down.",ar:[{p:[[-4,-96],[-24,-90],[-24,-78]],c:"m"}]},
+   w:"At sea the defenders still had the advantage, so the Ottomans needed another way into the Golden Horn.",ar:[{p:[[120,112],[166,60],[170,-30]],c:"b"},{p:[[170,-104],[164,-64]],c:"m"}],smoke:[[166,-48],[160,-58]],cam:{p:[120,56,40],t:[160,0,-40]}},
+  {t:"Ships over the hills",tod:"night",n:"Two days later, on 22 April, Mehmed had dozens of ships hauled on greased logs over the hills behind Galata, ready to be lowered into the Golden Horn behind the chain.",
+   w:"Moving the fleet overland outflanked the chain and opened a new front along the harbour walls.",ar:[{p:[[166,-120],[140,-152],[100,-156],[56,-130],[26,-96]],c:"m"}],cam:{p:[40,64,-40],t:[90,0,-134]}},
+  {t:"Into the Golden Horn",tod:"dawn",n:"At dawn the defenders found Ottoman ships inside their harbour. A Venetian night attack on them failed, and the Ottomans laid a pontoon bridge across the Golden Horn, forcing the defenders to man the harbour walls as well.",
+   w:"A second front stretched the few defenders even thinner.",ar:[{p:[[26,-96],[10,-90],[-2,-88]],c:"m"},{p:[[86,-88],[60,-88]],c:"b"}],mist:1,cam:{p:[34,40,-40],t:[-6,0,-86]}},
+  {t:"Mines and a siege tower",tod:"day",n:"In May, Serbian miners from Novo Brdo dug tunnels towards the walls near Blachernae; the defenders, guided by the engineer Johannes Grant, found them and destroyed them. A great wooden siege tower was pushed up to the walls, and the defenders burned it in the night.",
+   w:"Every new method was met and beaten, but each one cost the exhausted defenders more strength.",ar:[{p:[[-72,-56],[-62,-56]],c:"g"},{p:[[-70,30],[-62,30]],c:"m"}],smoke:[[-60,30]],cam:{p:[-124,52,-8],t:[-56,0,-12]}},
+  {t:"The last evening",tod:"dusk",n:"On 28 May, Mehmed ordered a day of rest and prayer before the final attack, and fires burned all along the Ottoman lines. Inside the city, Christians gathered for a last service in Hagia Sophia, and Constantine XI spoke to his commanders before returning to the walls.",
+   w:"Both sides knew the next morning would decide the siege.",ar:[{p:[[-84,-4],[-74,-4]],c:"m"},{p:[[-66,38],[-64,26]],c:"m"}],cam:{p:[-156,66,64],t:[-64,0,0]}},
   {t:"The final assault",tod:"night",n:"Before dawn on 29 May, Mehmed launched the assault in waves: first the irregulars, then the Anatolian troops, then the Janissaries. When Giustiniani was badly wounded and carried away, the defence near the St Romanus gate faltered, and the Janissaries broke through.",
-   w:"Committing the best troops last, against an exhausted enemy, decided the battle.",ar:[{p:[[-70,-22],[-56,-22],[-48,-20]],c:"g"},{p:[[-74,10],[-60,10],[-50,8]],c:"m"},{p:[[-80,-5],[-60,-5],[-44,-5]],c:"m"}],smoke:[[-40,-6],[-38,-20],[-42,8]],cam:{p:[-96,36,26],t:[-44,0,-6]}},
-  {t:"The city falls",tod:"dawn",n:"Ottoman troops poured into the city. Constantine XI died fighting, and the Byzantine Empire came to an end after more than a thousand years. Mehmed II, now called the Conqueror, rode to Hagia Sophia and had it made a mosque; Constantinople became the Ottoman capital.",
+   w:"Committing the best troops last, against an exhausted enemy, decided the battle.",ar:[{p:[[-70,-22],[-56,-22],[-48,-20]],c:"g"},{p:[[-74,10],[-60,10],[-50,8]],c:"m"},{p:[[-80,-5],[-60,-5],[-44,-5]],c:"m"}],smoke:[[-40,-6],[-38,-20],[-42,8]],flash:[[-60.6,-6],[-59.4,18]],impact:[[-44,-8],[-46,16]],cam:{p:[-96,36,26],t:[-44,0,-6]}},
+  {t:"The city falls",tod:"dawn",n:"Ottoman troops poured into the city. Constantine XI died fighting, and the Byzantine Empire came to an end after more than a thousand years. Mehmed II, now called the Conqueror, rode to Hagia Sophia and had it made a mosque, and a minaret was soon added. Constantinople became the Ottoman capital.",
    w:"The conquest made the Ottomans a world power and is often taken to mark the end of the Middle Ages.",ar:[{p:[[-36,-6],[20,-4],[70,-4],[104,-18]],c:"m"}],cam:{p:[30,72,96],t:[64,0,-12]}}
  ],
  bg:["By 1450 the Byzantine Empire had shrunk to little more than Constantinople and a few scattered lands, surrounded by the Ottomans, whose capital was Edirne. Earlier Muslim armies had besieged the city, in 674–678 and 717–718, without success.",
@@ -919,12 +929,13 @@ const B=[
  st:[["Fighting men","60,000–80,000 (Sphrantzes: 200,000)","~7,000 (about 2,000 foreign)"],["Ships","A large fleet; estimates vary widely","About 26"],["Length of siege","53 days","—"],["Largest gun","A bombard about 9 m long","—"]],
  pp:[
   {n:"Sultan Mehmed II",r:"Aged 21, he planned and led the siege; afterwards known as Fatih, the Conqueror."},
-  {n:"Zaganos Pasha",r:"Commanded the Ottoman forces on the Galata side and around the Golden Horn."},
+  {n:"Zaganos Pasha",r:"Commanded the Ottoman forces on the Galata side and around the Golden Horn, and directed the mining."},
   {n:"Karaca Pasha and Ishak Pasha",r:"Led the Rumelian (European) and Anatolian troops."},
   {n:"Akşemseddin",r:"Mehmed’s spiritual teacher; tradition says he identified the tomb of Abu Ayyub al-Ansari outside the walls."},
   {n:"Orban",r:"A cannon founder who cast the great bombard for Mehmed.",x:1},
   {n:"Emperor Constantine XI Palaiologos",r:"The last Byzantine emperor; he died fighting when the city fell.",e:1},
   {n:"Giovanni Giustiniani",r:"Genoese commander who led the defence of the land walls; his wounding broke the defenders’ resistance.",e:1},
+  {n:"Johannes Grant",r:"Engineer who found and destroyed the Ottoman mines.",e:1},
   {n:"Loukas Notaras",r:"The Grand Duke, commander of the city’s sea defences.",e:1},
   {n:"Georgios Sphrantzes",r:"Courtier and eyewitness whose chronicle is a main Byzantine source.",x:1}],
  qh:"In Islamic tradition",
@@ -936,24 +947,28 @@ const B=[
   "Hagia Sophia became a mosque. Mehmed installed Gennadios as Orthodox Patriarch, and the Christian community continued under Ottoman rule.",
   "The Ottomans now controlled the crossing between Europe and Asia and the route between the Black Sea and the Mediterranean.",
   "Many historians take 1453 as the end of the Middle Ages, and Greek scholars who fled west helped feed the Renaissance."],
- dk:["Mehmed II was only 21 when he took the city.","Rumeli Hisarı, the fortress Mehmed built to control the Bosphorus, went up in just a few months in 1452.","The scene compresses the city, Galata and the waterways; distances and coastlines are simplified."]}
+ dk:["Mehmed II was only 21 when he took the city.","Rumeli Hisarı, the fortress Mehmed built to control the Bosphorus, went up in just a few months in 1452.","The scene compresses the city, Galata, Rumeli Hisarı and the waterways; distances and coastlines are simplified."]}
 
 ];
 
 const TD={
  constantinople:{tx:[
+  {h:"Isolation first",p:"Strategy",t:"Rumeli Hisarı and the fleet cut the city off from help by sea and from the Black Sea before the siege began."},
   {h:"Artillery",p:"Firepower",t:"Mehmed’s great bombards battered walls that had defied every army for a thousand years."},
-  {h:"Blockade",p:"Strategy",t:"Rumeli Hisarı and the fleet cut the city off from help by sea and from the Black Sea."},
   {h:"Outflanking the chain",p:"Manoeuvre",t:"Hauling ships overland put a fleet inside the Golden Horn and opened a new front."},
+  {h:"Siege engineering",p:"Engineering",t:"Mines and a siege tower tested the defence everywhere; countermining and fire beat them, at a cost."},
   {h:"Waves of assault",p:"Command",t:"Irregulars and Anatolians wore the defence down before the Janissaries struck."},
   {h:"Leadership under strain",p:"Morale",t:"When Giustiniani was carried off wounded, the defence at the breach lost heart."}],
   ph:[
-  {br:{adv:"Ottomans: numbers and guns",key:"The land walls",risk:"Walls that had never been taken"},tz:[{t:"band",pts:[[-46,-76],[-46,-40],[-40,-6],[-44,30],[-38,62]],w:26,c:"k",l:"Triple land walls and moat"},{t:"line",pts:[[100,-75],[100,-102]],c:"b",l:"The chain"}]},
+  {br:{adv:"Ottomans",key:"The Bosphorus",risk:"Help reaching the city from the Black Sea"},tz:[{t:"circle",x:130,z:-170,r:14,c:"k",l:"Rumeli Hisarı controls the strait"},{t:"band",pts:[[172,-196],[168,-124]],w:20,c:"m",dash:1,l:"Black Sea route cut"}]},
+  {br:{adv:"Ottomans: numbers and guns",key:"The land walls",risk:"Walls that had never been taken"},tz:[{t:"band",pts:[[-46,-76],[-46,-40],[-40,-6],[-44,30],[-38,62]],w:26,c:"k",l:"Triple land walls and moat"},{t:"circle",x:-104,z:4,r:34,c:"m",l:"Ottoman camp"},{t:"line",pts:[[112,-75],[112,-102]],c:"b",l:"The chain"}]},
   {br:{adv:"Ottomans",key:"The St Romanus gate",risk:"Night repairs undoing the damage"},tz:[{t:"circle",x:-40,z:-6,r:12,c:"q",l:"Weakest stretch"},{t:"band",pts:[[-64,-52],[-66,-6],[-60,44]],w:10,c:"m",l:"Gun batteries"}]},
-  {br:{adv:"Defenders at sea",key:"The mouth of the Golden Horn",risk:"Ottoman fleet blockade"},tz:[{t:"line",pts:[[120,112],[166,60],[170,-30]],c:"b",l:"Relief ships break through"},{t:"circle",x:164,z:-56,r:12,c:"m",dash:1,l:"Ottoman fleet attacks"}]},
-  {br:{adv:"Ottomans",key:"The hills behind Galata",risk:"Ships caught on land"},tz:[{t:"line",pts:[[166,-120],[140,-152],[100,-154],[56,-130],[26,-96]],c:"m",l:"Overland route"},{t:"line",pts:[[112,-75],[112,-102]],c:"b",dash:1,l:"Chain bypassed"}]},
-  {br:{adv:"Ottomans",key:"Every stretch of wall",risk:"Mines found and destroyed"},tz:[{t:"band",pts:[[-36,-75],[20,-76],[80,-80]],w:8,c:"q",dash:1,l:"New front on the harbour walls"},{t:"line",pts:[[-24,-100],[-24,-74]],c:"m",l:"Pontoon bridge"}]},
-  {br:{adv:"Ottomans",key:"The breach at St Romanus",risk:"Assault failing at the walls"},tz:[{t:"circle",x:-42,z:-6,r:12,c:"q",l:"Main assault"},{t:"ring",x:-30,z:-6,r:5,c:"k",dash:1,l:"Giustiniani wounded"}]},
+  {br:{adv:"Defenders at sea",key:"The mouth of the Golden Horn",risk:"The Ottoman blockade"},tz:[{t:"line",pts:[[120,112],[166,60],[170,-30]],c:"b",l:"Relief ships break through"},{t:"circle",x:164,z:-56,r:12,c:"m",dash:1,l:"Ottoman fleet attacks"}]},
+  {br:{adv:"Ottomans",key:"The hills behind Galata",risk:"Ships caught on land"},tz:[{t:"line",pts:[[166,-120],[140,-152],[100,-156],[56,-130],[26,-96]],c:"m",l:"Overland route"},{t:"line",pts:[[112,-75],[112,-102]],c:"b",dash:1,l:"Chain bypassed"}]},
+  {br:{adv:"Ottomans",key:"The harbour walls",risk:"A failed attack on the Ottoman ships"},tz:[{t:"circle",x:-4,z:-88,r:12,c:"m",l:"Ottoman ships inside the harbour"},{t:"band",pts:[[-36,-75],[20,-76],[80,-80]],w:8,c:"q",dash:1,l:"New front on the harbour walls"},{t:"line",pts:[[-24,-100],[-24,-74]],c:"m",l:"Pontoon bridge"}]},
+  {br:{adv:"Defenders hold",key:"Under the walls",risk:"A tunnel or tower breaking through"},tz:[{t:"circle",x:-60,z:-54,r:10,c:"m",dash:1,l:"Mines near Blachernae"},{t:"circle",x:-60,z:30,r:7,c:"q",l:"Siege tower burned"}]},
+  {br:{adv:"Ottomans",key:"Morale on both sides",risk:"An exhausted defence"},tz:[{t:"circle",x:-100,z:4,r:38,c:"k",l:"Fires along the Ottoman lines"},{t:"circle",x:118,z:-22,r:14,c:"b",l:"Last service in Hagia Sophia"}]},
+  {br:{adv:"Ottomans",key:"The breach at St Romanus",risk:"The assault failing at the walls"},tz:[{t:"circle",x:-42,z:-6,r:12,c:"q",l:"Main assault"},{t:"ring",x:-30,z:-6,r:5,c:"k",dash:1,l:"Giustiniani wounded"}]},
   {br:{adv:"Ottoman conquest",key:"The city",risk:"None left"},tz:[{t:"line",pts:[[-36,-6],[20,-4],[70,-4],[104,-18]],c:"m",l:"Road to Hagia Sophia"}]}]},
  maritsa:{tx:[
   {h:"Striking while the ruler is away",p:"Strategy",t:"The Serbs planned to hit Edirne while Murad I was in Anatolia, but the frontier commander did not wait for his Sultan."},
@@ -1572,6 +1587,16 @@ function shipGeo(col){const P=[],c=LC(col);
   part(P,GC,"#6a4f33",0,3.6,-.6,.16,6,.16);part(P,GB,"#d8cfb8",0,4.4,-.6,4.6,3.2,.06);part(P,GB,c,0,5.4,-.6,4.62,.8,.08);part(P,GB,c,0,6.9,-.6,.06,.6,.9);
   for(const s of [-1,1])for(let k=0;k<7;k++)part(P,GB,"#3a2a1c",s*1.6,.3,-2.6+k*.85,1.8,.06,.1,0,0,s*.45);
   return merge(P)}
+function rumeliHisari(P,x,z,r){
+  const c="#b9ac91",c2="#a89a80";const tw=[[x,z-8,4.6,16],[x+10,z+6,4.2,15],[x-11,z+7,3.6,13]];
+  for(let i=0;i<3;i++){const [ax,az]=tw[i],[bx,bz]=tw[(i+1)%3],L=Math.hypot(bx-ax,bz-az),ry=Math.atan2(bx-ax,bz-az),mx=(ax+bx)/2,mz=(az+bz)/2,y=Math.min(H(ax,az),H(bx,bz))-.6;part(P,GB,c2,mx,y+3.5,mz,1.6,7,L,0,ry,0);for(let k=1;k<4;k++){const f=k/4;part(P,GB,c,ax+(bx-ax)*f,y+7.4,az+(bz-az)*f,2.4,1.6,2.4,0,ry,0)}}
+  for(const [tx,tz,R,h] of tw){const y=H(tx,tz)-.6;part(P,GC,c,tx,y+h/2,tz,R*2,h,R*2);part(P,GC,shade(c,.88),tx,y+h+.3,tz,R*2.2,.6,R*2.2);for(let k=0;k<10;k++){const a=k/10*6.283;part(P,GB,c2,tx+Math.cos(a)*R,y+h+1,tz+Math.sin(a)*R,.7,.9,.7)}for(let k=0;k<6;k++){const a=k/6*6.283;part(P,GB,"#2a2018",tx+Math.cos(a)*R*1.01,y+h*.6,tz+Math.sin(a)*R*1.01,.5,1,.08,0,-(a+Math.PI/2),0)}}
+  part(P,GC,c,x+2,H(x+2,z+1)+2,z+1,2.4,5,2.4);AV.push([x-17,z-14,x+16,z+13]);
+}
+function siegeTower(P,x,z,r){const y=H(x,z);part(P,GB,"#7a5a3a",x,y+6,z,4.4,12,4.4);for(let k=0;k<6;k++)part(P,GB,"#5a4030",x,y+1+k*2,z,4.5,.2,4.5);part(P,GB,"#6e5a44",x+2.25,y+6,z,.1,11.6,4.2);part(P,GB,"#7a5a3a",x+3,y+11.2,z,2,.2,3.2,0,0,-.5);for(const [dx,dz] of [[-1.6,-2.3],[1.6,-2.3],[-1.6,2.3],[1.6,2.3]])part(P,GC,"#3a2a1c",x+dx,y+.8,z+dz,1.6,.3,1.6,Math.PI/2,0,0)}
+function mines(P,p,r){for(const [x,z] of p.pts){const y=H(x,z);part(P,GB,"#2a2018",x,y+.6,z,1.6,1.4,.8);part(P,GB,"#5a4330",x-.85,y+.9,z,.2,1.8,.2);part(P,GB,"#5a4330",x+.85,y+.9,z,.2,1.8,.2);part(P,GB,"#5a4330",x,y+1.85,z,2,.22,.3);for(let k=0;k<6;k++)part(P,GD,"#7a6448",x-2-r()*3,y+.3,z+(r()-.5)*3,1.4,1,1.4,r(),r(),0);for(let k=0;k<2;k++)part(P,GC,"#7a5c3a",x+2+k,y+.4,z-1.5,.6,.8,.6)}}
+function minaret(P,x,z){const y=H(x,z)-.3,c="#e9e2d0";part(P,GC,c,x,y+8,z,1.7,16,1.7);part(P,GC,shade(c,.9),x,y+12.6,z,2.6,.4,2.6);part(P,GK,"#7f8a86",x,y+17.4,z,1.9,3,1.9);part(P,GB,"#d6ad5c",x,y+19.2,z,.1,.8,.1)}
+function palace(P,x,z,r){const y=H(x,z)-.3,c="#c9b394",bk="#9a5a40";part(P,GB,c,x,y+5,z,12,10,8);for(const hb of [3,6.5])part(P,GB,bk,x,y+hb,z,12.06,.3,8.06);for(let k=0;k<4;k++)part(P,GB,"#2a2018",x-4.5+k*3,y+7.6,z+4.03,1.1,1.8,.06);for(const s of [-1,1])part(P,GB,shade(c,.92),x+s*6.5,y+6,z-2,3,12,3);part(P,GB,shade(c,.8),x,y+10.2,z,12.4,.4,8.4);AV.push([x-9,z-6,x+9,z+6])}
 function mkProp(p,r,canals){
   const P=[];let obj=null;
   if(p.k==="city"||p.k==="village"){const cols=p.k==="city"?["#d9c3a0","#cdb38a","#e3d1ae","#c7a77e"]:["#cfc1a4","#bfae8f","#d9cdb3"];let made=0;for(let t=0;t<p.n*5&&made<p.n;t++){const a=r()*6.283,d=Math.sqrt(r())*p.r,x=p.x+Math.cos(a)*d,z=p.z+Math.sin(a)*d;if(blocked(x,z,1.7))continue;house(P,x,z,r,cols);made++}}
@@ -1581,6 +1606,11 @@ function mkProp(p,r,canals){
   if(p.k==="grove"){for(let i=0;i<p.rows;i++)for(let j=0;j<p.cols;j++){const x=p.x+(j-(p.cols-1)/2)*p.sp+(r()-.5),z=p.z+(i-(p.rows-1)/2)*p.sp+(r()-.5);VPOS.tree.push([x,z])}AV.push([p.x-p.cols*p.sp/2-2,p.z-p.rows*p.sp/2-2,p.x+p.cols*p.sp/2+2,p.z+p.rows*p.sp/2+2])}
   if(p.k==="town")town(P,p,r);
   if(p.k==="landwalls")landwalls(P,p,r);
+  if(p.k==="rumeli")rumeliHisari(P,p.x,p.z,r);
+  if(p.k==="siegetower")siegeTower(P,p.x,p.z,r);
+  if(p.k==="mines")mines(P,p,r);
+  if(p.k==="minaret")minaret(P,p.x,p.z);
+  if(p.k==="palace")palace(P,p.x,p.z,r);
   if(p.k==="seawall")seawall(P,p,r);
   if(p.k==="hagia")hagia(P,p.x,p.z,r);
   if(p.k==="hippodrome")hippodrome(P,p.x,p.z,r);
@@ -1650,7 +1680,7 @@ function buildTrench(b,r){
   trenchMesh.userData={from:0,to:99,k:"tm"};trenchDeco.userData={from:0,to:99,k:"td"};propG.add(trenchMesh,trenchDeco);
 }
 let propG=new THREE.Group();scene.add(propG);
-const PRI={clear:-1,landwalls:-.5,seawall:-.5,hagia:0,hippodrome:0,galata:0,church:0,mill:0,ford:0,grass:9,fortress:0,tombs:0,pavilions:2,mosque:0,fort:0,hawd:0,fields:1,grove:1,towers:2,town:2.5,city:3,village:3,wells:3,hut:3,camp:3,palms:4,trees:4,acacias:5};
+const PRI={clear:-1,rumeli:-.6,palace:-.4,landwalls:-.5,seawall:-.5,hagia:0,hippodrome:0,galata:0,church:0,mill:0,ford:0,grass:9,fortress:0,tombs:0,pavilions:2,mosque:0,fort:0,hawd:0,fields:1,grove:1,towers:2,town:2.5,city:3,village:3,wells:3,hut:3,camp:3,palms:4,trees:4,acacias:5};
 function buildProps(b){
   scene.remove(propG);disposeAll(propG);propG=new THREE.Group();const r=rng(b.seed*97);AV=[];CLR=[];VPOS={palm:[],acacia:[],tree:[],oak:[],grass:[]};CB=b;
   const canals=[],P=[];
@@ -1775,6 +1805,12 @@ function stepFX2(dt){
   }
   MST.u.col.value.set("#e4eaf0").lerp(todC.top,.3*todC.st);SMK.step(dt);MST.step(dt);
 }
+const FLASHM=new THREE.SpriteMaterial({map:dU.tex.value,color:LC("#fff1c4"),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,toneMapped:false});
+const FLS=[];for(let i=0;i<8;i++){const s=new THREE.Sprite(FLASHM.clone());s.visible=false;s.renderOrder=4;scene.add(s);FLS.push(s)}
+function stepFlash(){const P=B[cur].ph[ph],fl=(fxOn&&tr>.5&&P.flash)||[],im=P.impact||[];
+  FLS.forEach((s,i)=>{if(i>=fl.length){s.visible=false;return}const [x,z]=fl[i],y=H(x,z)+2.2,q=(time*.42+i*.37)%1,v=Math.max(0,1-q*6);s.visible=v>.01;s.position.set(x+1.5,y,z);s.scale.setScalar(3+v*16);s.material.opacity=v;
+    if(v>.9&&!s.userData.f){s.userData.f=1;for(let k=0;k<6;k++)puff(x+1,y,z,3+Math.random()*2,1.5+Math.random()*2,1+Math.random(),(Math.random()-.5)*2,2.4);const t=im[i];if(t)setTimeout(()=>{for(let k=0;k<10;k++)puff(t[0]+(Math.random()-.5)*3,H(t[0],t[1])+2+Math.random()*4,t[1]+(Math.random()-.5)*4,3+Math.random()*3,(Math.random()-.5)*3,1.5+Math.random()*2,(Math.random()-.5)*3,2.6)},350)}
+    if(v<.1)s.userData.f=0})}
 function puff(x,y,z,s,vx,vy,vz,life){const i=dI++%DN;dPos[i*3]=x;dPos[i*3+1]=y;dPos[i*3+2]=z;dV[i*3]=vx;dV[i*3+1]=vy;dV[i*3+2]=vz;dS0[i]=s;dL[i]=dM[i]=life}
 function stepDust(dt){for(let i=0;i<DN;i++){if(dL[i]>0){dL[i]-=dt;const t=1-dL[i]/dM[i];dPos[i*3]+=dV[i*3]*dt;dPos[i*3+1]+=dV[i*3+1]*dt;dPos[i*3+2]+=dV[i*3+2]*dt;dS[i]=dS0[i]*(1+t*1.6);dA[i]=Math.sin(Math.PI*Math.min(1,t))*.34}else dA[i]=0}dGeo.attributes.position.needsUpdate=true;dGeo.attributes.a.needsUpdate=true;dGeo.attributes.s.needsUpdate=true}
 
@@ -1933,7 +1969,7 @@ function frame(now){
   WATER.color.copy(WATERC).multiplyScalar(.4+.6*(1-todC.st));  WATER.normalMap.offset.y-=dt*.05;WATER.normalMap.offset.x=Math.sin(time*.3)*.02;
   for(const m of arrowMats)m.opacity=.9*Math.min(1,k*1.3);
   for(const t of arrowTex)t.offset.x-=dt*.9;
-  stepFx(dt);dU.col.value.set("#d9c6a2").lerp(todC.top,.35*todC.st);stepDust(dt);stepFX2(dt);
+  stepFx(dt);dU.col.value.set("#d9c6a2").lerp(todC.top,.35*todC.st);stepDust(dt);stepFX2(dt);stepFlash();
   if(ct<1){ct=Math.min(1,ct+dt/cdur);const kk=ease(ct);camera.position.lerpVectors(camF.p,camT.p,kk);camera.position.y+=Math.sin(Math.PI*kk)*camF.p.distanceTo(camT.p)*.12;controls.target.lerpVectors(camF.t,camT.t,kk)}
   if(followG){_fa.set(followG.cC.x,H(followG.cC.x,followG.cC.z),followG.cC.z);_fb.copy(_fa).sub(controls.target).multiplyScalar(Math.min(1,dt*4));controls.target.add(_fb);camera.position.add(_fb)}
   controls.update();
