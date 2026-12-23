@@ -148,7 +148,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,[t
   <h2>How to explore</h2>
   <p class="lead">Every campaign page works the same way.</p>
   <div class="how">
-    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></svg><b>Play the steps</b><p>Press Play or use the arrow keys. Armies move, the light changes, and the story updates at each step.</p></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></svg><b>Press “Start the story”</b><p>Each battle opens with who, where and why. Then short sentences tell the story while the armies move, one step at a time.</p></div>
     <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg><b>Tactical view</b><p>Press T to draw zones of control, key ground, threats and lines of movement onto the terrain.</p></div>
     <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><b>Follow an army</b><p>Hover over any army to learn who it was, and double-click to follow it with the camera.</p></div>
     <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 9h8M8 13h6"/></svg><b>Read the fact file</b><p>Background, forces and losses, key people, Quran and hadith references, tactics and aftermath.</p></div>
@@ -198,7 +198,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 410px;border-bottom:1px so
 #mini{position:absolute;right:14px;bottom:14px;width:176px;height:176px;border-radius:12px;border:2px solid #ffffffc0;box-shadow:0 2px 14px #0008;cursor:crosshair;background:#a89070}
 #follow{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:#120e0ae0;color:#fff;padding:6px 8px 6px 14px;border-radius:999px;font-size:14px;display:flex;gap:8px;align-items:center}
 #follow button{border:0;border-radius:999px;padding:4px 12px;background:#5fc89b;color:#0c2a1e;font-weight:700;min-height:32px}
-#tlegend{position:absolute;left:12px;bottom:84px;display:none;gap:6px 14px;flex-wrap:wrap;font-size:12.5px;color:#fff;background:#120e0ac8;padding:7px 11px;border-radius:8px;max-width:calc(100% - 220px)}
+#tlegend{position:absolute;left:12px;top:128px;display:none;gap:6px 14px;flex-wrap:wrap;font-size:12.5px;color:#fff;background:#120e0ac8;padding:7px 11px;border-radius:8px;max-width:calc(100% - 220px)}
 #tlegend span{display:inline-flex;align-items:center;gap:6px}
 #tlegend i{width:14px;height:10px;border-radius:2px;display:inline-block}
 .dock{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px;background:#120e0ad8;backdrop-filter:blur(6px);color:#fff;box-shadow:0 6px 24px #0006}
@@ -220,9 +220,9 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 410px;border-bottom:1px so
 .when{display:inline-flex;align-items:center;gap:7px;margin:2px 0 8px;font:600 13.5px 'Source Sans 3',sans-serif;color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent);padding:3px 10px;border-radius:999px}
 .when::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.8}
 .kx{margin-top:12px;padding:10px 12px 6px;border:1px solid var(--line);border-radius:10px;font-size:14.5px}
-.kx b{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.kx b{font-size:14.5px}
 .kx ul{margin:6px 0 4px;padding-left:18px}.kx li{margin:4px 0;line-height:1.45}
-.onmap{margin-top:12px;font-size:13px}.onmap b{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;opacity:.75}.onmap small{opacity:.6}
+.onmap{margin-top:12px;font-size:13px}.onmap b{font-size:14.5px}.onmap small{opacity:.6}
 #pm{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
 #pm button{display:inline-flex;align-items:center;gap:6px;font:600 12.5px 'Source Sans 3',sans-serif;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:inherit;cursor:pointer}
 #pm button:hover{border-color:var(--c)}#pm i{width:9px;height:9px;border-radius:2px;background:var(--c)}
@@ -230,7 +230,45 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 410px;border-bottom:1px so
 @keyframes fup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 #fade{position:absolute;inset:0;z-index:6;background:radial-gradient(ellipse at center,#1d1710 0%,#0b0805 100%);opacity:0;pointer-events:none;transition:opacity .45s ease;display:grid;place-items:center;color:#f4ead6;text-align:center}
 #fade.on{opacity:1}#fade b{display:block;font:700 clamp(26px,4vw,44px)/1.1 'Josefin Sans','Source Sans 3',sans-serif}#fade small{display:block;font:600 14px 'Source Sans 3',sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.7;margin-bottom:8px}
-#c{filter:saturate(1.05) contrast(1.04)}
+#c{filter:saturate(1.05) contrast(1.04)}#c.dip{animation:dip .7s ease both}@keyframes dip{from{opacity:0}to{opacity:1}}
+
+#cs{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:2px}
+#cs li{position:relative}
+#cs button.sn{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;padding:8px 10px 8px 14px;border-radius:8px;font-size:17px;line-height:1.5;transition:background .3s}
+#cs button.sn::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:4px;border-radius:2px;background:var(--line);transition:background .3s}
+#cs li[aria-current] button.sn{background:color-mix(in srgb,var(--gold) 17%,transparent)}
+#cs li[aria-current] button.sn::before{background:var(--gold)}
+#cs button.sn:focus-visible{outline:3px solid var(--gold)}
+.wn{font-weight:700;text-decoration:underline;text-decoration-color:var(--c);text-decoration-thickness:3px;text-underline-offset:3px}
+.wp{font-weight:700}
+.gd{display:block;margin:0 10px 6px 14px;font-size:14.5px;color:var(--mute);line-height:1.45}.gd b{color:inherit}
+.uh{margin-top:12px;font-size:14.5px}.uh b{display:block;margin-bottom:5px}
+.ug{height:14px;border-radius:7px;overflow:hidden;display:flex;gap:3px}.ug i{display:block;height:100%;transition:width 1.2s cubic-bezier(.3,.7,.2,1)}
+.uh span{display:block;margin-top:5px;color:var(--mute)}
+.more{margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:0 12px}
+.more summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:24px}.more[open]{padding-bottom:12px}
+#sides{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:14.5px;font-weight:700}
+#sides span{display:inline-flex;align-items:center;gap:7px}#sides i{width:13px;height:13px;border-radius:3px;border:1.5px solid #ffffffd0}
+#say{position:absolute;left:0;right:0;margin-inline:auto;bottom:92px;width:max-content;max-width:min(640px,calc(100% - 420px));background:#120e0ae6;color:#fff;padding:11px 18px;border-radius:12px;font-size:19px;line-height:1.42;text-align:center;text-wrap:balance;z-index:2;pointer-events:none}
+#say.in{animation:fup .5s cubic-bezier(.2,.7,.2,1) both}
+.lb.hl{box-shadow:0 0 0 3px #ffd467,0 4px 18px #0009;z-index:1}
+#vo{top:132px;display:grid;place-items:center}#vo .on{display:none}#vo[aria-pressed=true]{background:#d6ad5c;color:#1b1307}#vo[aria-pressed=true] .on{display:block}#vo[aria-pressed=true] .off{display:none}
+.dock #prev,.dock #next{width:auto;padding:0 18px;border-radius:999px;font-size:15px;font-weight:700}
+.dock #play{width:auto;height:48px;padding:0 22px;border-radius:999px;font-size:16px;font-weight:700;white-space:nowrap}
+#card{position:absolute;inset:0;z-index:5;display:grid;place-items:center;padding:16px;background:#0f0b0799;overflow:auto}
+#card[hidden]{display:none}
+#card>div{background:var(--panel);color:var(--ink,inherit);border-radius:18px;padding:24px clamp(18px,3vw,32px);max-width:600px;box-shadow:0 20px 60px #0008}
+#card h2{font-size:clamp(26px,3vw,36px);margin:0 0 4px}#card .y{color:var(--mute);font-size:15.5px;margin:0 0 14px}
+#card dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px 16px;font-size:17px;line-height:1.45}
+#card dt{font-weight:700;color:var(--acc);white-space:nowrap}#card dd{margin:0}
+#card p{font-size:17px;line-height:1.5;margin:8px 0}
+#card .bt2{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+#card .bt2 button{min-height:48px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;font-weight:700;font-size:16px;cursor:pointer}
+#card .bt2 button.go1{background:#d6ad5c;border-color:#d6ad5c;color:#1b1307}
+@media(max-width:980px){#say{max-width:calc(100% - 240px)}}
+@media(max-width:760px){.chead .crumb,.chead #cD{display:none}.chead .in{padding-block:10px}#say{max-width:none;width:calc(100% - 24px);bottom:82px;font-size:16.5px;padding:9px 12px}#mini{display:none}.dock{left:50%!important;transform:translateX(-50%)!important}.dock #dockS{display:none}#card{place-items:start center}#card dl{grid-template-columns:minmax(0,1fr);gap:2px}#card dd{margin-bottom:9px}#card>div{padding:18px}}
+@media (prefers-reduced-motion:reduce){#say.in{animation:none}}
+
 @media (prefers-reduced-motion:reduce){.now.fresh>*{animation:none}}
 .tac{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 12px;font-size:14.5px;margin:12px 0 0;padding:10px 12px;border:1px dashed var(--line);border-radius:10px}
 .tac dt{font-weight:700;color:var(--mute)}.tac dd{margin:0}
@@ -251,7 +289,7 @@ details.set summary{cursor:pointer;font-weight:700;min-height:32px}
 .opts select{font:inherit;min-height:34px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-left:6px}
 .help{font-size:13.5px;color:var(--mute);margin:8px 0 0}
 @media(max-width:980px){main{grid-template-columns:minmax(0,1fr)}.stage{height:66vh;min-height:420px}.panel{max-height:none;border-left:0;border-top:1px solid var(--line)}#cap{max-width:calc(100% - 90px)}}
-@media(max-width:600px){#mini{width:112px;height:112px;bottom:84px}.dock{left:12px;transform:none}#tlegend{max-width:calc(100% - 24px);bottom:150px}}
+@media(max-width:600px){#mini{width:112px;height:112px;bottom:84px}.dock{left:12px;transform:none}#tlegend{max-width:calc(100% - 90px)}}
 </style>
 <section class="chead pat">
   <div class="in">
@@ -267,14 +305,17 @@ details.set summary{cursor:pointer;font-weight:700;min-height:32px}
   <section class="stage" id="stage" aria-label="3D battlefield">
     <canvas id="c"></canvas>
     <div id="labels"></div>
-    <div id="cap"><div class="k"><span id="capS"></span><i id="capT"></i></div><h2 id="capH"></h2></div>
+    <div id="cap"><div class="k"><span id="capS"></span><i id="capT"></i></div><h2 id="capH"></h2><div id="sides"></div></div>
+    <div id="say" hidden></div>
     <svg id="compass" viewBox="-30 -30 60 60" aria-hidden="true"><g id="cmp"><circle r="26" fill="#120e0ab0" stroke="#ffffff70"/><path d="M0-21 6 0H-6Z" fill="#e8553f"/><path d="M0 21 6 0H-6Z" fill="#f3eadb"/><text y="-9" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" dy="-14">N</text></g></svg>
     <div id="tip"></div>
     <canvas id="mini" aria-label="Mini-map: click to move the camera there"></canvas>
     <button id="fs" class="sbtn" aria-label="Full screen" title="Full screen">⛶</button>
     <div id="follow" hidden>Following <b id="followN"></b> <button id="followX">Stop</button></div>
     <div id="tlegend"><span><i style="background:#1f9a6a"></i>Muslim area of control</span><span><i style="background:#d23b2a"></i>Opponents</span><span><i style="background:#f2b632"></i>Key ground</span><span><i style="background:repeating-linear-gradient(90deg,#fff 0 4px,transparent 4px 7px)"></i>Threat or lost cover</span><span>Grid: 10 units</span></div>
-    <div class="dock"><button id="prev" aria-label="Previous step">◀</button><button id="play" aria-label="Play">▶</button><button id="next" aria-label="Next step">▶▶</button><span id="dockS"></span></div>
+    <button id="vo" class="sbtn" aria-pressed="false" aria-label="Read the story aloud" title="Read the story aloud"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/><path class="off" d="M17 9l5 6M22 9l-5 6"/></svg></button>
+    <div class="dock"><button id="prev">Back</button><button id="play">Play story</button><button id="next">Next</button><span id="dockS"></span></div>
+    <div id="card" hidden></div>
     <div id="prog"></div>
     <div id="fade"><div><small id="fadeY"></small><b id="fadeT"></b></div></div>
     <div id="loading">Preparing the battlefield…</div>
@@ -285,11 +326,15 @@ details.set summary{cursor:pointer;font-weight:700;min-height:32px}
       <div class="step" id="stepn"></div>
       <h2 id="pt"></h2>
       <div class="when" id="pd"></div>
-      <p id="pn"></p>
+      <ol id="cs" aria-label="The story of this step"></ol>
+      <div class="uh"><b>Who is ahead?</b><div class="ug" id="ug"></div><span id="ut"></span></div>
       <div class="why"><b>Why it matters.</b> <span id="pw"></span></div>
-      <div class="kx"><b>What’s happening</b><ul id="pk"></ul></div>
-      <dl class="tac" id="tacb"></dl>
-      <div class="onmap"><b>On the map now</b> <small>(click to follow)</small><div id="pm"></div></div>
+      <details class="more" id="more"><summary>More about this step</summary>
+        <p id="pn"></p>
+        <div class="kx"><b>Good to know</b><ul id="pk"></ul></div>
+        <dl class="tac" id="tacb"></dl>
+      </details>
+      <div class="onmap"><b>On the map now</b> <small>(press one to follow it)</small><div id="pm"></div></div>
     </div>
     <div><h3 class="ph3">Steps</h3><ol id="dots" aria-label="Steps"></ol></div>
     <details class="set" open>
@@ -342,7 +387,7 @@ table.st{width:100%;border-collapse:collapse;font-size:15.5px}
 <section class="file"><div class="in">
   <h2 id="fT"></h2>
   <p class="fsub" id="fS"></p>
-  <nav class="fnav" aria-label="Fact file sections"><button data-s="s-bg">Background</button><button data-s="s-st">Forces</button><button data-s="s-pp">People</button><button data-s="s-q">Quran &amp; hadith</button><button data-s="s-tx">Tactics</button><button data-s="s-af">Aftermath</button><button data-s="s-dk">Did you know?</button></nav>
+  <nav class="fnav" aria-label="Fact file sections"><button data-s="s-bg">Background</button><button data-s="s-st">Forces</button><button data-s="s-pp">People</button><button data-s="s-q" id="fnq">Quran &amp; hadith</button><button data-s="s-tx">Tactics</button><button data-s="s-af">Aftermath</button><button data-s="s-dk">Did you know?</button></nav>
   <div class="fgrid">
     <div>
       <h3 id="s-bg">Why it happened</h3><div id="fBg"></div>
@@ -460,7 +505,6 @@ table.st{width:100%;border-collapse:collapse;font-size:15.5px}
 const $=i=>document.getElementById(i);
 const COL={m:"#1f8a62",ar:"#7fd0a8",q:"#b8432f",q2:"#7d2418",g:"#cf7d26",b:"#5d4fa3",x:"#8f8a80",su:"#b5302a",de:"#55606e",ro:"#9a8436",mb:"#1b7f4c",in:"#d07a2a",pk:"#566480"};
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const DUR=RM?0.01:3.3, HOLD=12;
 const TODN={day:"Day",dawn:"Dawn",dusk:"Evening",night:"Night",storm:"Night · storm",winter:"Winter day"};
 function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 
@@ -495,7 +539,7 @@ const B=[
   {t:"The general clash",tod:"day",n:"Then the two lines met. The Muslim rows held against the Meccan charge and then pressed forward. Abu Jahl, the fiercest of the Meccan leaders, was brought down by two young men of the Ansar.",
    w:"Holding formation against a charge let the outnumbered Muslims fight on their own terms.",
    ar:[{p:[[-14,26],[-14,11]],c:"q"},{p:[[14,26],[14,11]],c:"q"}]},
-  {t:"The Quraysh break and flee",tod:"day",n:"The Meccan line broke and fled back towards Mecca. About 70 Quraysh were killed and about 70 taken prisoner; about 14 Muslims were killed. Most prisoners were later ransomed, and some who could read and write earned their freedom by teaching Muslim children.",
+  {t:"The Quraysh break and flee",tod:"day",n:"The Meccan line broke and fled back towards Mecca. About 70 Quraysh were killed and about 70 taken prisoner; about 14 Muslims were killed.",
    w:"The deaths of so many Meccan leaders changed the balance of power in Arabia.",
    ar:[{p:[[0,24],[0,52],[0,92]],c:"q"},{p:[[0,6],[0,16]],c:"m"}]}
  ],
@@ -550,7 +594,7 @@ const B=[
   {t:"Marching out from Medina",tod:"dusk",n:"The Quraysh came north with about 3,000 men to avenge Badr and camped near Mount Uhud. After consulting his companions, the Prophet (ﷺ) decided to meet them outside Medina instead of waiting inside it, and about 1,000 men marched out.",
    w:"Fighting in the open meant the battle would be decided by position, so where the army stood mattered more than ever.",
    ar:[{p:[[8,88],[4,78],[0,70]],c:"m"}]},
-  {t:"Deployment with the mountain behind",tod:"dawn",n:"On the way, ‘Abdullah ibn Ubayy turned back with about 300 of his followers, leaving roughly 700. The Prophet (ﷺ) set the army with Mount Uhud at its back and placed 50 archers under ‘Abdullah ibn Jubayr on a small hill guarding the flank. Their orders were clear: do not leave this hill, whether we win or lose.",
+  {t:"Deployment with the mountain behind",tod:"dawn",n:"The Prophet (ﷺ) set the army of about 700 with Mount Uhud at its back and placed 50 archers under ‘Abdullah ibn Jubayr on a small hill guarding the flank. Their orders were clear: do not leave this hill, whether we win or lose.",
    w:"With the mountain behind and archers on the hill, the army’s only open flank was covered.",
    ar:[{p:[[20,72],[23,78],[25,84]],c:"x"},{p:[[0,54],[4,20],[0,-27]],c:"m"},{p:[[-12,56],[16,20],[27,-9]],c:"ar"}]},
   {t:"The early advantage",tod:"day",n:"At first the battle went well for the Muslims. They drove into the Meccan centre, and the Quraysh standard-bearers fell one after another. Khalid ibn al-Walid tried several times to ride round the flank with his cavalry, but each time the archers drove him back.",
@@ -562,7 +606,7 @@ const B=[
   {t:"Khalid’s attack from behind",tod:"day",n:"Khalid saw the hill almost empty. He overran its few defenders and charged the Muslims from behind, while the retreating Quraysh turned back to fight. Caught between them, the Muslim ranks fell into confusion. Hamzah was killed, the Prophet (ﷺ) was wounded, and a false rumour spread that he had been killed.",
    w:"Cavalry striking an army from behind is one of the most decisive moves in pre-modern warfare.",
    ar:[{p:[[48,20],[54,-6],[44,-24],[22,-22],[10,-8]],c:"q2"},{p:[[-6,40],[0,31]],c:"q"}],cam:{p:[58,36,44],t:[6,0,4]}},
-  {t:"Regrouping on the slopes",tod:"dusk",n:"The Muslims rallied around the Prophet (ﷺ) and withdrew up the slopes of Uhud, where the cavalry could not follow. About 70 Muslims had been killed. The Quraysh did not press on to Medina and set off home. The next day the Muslims followed them as far as Hamra’ al-Asad to show they could still fight.",
+  {t:"Regrouping on the slopes",tod:"dusk",n:"The Muslims rallied around the Prophet (ﷺ) and withdrew up the slopes of Uhud, where the cavalry could not follow. About 70 Muslims had been killed. The Quraysh did not press on to Medina and set off home.",
    w:"High, rough ground neutralised the cavalry and saved the army from destruction.",
    ar:[{p:[[0,2],[-4,-46]],c:"m"},{p:[[-20,26],[-60,36],[-106,46]],c:"q"}]}
  ],
@@ -619,9 +663,9 @@ const B=[
   {t:"Siege, and a crossing",tod:"day",n:"For weeks the two sides traded arrows across the ditch. Sa‘d ibn Mu‘adh was struck by an arrow. A few Meccan horsemen led by ‘Amr ibn ‘Abd Wudd jumped the trench at a narrow point. ‘Ali ibn Abi Talib killed ‘Amr in single combat, and the other riders fled back.",
    w:"The death of their most famous warrior showed the Confederates the trench could not simply be stormed.",
    ar:[{p:[[-22,-44],[-22,-34],[-22,-25]],c:"q2"}],cam:{p:[-2,24,6],t:[-22,0,-26]}},
-  {t:"Danger from inside",tod:"dusk",n:"The Banu Qurayza, a Jewish tribe in the south-east of Medina, were reported to have broken their pact with the Muslims, putting the families sheltering in the city at risk. Nu‘aym ibn Mas‘ud, a new Muslim whom neither side knew had converted, sowed mistrust between the Qurayza and the Confederates, so they never acted together.",
+  {t:"Danger from inside",tod:"dusk",n:"The Banu Qurayza, a Jewish tribe in the south-east of Medina, were reported to have broken their pact with the Muslims, putting the families sheltering in the city at risk.",
    w:"An enemy inside the city could have ended the defence; mistrust kept the two sides apart.",cam:{p:[80,52,98],t:[30,0,30]}},
-  {t:"The wind",tod:"storm",n:"A bitterly cold wind blew for nights, overturning cooking pots, putting out fires and tearing down tents. With supplies running low and trust gone, Abu Sufyan ordered the retreat. Very few had been killed on either side. Afterwards the Prophet (ﷺ) said that from now on the Muslims would go out to the Quraysh, and the Quraysh would no longer come to them.",
+  {t:"The wind",tod:"storm",n:"A bitterly cold wind blew for nights, overturning cooking pots, putting out fires and tearing down tents. With supplies running low and trust gone, Abu Sufyan ordered the retreat. Very few had been killed on either side.",
    w:"Weather, hunger and broken trust ended the siege without a decisive battle.",
    ar:[{p:[[-32,-42],[-40,-76],[-44,-112]],c:"q"},{p:[[34,-40],[40,-76],[44,-112]],c:"g"}],fx:"wind"}
  ],
@@ -743,12 +787,12 @@ const B=[
    ar:[{p:[[0,84],[0,50],[0,27]],c:"m"},{p:[[-12,-50],[-12,-15]],c:"b"},{p:[[54,-42],[54,-24]],c:"g"}],cam:{p:[30,28,52],t:[0,0,14]}},
   {t:"Ja‘far ibn Abi Talib",tod:"day",n:"Ja‘far, the Prophet’s cousin, took up the banner. The accounts say that when his right hand was cut off he held it in his left, and when that was cut off he clutched it to his chest until he fell. He is remembered as Ja‘far al-Tayyar, the one who flies, for the wings he was promised in Paradise.",
    w:"Keeping the banner raised held the army together; a fallen banner could start a rout.",cam:{p:[30,28,52],t:[0,0,14]}},
-  {t:"‘Abdullah ibn Rawahah",tod:"day",n:"‘Abdullah ibn Rawahah, the poet who had urged the army on at Ma‘an, took the banner next and was also killed. Thabit ibn Arqam raised it and called on the men to choose a leader. They agreed on Khalid ibn al-Walid, who had become Muslim only a few months earlier.",
+  {t:"‘Abdullah ibn Rawahah",tod:"day",n:"‘Abdullah ibn Rawahah, the poet who had urged the army on at Ma‘an, took the banner next and was also killed. Thabit ibn Aqram raised it and called on the men to choose a leader. They agreed on Khalid ibn al-Walid, who had become Muslim only a few months earlier.",
    w:"Choosing a new leader on the spot, by agreement, stopped the army from breaking.",cam:{p:[30,28,52],t:[0,0,14]}},
   {t:"Khalid reorganises the army",tod:"night",n:"Khalid held the line until nightfall. According to al-Waqidi, he rearranged the army overnight, moving the rear to the front and swapping the wings, so that in the morning the Byzantines saw new faces and suspected reinforcements had arrived. Some accounts add that riders raised dust behind the lines to give the same impression.",
    w:"Misleading a larger enemy about your strength can buy the room you need to escape.",
    ar:[{p:[[28,24],[0,38],[-26,32]],c:"m"},{p:[[-28,24],[0,40],[26,32]],c:"m"}],fx:"dust",fxc:[-16,48]},
-  {t:"The fighting withdrawal",tod:"dawn",n:"Khalid then pulled the army back in good order. Wary of a trap in the desert, the Byzantines did not follow. In Medina the Prophet (ﷺ) announced the deaths of the three commanders and called Khalid one of the swords of God (Sayf Allah). When some people jeered at the returning army for retreating, he said they had not fled and would return to fight.",
+  {t:"The fighting withdrawal",tod:"dawn",n:"Khalid then pulled the army back in good order. Wary of a trap in the desert, the Byzantines did not follow.",
    w:"Bringing an outnumbered army home almost intact was itself the achievement.",
    ar:[{p:[[0,32],[0,66],[0,110]],c:"m"}]}
  ],
@@ -760,7 +804,7 @@ const B=[
   {n:"Zayd ibn Harithah",r:"First commander; the Prophet’s freed slave and former adopted son, and the only companion named in the Quran (33:37). Killed holding the banner."},
   {n:"Ja‘far ibn Abi Talib",r:"Second commander; the Prophet’s cousin and ‘Ali’s brother, who had led the emigrants to Abyssinia. Killed with many wounds, all on the front of his body."},
   {n:"‘Abdullah ibn Rawahah",r:"Third commander; a poet of the Ansar who rallied the army at Ma‘an. Killed after taking the banner."},
-  {n:"Thabit ibn Arqam",r:"Picked up the fallen banner and called on the men to choose a leader."},
+  {n:"Thabit ibn Aqram",r:"Picked up the fallen banner and called on the men to choose a leader."},
   {n:"Khalid ibn al-Walid",r:"Chosen on the battlefield. Reported to have broken nine swords that day (Sahih al-Bukhari) and given the title Sayf Allah, the Sword of God."},
   {n:"Qutbah ibn Qatadah",r:"Led the right wing and, according to Muslim sources, killed Malik ibn Zafilah, commander of the Arab allies."},
   {n:"Theodore",r:"Byzantine commander named by the chronicler Theophanes.",e:1},
@@ -802,7 +846,7 @@ const B=[
    w:"Keeping the army moving and its water safe mattered as much as any battle.",ar:[{p:[[0,88],[-8,78],[-12,70]],c:"m"}],cam:{p:[6,30,96],t:[-32,0,70]}},
   {t:"Camp at Tabuk",tod:"dusk",n:"The army camped by the spring of Tabuk for about twenty days. Water was scarce; Sahih Muslim reports that the spring flowed strongly after the Prophet (ﷺ) washed his face and hands with a little of its water and poured it back.",
    w:"A large army waiting at the frontier was itself a message to Byzantium.",ar:[{p:[[-12,52],[-8,30],[-6,20]],c:"m"}],cam:{p:[44,40,46],t:[0,0,-12]}},
-  {t:"Treaties, not battle",tod:"day",n:"No Byzantine army came. Instead Yuhanna ibn Ru’bah, ruler of Aylah, and the people of Jarba’ and Adhruh came to make peace and agreed to pay the jizyah. Khalid ibn al-Walid rode with about 420 men to Dumat al-Jandal and brought back its ruler, Ukaydir, who also made a treaty.",
+  {t:"Treaties, not battle",tod:"day",n:"No Byzantine army came. Instead Yuhanna ibn Ru’bah, ruler of Aylah, and the people of Jarba’ and Adhruh came to make peace and agreed to pay the jizyah.",
    w:"Winning allies along the frontier secured the north without a single battle.",ar:[{p:[[50,0],[90,-8],[136,-16]],c:"m"},{p:[[-130,-110],[-80,-62],[-42,-20]],c:"x"}]},
   {t:"Return to Medina",tod:"dawn",n:"The army returned to Medina. Three sincere believers who had stayed behind without excuse, Ka‘b ibn Malik, Murarah ibn al-Rabi‘ and Hilal ibn Umayyah, were shunned for fifty days until a verse came accepting their repentance. Tabuk was the Prophet’s last military expedition.",
    w:"Tabuk tested loyalty as much as strength, and it closed the Prophet’s campaigns.",ar:[{p:[[0,24],[0,62],[0,122]],c:"m"}]}
@@ -1166,7 +1210,7 @@ const B=[
    br:{adv:"Soviets hold, at great cost",key:"The ground between the Psel and the railway",risk:"Being shot up crossing open ground"},tz:[{t:"circle",x:106,z:80,r:14,c:"k",l:"Tank battle"},{t:"band",pts:[[70,58],[110,52],[150,40]],w:6,c:"x",l:"Psel river"},{t:"line",pts:[[160,44],[116,76],[80,104]],c:"x",dash:1,l:"Railway embankment"}]},
   {t:"Citadel is called off",tod:"day",d:"12–17 July 1943",k:["Allied troops had landed in Sicily on 10 July.","Hitler told his commanders on 13 July that the offensive would be stopped."],
    n:"On 12 July the Soviets launched Operation Kutuzov against the German-held Orel salient behind Model’s army, forcing him to turn and defend. With the Allies landing in Sicily, Hitler called off Citadel on 13 July and the German armies in the south fell back to their start lines.",
-   w:"Germany would never again launch a major offensive in the east.",ar:[{p:[[100,-176],[80,-172],[64,-170]],c:"su"},{p:[[80,112],[74,140],[70,166]],c:"de"},{p:[[-10,-140],[-10,-158]],c:"de"}],cam:{p:[-176,150,40],t:[20,0,-30]},
+   w:"Germany never got the initiative in the east back.",ar:[{p:[[100,-176],[80,-172],[64,-170]],c:"su"},{p:[[80,112],[74,140],[70,166]],c:"de"},{p:[[-10,-140],[-10,-158]],c:"de"}],cam:{p:[-176,150,40],t:[20,0,-30]},
    br:{adv:"Soviets",key:"The Orel salient",risk:"None: the initiative has passed"},tz:[{t:"line",pts:[[100,-176],[64,-170]],c:"su",l:"Operation Kutuzov"},{t:"line",pts:[[80,112],[70,166]],c:"de",dash:1,l:"Germans fall back"}]},
   {t:"Orel and Belgorod",tod:"day",d:"3–5 August 1943",k:["On 5 August Moscow fired its first artillery salute of the war to celebrate the liberation of Orel and Belgorod.","Operation Polkovodets Rumyantsev opened on 3 August."],
    n:"The Soviets now attacked on both sides of the salient. In the north the Orel salient was cleared; in the south Operation Rumyantsev drove towards Belgorod and Kharkov. Orel and Belgorod were freed on 5 August.",
@@ -1325,22 +1369,22 @@ const B=[
    w:"Cutting the outpost off achieved what direct attacks had not.",ar:[{p:[[8,10],[8,-30]],c:"pk"}],cam:{p:[90,90,40],t:[0,0,-76]},
    br:{adv:"Joint forces",key:"The encirclement",risk:"A relief force breaking through"},tz:[{t:"ring",x:0,z:-84,r:32,c:"mb",l:"Kamalpur surrounded"},{t:"line",pts:[[8,10],[8,-30]],c:"pk",l:"Relief attempt"}]},
   {t:"The surrender letters",tod:"day",d:"4 December 1971",k:["Bashir Ahmed was later awarded the Bir Protik.","The garrison commander, Captain Ahsan Malik, was ordered by his superiors to surrender."],
-   n:"On 4 December Indian aircraft struck the post with rockets and cannon. The joint commanders decided to offer the garrison a chance to surrender, and teenage freedom fighters volunteered to carry the letters across the open ground: first Bashir Ahmed, then Anisul Haque Akhanda Sanju.",
+   n:"On the morning of 4 December Brigadier Kler asked for a volunteer to carry a surrender demand to the outpost, and the teenager Bashir Ahmed went with a white flag. The garrison held him, and when he did not return the joint forces called in Indian air strikes. A second teenager, Anisul Haque Akhanda Sanju, then took in another letter. After one more air strike, Captain Ahsan Malik agreed to surrender.",
    w:"Courage without weapons ended the siege.",ar:[{p:[[16,-104],[10,-98],[6,-94]],c:"mb"}],smoke:[[0,-84],[8,-78]],flash:[[2,-88]],impact:[[-4,-82]],cam:{p:[50,40,-40],t:[2,0,-90]},
    br:{adv:"Joint forces",key:"The garrison’s will",risk:"The messengers being shot"},tz:[{t:"line",pts:[[16,-104],[6,-94]],c:"mb",l:"The messengers cross"}]},
   {t:"Kamalpur free",tod:"dusk",d:"4 December 1971 and after",k:["4 December is observed every year as Kamalpur’s liberation day.","Jamalpur was taken on 10–11 December, and the joint forces pressed on towards Dhaka."],
-   n:"That afternoon Captain Ahsan Malik surrendered with his men. Bangladeshi accounts give 162 soldiers; Pakistani accounts describe a much smaller garrison of 60–70. The road south through Bakshiganj and Jamalpur towards Dhaka lay open.",
+   n:"That afternoon Captain Ahsan Malik surrendered with his men. The numbers differ: some Bangladeshi accounts give 162 soldiers, The Daily Star about 150 regulars and 30 militia and rangers, and Pakistani accounts a garrison of only 60–70. The two young messengers raised the flag of Bangladesh over the post. The road south through Bakshiganj and Jamalpur towards Dhaka lay open.",
    w:"The northern gateway to Dhaka was open.",ar:[{p:[[4,-40],[6,20],[4,100]],c:"mb"}],cam:{p:[-60,80,40],t:[4,0,-40]},
    br:{adv:"Victory",key:"—",risk:"—"},tz:[{t:"line",pts:[[4,-40],[6,20],[4,160]],c:"mb",l:"Road to Jamalpur and Dhaka"}]}
  ],
  bg:["After 25 March 1971, many Bengali soldiers of the East Bengal Regiment and East Pakistan Rifles joined the Mukti Bahini, which was organised into 11 sectors.","Sector 11 covered the Mymensingh and Tangail regions, with its headquarters at Mahendraganj in Meghalaya, India.","Regular battalions were formed into brigades named after their commanders: Z Force, K Force and S Force."],
- st:[["Attacks on the outpost","18 battles, June–November","—"],["Final siege","Indian 95 Brigade + Sector 11","31st Baluch company"],["Garrison at surrender","—","162 (Bangladeshi accounts) / 60–70 (Pakistani)"]],
+ st:[["Attacks on the outpost","18 battles, June–November","—"],["Final siege","Indian 95 Brigade + Sector 11","31st Baluch company"],["Garrison at surrender","—","162 or about 180 (Bangladeshi accounts) / 60–70 (Pakistani)"]],
  pp:[{n:"Major Abu Taher",r:"Commander of Sector 11; lost a leg at Dhanua Kamalpur on 14 November."},{n:"Squadron Leader Hamidullah Khan",r:"Took command of Sector 11 after Taher was wounded."},{n:"Major Ziaur Rahman",r:"Commander of Z Force."},{n:"Captain Salahuddin Momtaz",r:"Killed in the attack of 31 July; awarded the Bir Uttam."},{n:"Bashir Ahmed",r:"Teenage freedom fighter who carried the first surrender letter; awarded the Bir Protik."},{n:"Brigadier Hardev Singh Kler",r:"Commander of the Indian 95 Mountain Brigade."},{n:"Captain Ahsan Malik",r:"Commander of the Pakistani garrison.",e:1}],
  qh:"Remembered",
  q:[{r:"Kamalpur Liberation Day",t:"Every year on 4 December, the people of Bakshiganj and Jamalpur remember the liberation of Kamalpur and those who died there."},{r:"The messengers",t:"The story of the teenage fighters who walked to the outpost with surrender letters is one of the best known of the war in the north."}],
  af:["The fall of Kamalpur opened the northern road towards Jamalpur, Mymensingh and Dhaka.","Jamalpur fell on 10–11 December, and Indian paratroops landed at Tangail on 11 December.","Pakistani forces in the east surrendered in Dhaka on 16 December."],
  dk:["Sector 11 headquarters at Mahendraganj was only about 2 km from the outpost.","The scene simplifies the outpost and the villages around it."],
- tx:[{h:"Fortified outpost",p:"Defence",t:"Bunkers, wire and mines made the BOP hard to take by direct attack."},{h:"Wearing down",p:"Attrition",t:"Months of raids, ambushes and attacks kept the garrison under constant pressure."},{h:"Siege",p:"Strategy",t:"Cutting the road and surrounding the post made relief impossible."},{h:"The offer to surrender",p:"Morale",t:"Offering terms after air strikes ended the fighting without a final assault."}]},
+ tx:[{h:"Fortified outpost",p:"Defence",t:"Bunkers, wire and mines made the BOP hard to take by direct attack."},{h:"Wearing down",p:"Attrition",t:"Months of raids, ambushes and attacks kept the garrison under constant pressure."},{h:"Siege",p:"Strategy",t:"Cutting the road and surrounding the post made relief impossible."},{h:"The offer to surrender",p:"Morale",t:"Surrender letters and air strikes together ended the fighting without a final assault."}]},
 {id:"akhaura",era:"liberation",name:"Akhaura",tt:"Battle of Akhaura",year:"1971",date:"Liberation War · 30 November – 5 December 1971",place:"Akhaura, Brahmanbaria, on the border opposite Agartala",
  f:{ml:"Mukti Bahini & India",mc:COL.mb,m:8000,mt:"S Force + Indian units",e:2500,et:"Part of a brigade",en:"Pakistan Army",ec:COL.pk},
  lg:[["Mukti Bahini & Indian Army","mb"],["Pakistan Army","pk"]],
@@ -1762,6 +1806,164 @@ const STEPX={
   ["31 January – 2 February 1943",["Paulus was the first German field marshal ever to be captured.","The last organised resistance ended in the Tractor Factory area on 2 February."]]]
 };
 B.forEach(b=>{const X=STEPX[b.id];if(X)b.ph.forEach((p,i)=>{if(X[i]){p.d=X[i][0];p.k=X[i][1]}})});
+/* plain-language story: who / why / watch, names to highlight, and per step [who is ahead (-2..2), sentence, sentence, ...] */
+const STORY={
+ badr:{who:"About 313 Muslims from Medina against about 1,000 men of the Quraysh, the leading tribe of Mecca.",why:"The Muslims had been driven out of Mecca. They set out to stop a rich Meccan caravan, and met an army instead.",watch:"How a small army uses water, ground and tight rows against one three times its size.",
+  al:[["The Muslims","the Muslims","Muslims","Muslim rows"],["Hamzah, ‘Ali and ‘Ubaydah"],["Three Meccan champions"],["The Quraysh","the Quraysh","The Meccans","the Meccans","an army of about 1,000 men"],["captives"],["trading caravan","The caravan"]],ph:[
+  [0,"A rich trading caravan is on its way home to Mecca.","About 313 Muslims leave Medina to stop it.","The caravan’s leader, Abu Sufyan, finds out and escapes along the coast road.","But Mecca has already sent an army of about 1,000 men."],
+  [1,"The Muslims reach Badr first, a place with wells in the desert.","A companion, al-Hubab, suggests camping by the wells nearest the enemy.","Now the Muslims have water, and the Meccans do not.","Rain falls in the night and makes the sand firm to stand on."],
+  [-1,"Morning comes, and the two armies face each other.","The Muslims stand in straight, tight rows, close together.","The Quraysh come down the far slope with about three times as many men."],
+  [0,"Behind the rows, the Prophet (ﷺ) prays in a small shelter.","He prays so long that his cloak slips from his shoulders.","Abu Bakr comforts him. The Quran (8:9) says God answered with the promise of angels."],
+  [1,"By Arab custom, a battle begins with single fights between champions.","Three Meccan champions step forward and call for opponents.","Hamzah, ‘Ali and ‘Ubaydah answer them, and all three Meccans are killed.","‘Ubaydah is badly wounded and dies soon after."],
+  [1,"Now both armies charge.","The Muslim rows do not break. They hold, then push forward.","Abu Jahl, the Meccan leader, is struck down by two young men of Medina."],
+  [2,"With their leaders dead, the Meccans turn and run.","They flee south, back towards Mecca.","The smaller army has won."],
+  [2,"The Muslims go home to Medina with about 70 captives.","About 70 Meccans and 14 Muslims have died.","Captives who can read and write may earn their freedom by teaching ten children each."]]},
+ uhud:{who:"About 700 Muslims against about 3,000 men of the Quraysh from Mecca.",why:"Mecca wanted revenge for its defeat at Badr a year earlier.",watch:"The 50 archers on the small hill. The whole battle turns on whether they stay there.",
+  al:[["The Muslims","the Muslims","Muslims"],[],["The archers","the archers","50 archers","Most of the archers"],["‘Abdullah ibn Ubayy"],["The Quraysh","the Quraysh","The Meccans","the Meccans"],["Khalid ibn al-Walid","Khalid"],[]],ph:[
+  [-1,"A year after Badr, the Quraysh march north with 3,000 men.","They camp near Mount Uhud, just outside Medina.","The Prophet (ﷺ) asks his companions what to do, and they decide to go out and meet them."],
+  [-2,"On the way, ‘Abdullah ibn Ubayy turns back with about 300 men.","He says his advice to stay inside Medina was ignored.","The Muslims go on with only about 700."],
+  [0,"The Muslims line up with Mount Uhud behind them, so nobody can attack from the back.","One side is still open, next to a small hill.","The Prophet (ﷺ) puts 50 archers on it with a clear order: do not leave, whether we win or lose."],
+  [1,"The battle begins well for the Muslims.","They push the Quraysh back.","Khalid ibn al-Walid, leading Meccan horsemen, tries to ride around the side.","Each time, the archers drive him back."],
+  [0,"The Quraysh start to run, and their camp lies open.","Most of the archers think the battle is over and come down to collect goods.","Only about ten men stay on the hill. The open side is no longer guarded."],
+  [-2,"Khalid sees the empty hill and seizes his chance.","His horsemen ride around it and strike the Muslims from behind.","The Quraysh turn back too, and the Muslims are caught between them.","Hamzah is killed and the Prophet (ﷺ) is wounded."],
+  [-1,"The Muslims gather around the Prophet (ﷺ) and climb the slopes of Mount Uhud.","Horses cannot follow them on the rocks.","About 70 Muslims have been killed. The Quraysh leave for home."],
+  [0,"The very next day, the wounded army marches out again.","At Hamra’ al-Asad the Muslims light many fires, to look strong.","The Quraysh had thought of coming back. Now they go home to Mecca."]]},
+ khandaq:{who:"About 3,000 Muslims in Medina against about 10,000 men from several allied tribes, called the Confederates.",why:"The Quraysh and their allies wanted to destroy the Muslims once and for all.",watch:"The long ditch. It stops an army more than three times as big.",
+  al:[["The Muslims","the Muslims","Muslims"],["The Quraysh","the Quraysh"],["The Ghatafan","the Ghatafan"],["‘Amr ibn ‘Abd Wudd"]],ph:[
+  [-1,"News arrives: about 10,000 men are marching on Medina.","Salman al-Farisi, a Persian companion, suggests something new to Arabia: a trench.","Rough lava fields and thick palm groves already protect the other sides.","So the Muslims dig across the open north. The Prophet (ﷺ) digs with them."],
+  [1,"The Quraysh and the Ghatafan arrive and set up their camps.","They find a deep ditch in their way.","Their horses cannot cross it, so they settle down to surround the city. This is called a siege."],
+  [1,"For weeks both sides shoot arrows across the ditch.","One day ‘Amr ibn ‘Abd Wudd and a few riders jump it at a narrow place.","‘Ali fights ‘Amr alone and kills him. The other riders flee."],
+  [-1,"Then comes worse news, from inside Medina.","The tribe of Banu Qurayza is said to have broken its agreement with the Muslims.","The families in the city could now be attacked from behind."],
+  [0,"Nu‘aym ibn Mas‘ud has secretly become a Muslim, and both enemies still trust him.","He warns Banu Qurayza not to trust the Quraysh.","Then he warns the Quraysh not to trust Banu Qurayza.","The allies stop trusting each other, and the joint attack never comes."],
+  [1,"An icy wind blows through the night.","It tears down tents, puts out fires and overturns cooking pots.","Cold, hungry and divided, the besiegers decide to leave."],
+  [2,"Hudhayfah slips across the trench at night and sees them packing.","By morning the camps are empty.","Medina is safe, and very few people have died on either side."]]},
+ khaybar:{who:"About 1,400 Muslims with 200 horses against the defenders of Khaybar and their allies, the Ghatafan.",why:"Khaybar was a rich oasis with strong forts, and some of its leaders had helped to bring the Confederates against Medina.",watch:"How the forts are taken one at a time, and how cutting off water ends one siege.",
+  al:[["The Muslims","the Muslims","Muslims"],["horsemen"],["‘Ali"],["the Ghatafan","The Ghatafan"],["the Natat forts"],["al-Shiqq"],["the last defenders"]],ph:[
+  [1,"The Muslims march quickly and arrive at night without being seen.","The Prophet (ﷺ) does not attack in the dark. He waits for morning.","Meanwhile the Ghatafan set out to help Khaybar."],
+  [1,"At sunrise, farmers walk out with their spades and see an army.","They run back, and everyone shuts themselves inside the forts.","The Muslims stand between Khaybar and the Ghatafan, who turn back to protect their own homes."],
+  [1,"The attack starts with the Natat forts.","Na‘im falls first, after hard fighting.","The next fort, al-Sa‘b ibn Mu‘adh, is full of food. That ends the hunger in the Muslim camp."],
+  [1,"Some defenders move to a fort high on a rock, Qal‘at al-Zubayr.","It is too steep to storm.","The Muslims find the hidden channels that bring its water, and cut them.","Without water, the defenders must come out and fight. They lose."],
+  [1,"The army moves on to the forts of al-Shiqq.","After hard fighting these fall as well.","The defenders pull back to the last and strongest forts."],
+  [1,"The strongest fort, al-Qamus, resists one attack after another.","The Prophet (ﷺ) gives the banner to ‘Ali.","Most accounts say ‘Ali defeats Marhab, the champion of Khaybar, in single combat.","Al-Qamus falls."],
+  [2,"Only two forts are left, al-Watih and al-Sulalim.","After about two weeks, the last defenders ask for peace.","Their lives are spared, and the fighting ends."],
+  [2,"The people of Khaybar stay and keep farming their land.","In return they give half of each harvest to the Muslims.","The nearby town of Fadak hears of this and makes peace too, without a fight."]]},
+ mutah:{who:"About 3,000 Muslims against a far larger army of the Byzantine (Eastern Roman) Empire and its Arab allies.",why:"A messenger sent by the Prophet (ﷺ) had been killed by an official allied to the Byzantines.",watch:"The banner. Three leaders fall holding it, and a fourth saves the army with a trick.",
+  al:[["The Muslims","the Muslims","The army","the army","Muslims","3,000 men","The men","the men"],[],[],["Riders"],["The Byzantines","the Byzantines","Byzantine army"],["Arab allies"]],ph:[
+  [-1,"The Prophet’s messenger has been killed in the north, so the Prophet (ﷺ) sends 3,000 men.","He names three leaders, one after another, in case the first is killed.","On the way they learn that a huge army is waiting. They decide to go on."],
+  [-2,"Near the village of Masharif they meet the Byzantine army.","It is far bigger than theirs.","The Muslims move back to Mu’tah, where the ground suits a small army better."],
+  [-2,"The battle begins.","Zayd ibn Harithah, the first leader, carries the banner at the front.","He fights until he is killed."],
+  [-2,"Ja‘far, the Prophet’s cousin, picks up the banner.","The accounts say he loses one hand, then the other, and still holds it against his chest.","He too is killed."],
+  [-2,"‘Abdullah ibn Rawahah, a poet, is the third leader. He is also killed.","The men must quickly choose someone new.","They choose Khalid ibn al-Walid, who has been a Muslim for only a few months."],
+  [-1,"Khalid holds on until dark. Then he tries a trick.","Overnight he swaps the left and right sides of the army and brings the back to the front.","Riders raise dust behind the lines.","In the morning the Byzantines see new faces and think fresh troops have come."],
+  [0,"Khalid now leads the army back, slowly and in good order.","The Byzantines fear a trap and do not follow.","Nearly all of the 3,000 men get away."],
+  [0,"In Medina, some people shout that the men ran away.","The Prophet (ﷺ) defends them: they are not runaways, they will return to fight again.","He calls Khalid one of the swords of God."]]},
+ tabuk:{who:"About 30,000 Muslims, the largest army the Prophet (ﷺ) ever led. The Byzantine army they expected never came.",why:"News reached Medina that the Byzantines were gathering an army in the north.",watch:"A campaign won without a battle: a long march, a camp, and peace agreements.",
+  al:[["The army","the army","The Muslims","30,000 men"],["horses"],["Khalid"],["Local rulers","The ruler of Aylah"]],ph:[
+  [0,"It is a very hot summer, and the dates are ready to pick.","The Prophet (ﷺ) asks for help to prepare a long march north.","Abu Bakr gives everything he has, ‘Umar half, and ‘Uthman pays for a large part of the army.","Some poor men weep because there are no animals left for them to ride."],
+  [1,"About 30,000 men set out, with some 10,000 horses.","Tabuk is about 700 km away, across dry desert.","Water and food are so short that people call it the Army of Hardship."],
+  [1,"The army passes al-Hijr, where old tombs are cut into the rock.","They are linked with Thamud, a people destroyed long ago.","The Prophet (ﷺ) tells everyone to pass quickly and not to use the water."],
+  [1,"The army camps by the spring of Tabuk for about twenty days.","The spring is almost dry. Sahih Muslim reports that it flowed strongly again after the Prophet (ﷺ) washed there.","They wait for the Byzantines."],
+  [2,"No enemy comes.","Instead, local rulers arrive to make peace.","The ruler of Aylah and two other towns agree to pay a tax in return for protection."],
+  [2,"One ruler, Ukaydir, has not come.","Khalid rides east with 420 horsemen to his town, Dumat al-Jandal.","They catch him outside at night, hunting by moonlight. He makes peace too."],
+  [2,"The army goes home without fighting a battle.","Three honest men admit they stayed behind for no good reason.","For fifty days nobody speaks to them, until a verse of the Quran says they are forgiven.","This was the Prophet’s last campaign."]]},
+ maritsa:{who:"A small Ottoman force against a much larger Serbian army.",why:"The Ottomans were spreading into Europe. Two Serbian brothers, a king and a prince, tried to push them out.",watch:"How a small force beats a big one by attacking at night.",
+  al:[["The Serbian army","the Serbian army","The Serbs","the Serbs","Serbian soldiers"],["knights"],["Lala Şahin Pasha"],["Evrenos Bey"],["scouts"]],ph:[
+  [-1,"Two Serbian brothers join their armies: King Vukašin and Prince Uglješa.","Old sources give anything from 20,000 to 70,000 men.","They plan to drive the Ottomans out of Europe."],
+  [-2,"The Ottoman sultan is far away in Anatolia.","The Serbian army crosses the river Maritsa and heads for the city of Edirne.","They hope to take it by surprise."],
+  [-1,"The Serbs camp for the night near the village of Chernomen.","The river is close behind them. If they have to run, it will be in the way.","Lala Şahin Pasha has only a small force, but he decides not to wait for the sultan."],
+  [0,"In the dark, Ottoman scouts watch the camp.","The guard is poor. The Serbs feel sure they will win.","Lala Şahin Pasha and Evrenos Bey hide their riders in the woods."],
+  [2,"Before dawn the Ottomans attack from more than one side.","The Serbs are asleep and cannot reach their weapons in time.","Panic spreads from tent to tent."],
+  [2,"The Serbs run, but the river blocks their way.","Thousands drown, many pulled down by heavy armour.","Both brothers are killed."],
+  [2,"When the sun rises, the Serbian army is gone.","Later stories said the river ran red.","Ottoman losses are small."],
+  [2,"With both leaders dead, the south has nobody to defend it.","Vukašin’s son Marko and other lords must now serve the sultan and pay him.","The road into the Balkans is open to the Ottomans."]]},
+ constantinople:{who:"About 60,000–80,000 Ottomans under Sultan Mehmed II, aged 21, against about 7,000 defenders under Emperor Constantine XI.",why:"Constantinople was the last great city of the Eastern Roman Empire, and it controlled the sea route between Europe and Asia.",watch:"Three new answers to old walls: giant cannons, ships pulled over land, and wave after wave of soldiers.",
+  al:[["Troops from Europe"],["troops from Anatolia"],["the Janissaries","The Janissaries"],["volunteers"],["Miners","miners"],["The defenders","the defenders","7,000 defenders"],["Giustiniani"],["Ottoman ships","Ottoman fleet","The Ottoman ships"],[],["Four ships","The four ships"]],ph:[
+  [1,"In 1452 Sultan Mehmed II builds a fortress on the Bosphorus, the narrow sea north of the city.","Its guns can stop any ship that tries to pass.","Now no help can reach Constantinople from the Black Sea."],
+  [1,"In April 1453 the Ottoman army arrives, with 60,000 to 80,000 men.","Inside are only about 7,000 defenders.","But they stand behind the strongest walls in Europe, a ditch and two high walls."],
+  [1,"The Ottomans bring huge cannons. The biggest is about 9 metres long.","Day after day they fire at the same places.","Every night the defenders, led by the Italian captain Giustiniani, fill the holes with earth and wood."],
+  [-1,"On 20 April, four ships come to help the city.","The Ottoman fleet tries to stop them.","The four ships fight their way through and reach the harbour.","It is a hard blow for the sultan."],
+  [1,"A great chain keeps the Ottoman fleet out of the harbour, the Golden Horn.","So Mehmed has a surprising idea: go around it, over land.","Men and oxen pull dozens of ships over the hills on greased logs."],
+  [1,"At dawn the defenders see Ottoman ships inside their own harbour.","A night attack on the ships fails.","Now the few defenders must guard the harbour walls as well."],
+  [0,"Miners dig tunnels to bring down the walls from below.","The defenders hear them, dig towards them and destroy the tunnels.","A tall wooden tower is pushed up to the walls. The defenders burn it."],
+  [1,"On 28 May the sultan orders a day of rest and prayer.","That night, fires burn all along the Ottoman lines.","In the city, people gather for a last service in Hagia Sophia."],
+  [2,"Before dawn on 29 May the final attack begins, in three waves.","First come volunteers, then troops from Anatolia, to tire the defenders out.","Last come the Janissaries, the sultan’s best soldiers.","Giustiniani is badly wounded and carried away. The defence breaks."],
+  [2,"Ottoman soldiers pour into the city.","Emperor Constantine XI dies fighting. The Eastern Roman Empire is over after more than 1,000 years.","Mehmed rides to Hagia Sophia and makes it a mosque.","The city becomes the Ottoman capital. Today it is Istanbul."]]},
+ stalingrad:{who:"The Soviet Red Army against Nazi Germany and its allies, about a million men on each side at the peak.",why:"The city stood on the river Volga, a main route for oil and supplies, and it carried the name of the Soviet leader, Stalin.",watch:"The hunters become the hunted: the Germans push into the city, then are surrounded themselves.",
+  al:[["The German army","the German army","German soldiers","The Germans","the Germans","6th Army"],["German tanks","the tanks"],[],["Romanian troops","the Romanians"],[],["Soviet soldiers","The Soviet defenders","the Soviet defenders","The defenders","the defenders"],[],["10,000 fresh soldiers"],["boats","Boats"],["one Soviet army","Soviet armies"],["another from the south"],["German planes","planes"],["A German rescue force"],["Sergeant Pavlov"],["one Soviet division"],["prisoners"]],ph:[
+  [-1,"Summer 1942. Germany attacks in the south of the Soviet Union.","The German 6th Army heads for Stalingrad, a long factory city on the river Volga.","Stalin gives a famous order to his soldiers: ‘Not one step back!’"],
+  [-2,"On 23 August, hundreds of German planes bomb the city.","Oil tanks burn, and most buildings are smashed.","Thousands of ordinary people are killed. Many had not been moved to safety."],
+  [-2,"The same day, German tanks reach the Volga just north of the city.","Soviet soldiers fall back into the ruins, with the river behind them.","General Chuikov takes command. His orders are to hold the city at any cost."],
+  [-1,"In September the Germans storm the city centre and a key hill, Mamayev Kurgan.","At night, boats carry 10,000 fresh soldiers across the Volga under fire.","Many are killed within days, but they stop the Germans from reaching the river here."],
+  [-1,"Now the fighting is for every street, every house, even every floor.","Sergeant Pavlov and a few men hold one apartment building for 58 days.","The Soviet defenders stay very close to the enemy.","That way, German planes cannot bomb them without hitting their own men."],
+  [-2,"In October the Germans attack the big factories in the north.","The Tractor Factory falls.","The defenders keep only a thin strip of land by the river.","Soviet guns on the far bank help them hold it."],
+  [-2,"In November comes one last German push.","It cuts off one Soviet division on a tiny piece of riverbank.","The Germans now hold about nine-tenths of the city. But they are exhausted, and winter is coming."],
+  [1,"Far from the city, the Soviets have secretly gathered huge armies.","On 19 November they strike where the line is weakest, held by Romanian troops.","The line breaks, and Soviet tanks race through the snow."],
+  [2,"One Soviet army comes from the north and another from the south.","On 23 November they meet. The German 6th Army is surrounded.","Hitler forbids it to break out. He promises to bring supplies by air.","The planes bring far too little."],
+  [1,"In December, help comes. A German rescue force tries to reach the trapped army.","It gets within about 48 km.","Then it has to turn back. The last real chance is gone."],
+  [2,"In January the Soviet armies attack from all sides.","The airfields are lost, so no more food arrives and the wounded cannot leave.","The trapped army is cut in two."],
+  [2,"The German commander, Paulus, gives up in the basement of a department store.","About 91,000 men become prisoners. Only 5,000 to 6,000 ever go home.","From now on, the Soviet Union is moving forward and Germany is moving back."]]},
+ kursk:{who:"The Soviet Red Army, about 1.9 million men with reserves, against about 780,000 Germans.",why:"The front line had a big bulge around the city of Kursk. Germany wanted to cut it off and trap the armies inside.",watch:"How mines, trenches and patience stop thousands of tanks.",
+  al:[["The northern attack","German soldiers"],["heavy tank destroyers"],["Panthers","new Panther tanks"],["The strongest German tanks","the German tanks","German tanks"],[],["northern defenders"],["southern defenders"],["Soviet tanks block"],["A Soviet tank army","a Soviet tank army","The Soviet tanks"],["A whole army group"],["The Soviets strike"],["German planes"],["Soviet planes"]],ph:[
+  [0,"In 1943 the front line has a large bulge around the city of Kursk.","Hitler wants to cut it off, with one attack from the north and one from the south.","He keeps waiting for his newest tanks. The delay gives the Soviets time."],
+  [1,"The Soviets know the plan from their spies.","So they decide to defend first and strike back later.","Soldiers and villagers dig line after line of trenches and bury huge numbers of mines.","A whole army group waits behind, in reserve."],
+  [1,"On the night of 4 July the Soviets learn the attack will come at dawn.","They fire first, shelling the Germans while they get ready.","The surprise is gone."],
+  [1,"The northern attack begins at dawn on 5 July.","German soldiers and heavy tank destroyers drive straight into minefields and hidden guns.","They gain only a few kilometres."],
+  [-1,"The attack in the south is stronger.","It breaks through the first lines, but slowly and at a high price.","Many new Panther tanks break down or hit mines."],
+  [1,"In the north, everything comes down to a railway station, Ponyri, and some hills.","The fighting is so fierce that people call it ‘the Stalingrad of Kursk’.","The northern defenders hold. The German attack there is over."],
+  [0,"In the south, Soviet tanks block the main road to Kursk.","The strongest German tanks turn towards a village called Prokhorovka.","A Soviet tank army races to get there too."],
+  [0,"12 July: hundreds of tanks meet near Prokhorovka.","The Soviet tanks charge across open fields and lose very heavily.","But the German tanks cannot break through."],
+  [1,"The same day, the Soviets strike in the north, behind the German army.","The Allies have also landed in Sicily, and Hitler needs troops there.","He calls off the attack. The Germans go back to where they started."],
+  [2,"In August the Soviets attack on both sides.","Two cities, Orel and Belgorod, are freed on the same day, 5 August.","Moscow fires its guns to celebrate."],
+  [2,"On 23 August the city of Kharkov is freed, and the battle ends.","Germany cannot replace the men and tanks it has lost.","From now on, the Soviet Union decides where and when to fight."]]},
+ hilli:{who:"The Mukti Bahini (Bangladesh’s freedom fighters) and the Indian Army against the Pakistan Army.",why:"Hilli stood on the border, on the way into the north of the country towards Bogra.",watch:"Village after village turned into a fort, and the decision to go around instead of straight ahead.",
+  al:[["Freedom fighters","freedom fighters","The Mukti Bahini","the Mukti Bahini"],["The 8th Guards","the 8th Guards","Indian soldiers"],["Another battalion"],["Fresh troops"],["tanks"],["Most of the division"],["The Pakistani defenders","the Pakistani defenders","The defenders","the defenders"],[],["Indian planes"]],ph:[
+  [-1,"It is 1971. Bangladesh is fighting for its freedom.","Hilli is a small railway town right on the border with India.","The Pakistani defenders have turned the villages around it into forts, with bunkers and trenches.","The strongest is a village called Morapara."],
+  [-1,"On the night of 22 November, Indian soldiers attack with help from the Mukti Bahini.","The 8th Guards must cross open rice fields towards Morapara.","Another battalion attacks Basudebpur, to draw some of the fire away."],
+  [0,"The fight goes on from bunker to bunker and pond to pond.","Fresh troops arrive and take Noapara.","Three villages are won, at a terrible price. Hilli itself still holds out."],
+  [1,"On 3 December, open war begins between India and Pakistan.","Indian planes now attack the Pakistani positions.","Major Akram, a Pakistani officer, is killed here. Pakistan gives him its highest medal."],
+  [1,"Attacking Hilli head-on costs too many lives.","So most of the division goes around it, to the north.","Freedom fighters who know the paths show the way.","Now the defenders of Hilli can be cut off."],
+  [2,"On 10 December the second battle begins.","The defenders are cut off and tired.","By midday on 11 December the last positions fall. Hilli is free."],
+  [2,"The road to Bogra is open.","On 16 December the Pakistan Army surrenders in Dhaka. Bangladesh is free.","The troops around Bogra lay down their arms two days later."]]},
+ kamalpur:{who:"The Mukti Bahini, later joined by an Indian brigade, against a small Pakistani garrison in a strong border post.",why:"Kamalpur guarded the northern road to Dhaka.",watch:"Six months of attacks on one small fort, and two teenagers who help to end it.",
+  al:[["Freedom fighters","freedom fighters","The Mukti Bahini","the Mukti Bahini"],["Bengali soldiers","The Bengali soldiers"],["An Indian brigade"],[],["The Pakistani soldiers","the Pakistani soldiers","The garrison","the garrison"],["Pakistani troops from the south","Help from the south"],["Indian planes"],["Bashir Ahmed"]],ph:[
+  [-1,"Kamalpur is a small border post at the foot of the Garo Hills.","The Pakistani soldiers inside have bunkers, trenches, barbed wire and mines.","The Mukti Bahini have their base just across the border, about 2 km away.","Whoever holds Kamalpur holds the road to Dhaka."],
+  [-1,"On 31 July, in heavy monsoon rain, Bengali soldiers attack.","They must cross mines and barbed wire under heavy fire.","Captain Salahuddin Momtaz is killed, with many others. The post holds."],
+  [0,"The freedom fighters do not give up.","They come back again and again, with raids, mines and ambushes.","In all, 18 battles are fought here."],
+  [-1,"On 14 November the local commander, Major Abu Taher, is hit by a shell.","He loses a leg.","Another officer takes over, and the fight goes on."],
+  [1,"In late November an Indian brigade joins the freedom fighters.","Together they surround the post and cut the road.","Help from the south cannot get through.","But the garrison still refuses to give up."],
+  [1,"On the morning of 4 December, someone must carry a letter to the garrison, asking it to surrender.","A teenager, Bashir Ahmed, walks out with a white flag. He does not come back.","Fearing he is dead, the commanders call in Indian planes to attack the post.","Then a second boy, Sanju, walks in with another letter. This time the garrison agrees."],
+  [2,"That afternoon, the garrison surrenders.","Accounts differ on how many men there were: from about 60 up to about 180.","The two boys raise the flag of Bangladesh over Kamalpur.","The northern road to Dhaka is open."]]},
+ akhaura:{who:"The Mukti Bahini’s S Force and Indian troops against part of a Pakistani brigade.",why:"Akhaura was a railway junction on the border. From here, road and rail led towards Dhaka.",watch:"How the town is squeezed from the north, the south and the east, and its way out is closed.",
+  al:[["S Force","freedom fighters"],["Bengali soldiers","The Bengali soldiers"],["The 14th Guards"],["Indian soldiers"],["Another Indian battalion"],["Pakistani troops","The Pakistani defenders","the Pakistani defenders","the defenders"],["Gangasagar"]],ph:[
+  [-1,"April 1971, near Akhaura. Pakistani troops attack a small group of Bengali soldiers.","Sepoy Mostafa Kamal stays behind with his machine gun, so that the others can get away.","He is killed. He receives the Bir Sreshtho, the country’s highest award."],
+  [-1,"Akhaura is an important railway junction, close to the Indian city of Agartala.","The Pakistani defenders build bunkers and trenches around it.","A second strong point, Gangasagar, guards the south."],
+  [0,"On 30 November the attack begins.","S Force, a brigade of the Mukti Bahini, comes from the north.","It takes the village of Rajapur and moves towards Akhaura."],
+  [0,"To the south, the 14th Guards attack Gangasagar at night.","The 14th Guards run into machine guns.","Lance Naik Albert Ekka destroys two of the posts and is killed. India gives him its highest medal."],
+  [1,"Now the ring closes.","S Force presses from the north, and Indian soldiers come from the east.","Another Indian battalion blocks the river Titas in the west.","The defenders have almost no way out."],
+  [2,"On the morning of 5 December, Akhaura falls.","The railway bridge over the Titas is captured too.","Only a few of the defenders escape."],
+  [2,"The way west is now open.","Brahmanbaria is taken without a fight.","Then helicopters carry Indian troops over the wide river Meghna, towards Dhaka."]]},
+ belonia:{who:"The Mukti Bahini’s 10th East Bengal Regiment, helped by Indian troops, against the Pakistani garrison of the bulge.",why:"This finger of land protected the road and railway between Dhaka and the port of Chattogram.",watch:"A secret night march that puts a whole garrison in a trap.",
+  al:[["Freedom fighters","the freedom fighters","The freedom fighters"],["The 10th East Bengal Regiment","The Mukti Bahini","the Mukti Bahini"],["Other companies"],["Indian troops"],["The Pakistani garrison","the Pakistani garrison","The Pakistani troops","the Pakistani troops","The garrison","the garrison"],["Pakistani jets","The jets"]],ph:[
+  [0,"Look at the shape of the border here.","A narrow finger of land pokes into India, which lies on three sides.","The Pakistani troops hold it, to protect the road and railway at Feni."],
+  [-1,"In June, freedom fighters slip in and dig trenches around the villages.","The villagers help them.","But they have few heavy weapons and little ammunition.","A strong counter-attack pushes them out."],
+  [1,"In November they return with a better plan.","On a dark, rainy night, the 10th East Bengal Regiment walks in silently from one side.","Other companies come from the other side.","They dig in across the only way out."],
+  [2,"Morning comes. The Pakistani garrison finds itself surrounded.","Indian troops attack from the north and take the Belonia post, then Parshuram.","The way south is closed."],
+  [1,"Pakistani jets come to break the ring.","They dive and fire at the trenches.","The Mukti Bahini hold on. By several accounts they shoot one jet down."],
+  [2,"On the night of 10 November the garrison surrenders.","Several accounts say it was the first time Pakistani troops surrendered directly to the Mukti Bahini.","It gives fighters all over the country new hope."],
+  [2,"In December the bulge becomes a starting point.","The Mukti Bahini and Indian troops move south.","Feni is free on 6 December."]]}
+};
+const GLOSS={"caravan":"A group of traders travelling together with camels and goods.","siege":"Surrounding a place so that nobody can get in or out.","besiegers":"The soldiers surrounding a place.","bunkers":"Strong shelters, half under the ground, to shoot from.","trenches":"Long ditches that soldiers dig to stay safe from bullets.","garrison":"The soldiers who guard a fort or town.","ambushes":"Surprise attacks from a hiding place.","brigade":"A group of a few thousand soldiers.","battalion":"A group of about 500 to 1,000 soldiers.","division":"A large group of about 10,000 soldiers.","companies":"Small army groups of about 100 to 150 soldiers.","Janissaries":"The sultan’s highly trained foot soldiers.","Anatolia":"The Asian part of today’s Turkey.","minefields":"Ground where bombs are buried, which explode when touched.","mines":"Bombs hidden in the ground, which explode when touched.","tank destroyers":"Armoured vehicles with a big gun, made to destroy tanks.","reserve":"Soldiers kept back until they are needed.","front line":"The line where two armies face each other.","banner":"The flag that showed soldiers where their leader was.","lava fields":"Rough black rock from old volcanoes. Horses cannot cross it.","counter-attack":"An attack made in answer to an enemy attack.","sultan":"The ruler of the Ottomans.","monsoon":"The season of very heavy rain.","oasis":"A green place with water in the desert.","companion":"A follower who knew the Prophet (ﷺ) personally."};
+{const o={x:-60,z:150,o:0};B[0].groups.push({name:"Abu Sufyan’s caravan",col:"x",camel:1,n:22,c:2,sp:2.5,fl:0,i:"Trading camels on their way from Syria to Mecca, said to carry goods worth about 50,000 dinars.",s:[{x:-62,z:88,a:180,l:"Abu Sufyan’s caravan"},o,o,o,o,o,o,o]})}
+/* plain step titles; official names stay in the detail text */
+const TITLES={uhud:{2:"Fifty archers on a hill",6:"Safe on the mountain",7:"A show of strength"},khandaq:{2:"A jump across the trench"},
+ khaybar:{4:"The next forts",5:"The strongest fort",6:"The last forts give up"},mutah:{0:"The long march north",1:"Choosing the ground",2:"The first leader falls",3:"The second leader falls",4:"The third leader falls",5:"Khalid’s night trick",6:"A careful retreat",7:"Home in Medina"},
+ tabuk:{2:"Past the old tombs",4:"Peace instead of battle",5:"Khalid’s night ride"},constantinople:{0:"A fortress on the strait",3:"Four ships break through",6:"Tunnels and a wooden tower"},
+ stalingrad:{0:"The road to Stalingrad",1:"The city is bombed",2:"Back to the river",3:"Help across the river",4:"A battle for every house",5:"The fight for the factories",7:"The Soviets strike back",9:"A rescue that fails",10:"The ring tightens"},
+ kursk:{0:"The bulge at Kursk",1:"Digging in",2:"The night before",3:"The attack from the north",4:"The attack from the south",5:"The fight for Ponyri",6:"The race to Prokhorovka",7:"The great tank battle",8:"Hitler calls it off",9:"Two cities freed",10:"The end of the battle"},
+ hilli:{0:"A town of forts"},kamalpur:{3:"The commander is hit"},akhaura:{0:"One man’s stand",1:"A strong railway town",2:"The attack begins",3:"The fort in the south"},belonia:{4:"Jets overhead",6:"On to Feni"}};
+B.forEach(b=>{const T=TITLES[b.id]||{};for(const i in T)b.ph[i].t=T[i];
+ b.key=b.era==="liberation"?[["Mukti Bahini","mb"],["Indian Army","in"],["Pakistan Army","pk"]]:{khandaq:[["Muslims","m"],["Quraysh","q"],["Ghatafan","g"]],mutah:[["Muslims","m"],["Byzantines","b"],["Arab allies","g"]],constantinople:[["Ottomans","m"],["Ottoman volunteers","g"],["Defenders","b"]],stalingrad:[["Soviets","su"],["Germans","de"],["Romanians","ro"]],khaybar:[["Muslims","m"],["Khaybar","q"],["Ghatafan","g"]]}[b.id]});
+B.forEach(b=>{const S=STORY[b.id];b.sy=S;b.ph.forEach((p,i)=>{p.u=S.ph[i][0];p.s=S.ph[i].slice(1)})});
 
 
 const TL=[
@@ -1791,7 +1993,7 @@ function renderMeta(b){
   $("dots").innerHTML=b.ph.map((p,i)=>`<li><button data-i="${i}"><span>${i+1}</span>${p.t}</button></li>`).join("");
   $("cT").textContent=b.tt||(b.id==="tabuk"?"Expedition of ":"Battle of ")+b.name.replace(/^The /,"the ");$("cAr").textContent=AR[b.id];$("cAr").lang=b.era==="liberation"?"bn":"ar";$("cAr").dir=b.era==="liberation"?"ltr":"rtl";$("cD").textContent=b.date+" · "+b.place;$("cO").textContent=OUT[b.id][0];
   const pv=B[cur-1],nx=B[cur+1];$("cnav").innerHTML=(pv?`<button data-go="${pv.id}"><small>← Previous campaign</small><b>${pv.name}</b></button>`:`<button data-go="home"><small>← Back to</small><b>All campaigns</b></button>`)+(nx?`<button class="nx" data-go="${nx.id}"><small>Next campaign →</small><b>${nx.name}</b></button>`:`<button class="nx" data-go="timeline"><small>Next →</small><b>Timeline &amp; map</b></button>`);
-  B.forEach((x,i)=>$("tab"+i).setAttribute("aria-selected",i===cur?"true":"false"));
+  B.forEach((x,i)=>$("tab"+i).setAttribute("aria-selected",i===cur?"true":"false"));{const T=$("tabs"),e=$("tab"+cur);T.scrollTo({left:e.offsetLeft-T.offsetLeft-T.clientWidth/2+e.offsetWidth/2,behavior:RM?"auto":"smooth"})}
   $("fT").textContent=b.tt?"The "+b.tt:(b.id==="tabuk"?"The Expedition of ":"The Battle of ")+b.name.replace(/^The /,"the ")+(b.id==="khandaq"?" (al-Khandaq)":"");
   $("fS").textContent=b.sum;
   $("fBg").innerHTML=b.bg.map(p=>`<p>${p}</p>`).join("");
@@ -1799,23 +2001,48 @@ function renderMeta(b){
   $("fDk").innerHTML=b.dk.map(p=>`<li>${p}</li>`).join("");
   $("fSt").innerHTML=`<thead><tr><th></th><th>${b.f.ml||"Muslims"}</th><th>${b.f.en}</th></tr></thead><tbody>${b.st.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</tbody>`;
   $("fPp").innerHTML=b.pp.map(p=>`<div style="--c:${p.e?b.f.ec:p.x?COL.x:(b.f.mc||COL.m)}"><b>${p.n}</b><span>${p.r}</span></div>`).join("");
-  $("fQh").textContent=b.qh;
+  $("fQh").textContent=b.qh;$("fnq").textContent=b.qh;
   $("fQ").innerHTML=b.q.map(q=>`<div><b>${q.r}</b>${q.t}</div>`).join("");
   $("fTx").innerHTML=(b.tx||[]).map(t=>`<div><i>${t.p}</i><b>${t.h}</b>${t.t}</div>`).join("");
 }
+/* captions: one short sentence at a time, in step with the scene */
+let capI=0,capT=0,capRun=true,capN=0,voice=false,vDone=true,onCap=()=>{};
+const esc=t=>t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+const pAlias=t=>{const m=t.replace(/[←→↑↓↖]/g,"").replace(/\(.*?\)/g,"").trim();return m.length>3?m.split(/ and | & |, /).map(x=>x.trim()).filter(x=>x.length>3&&/^[A-Z‘]/.test(x)):[]};
+function names(b){const L=[];b.groups.forEach((g,j)=>{const st=g.s[ph]||g.s[g.s.length-1];if(st.o===0)return;for(const a of b.sy.al[j])L.push([a,"g",j])});b.places.forEach((p,j)=>{for(const a of pAlias(p.t))if(!L.some(l=>l[0]===a))L.push([a,"p",j])});return L.sort((x,y)=>y[0].length-x[0].length)}
+function hits(t,b){const L=names(b);if(!L.length)return [];const re=new RegExp("("+L.map(l=>esc(l[0])).join("|")+")(?![A-Za-z])","g"),o=[];let m;while(m=re.exec(t))o.push([m.index,m[0],L.find(l=>l[0]===m[0])]);return o}
+function deco(t,b){let o="",i=0;for(const [k,w,l] of hits(t,b)){o+=t.slice(i,k)+(l[1]==="g"?`<span class="wn" style="--c:${COL[b.groups[l[2]].col]}">${w}</span>`:`<span class="wp">${w}</span>`);i=k+w.length}return o+t.slice(i)}
+function gloss(t,b,i){const P=b.ph[ph],bf=P.s.slice(0,i).join(" ")+" ",o=[];for(const w in GLOSS){const r=new RegExp("(^|[^A-Za-z])"+w+"(?![A-Za-z-])");if(r.test(t)&&!r.test(bf)&&o.length<1)o.push(`<span class="gd"><b>${w[0].toUpperCase()+w.slice(1)}:</b> ${GLOSS[w]}</span>`)}return o.join("")}
+function capDur(t){return Math.max(3.6,1.6+t.split(" ").length*.34)}
+function speak(t){if(!voice||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/ \(ﷺ\)/g,", peace be upon him,"));u.lang="en-GB";u.rate=.95;vDone=false;u.onend=u.onerror=()=>{vDone=true};speechSynthesis.speak(u)}catch(e){vDone=true}}
+function hush(){try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}vDone=true}
+function setCap(i,quiet){const b=B[cur],P=b.ph[ph];capN=P.s.length;capI=Math.max(0,Math.min(capN-1,i));capT=0;const t=P.s[capI],e=$("say");e.hidden=false;e.innerHTML=deco(t,b);e.classList.remove("in");void e.offsetWidth;e.classList.add("in");
+  [...$("cs").children].forEach((l,k)=>{if(k===capI)l.setAttribute("aria-current","true");else l.removeAttribute("aria-current")});
+  onCap(t,b);if(!quiet&&capRun)speak(t)}
+function stepCap(dt){if(!capRun||!$("card").hidden)return;const P=B[cur].ph[ph];capT+=dt;const need=voice?(vDone?.5:capDur(P.s[capI])*2.4):capDur(P.s[capI]);if(voice&&vDone&&capT<1)return;if(capT<need)return;
+  if(capI<capN-1){setCap(capI+1);return}
+  if(tr<1)return;if(!playing){capRun=false;return}
+  if(ph<B[cur].ph.length-1)setPhase(ph+1);else{playing=false;capRun=false;updPlay();endCard()}}
+function closeCard(){$("card").hidden=true}
+function introCard(b){const S=b.sy,c=$("card");c.innerHTML=`<div><h2>${$("cT").textContent}</h2><p class="y">${b.date.replace(/^[^·]*War · /,"")}</p><dl><dt>Who</dt><dd>${S.who}</dd><dt>Where</dt><dd>${b.place}.</dd><dt>Why</dt><dd>${S.why}</dd><dt>Watch for</dt><dd>${S.watch}</dd></dl><div class="bt2"><button class="go1" data-k="go">Start the story</button><button data-k="look">Look around first</button></div></div>`;c.hidden=false;capRun=false}
+function endCard(){const b=B[cur],n=B[cur+1],c=$("card");c.innerHTML=`<div><h2>How it ended</h2><p>${b.out}</p><p>${b.af[b.af.length>1?1:0]}</p><div class="bt2"><button class="go1" data-k="again">Watch again</button>${n?`<button data-go="${n.id}">Next: ${n.name}</button>`:""}<button data-k="file">Read the full story</button></div></div>`;c.hidden=false}
 function renderPhase(){
   const b=B[cur],P=b.ph[ph];
   $("stepn").textContent=`${b.name} · step ${ph+1} of ${b.ph.length}`;
   $("pt").textContent=P.t;$("pn").textContent=P.n;$("pw").textContent=P.w;
   $("pd").textContent=P.d||"";$("pd").style.display=P.d?"":"none";$("pk").innerHTML=(P.k||[]).map(x=>`<li>${x}</li>`).join("");$("pk").parentNode.hidden=!(P.k&&P.k.length);
+  $("cs").innerHTML=P.s.map((t,i)=>`<li><button class="sn" data-c="${i}">${deco(t,b)}</button>${gloss(t,b,i)}</li>`).join("");
+  {const u=P.u||0,l=50+u*19,mc=b.f.mc||COL.m;$("ug").innerHTML=`<i style="width:${l}%;background:${mc}"></i><i style="flex:1;background:${b.f.ec}"></i>`;const nm=u>0?(b.f.ml||"Muslims"):b.f.en;$("ut").textContent=u===0?"Nobody is clearly ahead at this point.":Math.abs(u)===2?`${nm}: clearly ahead.`:`${nm}: slightly ahead.`;
+   const vis=c=>b.groups.some(g=>g.col===c&&(g.s[ph]||g.s[g.s.length-1]).o!==0);
+   $("sides").innerHTML=b.key?b.key.filter((k,i)=>i===0||vis(k[1])).map(k=>`<span><i style="background:${COL[k[1]]}"></i>${k[0]}</span>`).join(""):`<span><i style="background:${mc}"></i>${b.f.ml||"Muslims"}</span><span><i style="background:${b.f.ec}"></i>${b.f.en}</span>`}
   $("pm").innerHTML=b.groups.map((g,j)=>{const st=g.s[ph]||g.s[g.s.length-1];return st.o===0?"":`<button data-g="${j}" style="--c:${COL[g.col]}"><i></i>${g.name}</button>`}).join("");
   {const nw=document.querySelector(".now");nw.classList.remove("fresh");void nw.offsetWidth;nw.classList.add("fresh")}
   const br=P.br;$("tacb").innerHTML=br?`<dt>Advantage</dt><dd>${br.adv}</dd><dt>Key ground</dt><dd>${br.key}</dd><dt>Danger</dt><dd>${br.risk}</dd>`:"";
   $("capS").textContent=`${b.name} · step ${ph+1} of ${b.ph.length}`;$("capT").textContent=TODN[P.tod]||"";$("capH").textContent=P.t;
   $("prev").disabled=ph===0;$("next").disabled=ph===b.ph.length-1;
-  [...$("dots").querySelectorAll("button")].forEach((d,i)=>{d.classList.toggle("done",i<ph);if(i===ph)d.setAttribute("aria-current","step");else d.removeAttribute("aria-current")});$("dockS").textContent=`Step ${ph+1} / ${b.ph.length}`;
+  [...$("dots").querySelectorAll("button")].forEach((d,i)=>{d.classList.toggle("done",i<ph);if(i===ph)d.setAttribute("aria-current","step");else d.removeAttribute("aria-current")});$("dockS").textContent=`Step ${ph+1} of ${b.ph.length}`;
 }
-function updPlay(){$("play").textContent=playing?"❚❚":"▶";$("play").setAttribute("aria-label",playing?"Pause":"Play")}
+function updPlay(){$("play").textContent=playing?"Pause":"Play story"}
 const AR={badr:"غزوة بدر",uhud:"غزوة أحد",khandaq:"غزوة الخندق",khaybar:"غزوة خيبر",mutah:"معركة مؤتة",tabuk:"غزوة تبوك",maritsa:"معركة ماريتسا",constantinople:"فتح القسطنطينية",stalingrad:"معركة ستالينغراد",kursk:"معركة كورسك",hilli:"হিলির যুদ্ধ",kamalpur:"কামালপুরের যুদ্ধ",akhaura:"আখাউড়ার যুদ্ধ",belonia:"বিলোনিয়ার যুদ্ধ"};
 const OUT={badr:["Victory","win"],uhud:["Setback","loss"],khandaq:["Siege repelled","win"],khaybar:["Victory","win"],mutah:["Fighting withdrawal",""],tabuk:["No battle",""],maritsa:["Ottoman victory","win"],constantinople:["Ottoman conquest","win"],stalingrad:["Soviet victory","win"],kursk:["Soviet victory","win"],hilli:["Joint victory","win"],kamalpur:["Joint victory","win"],akhaura:["Joint victory","win"],belonia:["Mukti Bahini victory","win"]};
 function thumb(id){
@@ -1840,7 +2067,7 @@ function thumb(id){
 const card=b=>`<button class="card" data-go="${b.id}" aria-label="Open ${b.name} in 3D">${thumb(b.id)}<span class="cb"><span class="row"><h3>${b.name}</h3><span class="ar" lang="${b.era==="liberation"?"bn":"ar"}" dir="${b.era==="liberation"?"ltr":"rtl"}">${AR[b.id]}</span></span><span class="row"><span class="tag ${OUT[b.id][1]}">${OUT[b.id][0]}</span><small>${b.date.split("·")[1].trim()}</small></span><p>${b.sum}</p><span>${bars(b.f)}</span><span class="go">Explore in 3D →</span></span></button>`;
 $("cards").innerHTML=B.filter(b=>!b.era).map(card).join("");$("cards2").innerHTML=B.filter(b=>b.era==="later").map(card).join("");$("cards3").innerHTML=B.filter(b=>b.era==="modern").map(card).join("");$("cards4").innerHTML=B.filter(b=>b.era==="liberation").map(card).join("");$("tl2").innerHTML=B.filter(b=>b.era).map(b=>`<li class="b"><span class="y">${b.year.replace(" CE","")}</span><span class="d"></span><div><button data-go="${b.id}">${b.tt||"Battle of "+b.name}</button><p>${b.sum}</p></div></li>`).join("");
 const VIEWS=["home","camp","timeline","about"];let view="home",loaded=false,started=false;
-function show(v){view=v;for(const k of VIEWS)$("v-"+k).hidden=k!==v;document.querySelectorAll(".nav [data-go]").forEach(b=>{if(b.dataset.go===v)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});window.__viewOn=v==="camp"}
+function show(v){view=v;if(v!=="camp"){hush();if(playing){playing=false;capRun=false;updPlay()}}for(const k of VIEWS)$("v-"+k).hidden=k!==v;document.querySelectorAll(".nav [data-go]").forEach(b=>{if(b.dataset.go===v)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});window.__viewOn=v==="camp"}
 function switchBattle(bi){const f=$("fade"),b=B[bi];$("fadeY").textContent=b.year.replace(" CE","")+(b.era==="modern"?"":" CE");$("fadeT").textContent=b.tt||(b.id==="khandaq"?"Battle of the Trench":b.id==="tabuk"?"Expedition of Tabuk":"Battle of "+b.name);
   if(RM){loadBattle(bi);return}f.classList.add("on");setTimeout(()=>{loadBattle(bi);setTimeout(()=>f.classList.remove("on"),120)},470)}
 function go(r){
@@ -1885,7 +2112,7 @@ function nav(r){if(r==="camp")r=B[cur].id;const h="#"+r;if(location.hash===h)go(
 if(!window.THREE||!THREE.OrbitControls){
   $("loading").textContent="The 3D view could not load. Check your connection and reload; the steps and fact file still work.";
   loadBattle=i=>{cur=i;ph=0;renderMeta(B[i]);renderPhase()};
-  setPhase=i=>{ph=Math.max(0,Math.min(B[cur].ph.length-1,i));renderPhase()};
+  setPhase=i=>{ph=Math.max(0,Math.min(B[cur].ph.length-1,i));renderPhase();setCap(0)};
 }else{
 const stage=$("stage"),canvas=$("c"),LBL=$("labels"),tip=$("tip"),prog=$("prog"),cmp=$("cmp");
 const small=Math.min(innerWidth,innerHeight)<700;
@@ -2352,7 +2579,7 @@ function factory(P,p){let r=rng(p.seed||11);const ru=p.ruin||0,y0=H(p.x,p.z)-.4,
   AV.push([p.x-p.w/2-2,p.z-p.d/2-6,p.x+p.w/2+2,p.z+p.d/2+6])}
 function elevator(P,x,z){const y=H(x,z)-.4,c="#cfcac0",c2="#b8b2a6";for(let i=0;i<7;i++)for(const s of [-1,1])part(P,GC,i%2?c:c2,x+s*1.7,y+10,z-9+i*3,3.3,20,3.3);part(P,GB,c2,x,y+20.4,z,7.4,.8,22);part(P,GB,c,x,y+15,z-13.5,7,30,5);part(P,GB,shade(c,.8),x,y+30.3,z-13.5,7.4,.6,5.4);
   for(let k=0;k<8;k++)part(P,GB,"#1c1a1a",x+3.52*(k%2?1:-1),y+18+((k*7)%11),z-14+(k%3),.08,1.1+k%2,1.2);part(P,GB,c2,x,y+9,z+12.5,5,18,3);for(let k=0;k<8;k++)part(P,GD,"#a8a296",x+(r0=>r0)(Math.sin(k*3.1)*6),y+.4,z+Math.cos(k*2.3)*12,1.4,1,1.4,k,k*2,0);AV.push([x-6,z-18,x+6,z+16])}
-function station(P,x,z){const y=H(x,z)-.4,c="#d6cdb9";part(P,GB,c,x,y+3,z,22,6,7);part(P,GB,shade(c,.85),x,y+6.2,z,22.4,.4,7.4);part(P,GB,c,x,y+5,z,6,10,7.6);part(P,GB,shade(c,.8),x,y+10.2,z,6.4,.5,8);part(P,GK4,"#6e7670",x,y+11.4,z,4.4,2,5.4,0,Math.PI/4,0);
+function station(P,x,z){if(CB.era==="liberation"||CB.id==="kursk"){const y=H(x,z)-.3,c="#c98d6a",k=CB.id==="kursk"?1.25:1;part(P,GB,c,x,y+1.5*k,z,10*k,3*k,3.6*k);part(P,GK4,"#8d959a",x,y+3.7*k,z,8*k,1.6*k,3.8*k,0,Math.PI/4,0);part(P,GB,"#a8a296",x-7.4*k,y+.35,z,3,.7,16);for(const s of [-1,1])for(let i=0;i<4;i++)part(P,GB,"#3a2c22",x-3.6*k+i*2.4*k,y+1.5*k,z+s*1.83*k,.8,1.5,.06);for(let i=0;i<4;i++)part(P,GB,"#6a5a48",x-7.4*k,y+1.8,z-6+i*4,.18,3,.18);part(P,GB,"#8d959a",x-7.4*k,y+3.4,z,3.6,.16,15);AV.push([x-10*k,z-9,x+6*k,z+9]);return}const y=H(x,z)-.4,c="#d6cdb9";part(P,GB,c,x,y+3,z,22,6,7);part(P,GB,shade(c,.85),x,y+6.2,z,22.4,.4,7.4);part(P,GB,c,x,y+5,z,6,10,7.6);part(P,GB,shade(c,.8),x,y+10.2,z,6.4,.5,8);part(P,GK4,"#6e7670",x,y+11.4,z,4.4,2,5.4,0,Math.PI/4,0);
   for(let k=0;k<7;k++)for(const s of [-1,1])part(P,GB,"#2a2a2e",x-9+k*3,y+3,z+s*3.53,1.2,2.4,.06);part(P,GB,"#9a948a",x-14,y+.5,z,4,1,24);for(const s of [-1,1])part(P,GB,"#7a7268",x-14,y+3,z+s*8,4.4,.3,6);AV.push([x-17,z-13,x+12,z+5])}
 function pavlov(P,x,z){const y=H(x,z)-.4,c="#c4a888",cc=shade(c,.75);part(P,GB,c,x,y+3.6,z,16,7.2,5);part(P,GB,c,x-6,y+3.6,z+5,4,7.2,7);
   for(let f=0;f<4;f++)for(let k=0;k<9;k++){part(P,GB,"#1c1a1a",x-7+k*1.75,y+1.1+f*1.7,z-2.53,.8,.9,.06);part(P,GB,"#1c1a1a",x-7+k*1.75,y+1.1+f*1.7,z+2.53,.8,.9,.06)}
@@ -2372,6 +2599,7 @@ function planeParts(P,col,x,y,z,ry,big){const c="#6c7276",s=big?1.3:1,W=(lx,lz)=
   for(const sx of [-1.5,1.5]){[a,b2]=W(sx,-.9);part(P,GC,"#4a4e52",a,y-.05,b2,.45*s,1.3*s,.45*s,Math.PI/2,ry,0)}
   [a,b2]=W(0,.8);part(P,GB,LC(col),a,y,b2,.74*s,.74*s,.3*s,0,ry,0)}
 function planeGeo(col){const P=[];planeParts(P,col,0,0,0,0,true);return merge(P)}
+function camelGeo(col){const P=[],c="#a9824f";part(P,GB,c,0,1.25,0,.62,.62,1.5);part(P,GS,c,0,1.65,0,.7,.7,.8);part(P,GB,c,0,1.55,-.95,.26,.3,.7,.7,0,0);part(P,GB,c,0,2.05,-1.3,.26,.28,.62);for(const [x,z] of [[-.2,-.55],[.2,-.55],[-.2,.55],[.2,.55]])part(P,GB,shade(c,.85),x,.5,z,.15,1,.15);for(const q of [-1,1])part(P,GB,q>0?"#8a3f2a":"#d9c79a",q*.5,1.35,.05,.42,.6,.9);return merge(P)}
 function boatGeo(col){const P=[];part(P,GB,"#4c5054",0,.25,0,1.6,.6,4.4);part(P,GK4,"#4c5054",0,.25,-2.7,1.1,1.2,.9,-Math.PI/2,Math.PI/4,0);part(P,GB,"#6a6e70",0,.85,.8,1.1,.7,1.5);part(P,GB,LC(col),0,1.25,.8,1.12,.12,1.52);part(P,GC,"#2e3032",0,.8,-1.2,.1,1.2,.1,Math.PI/2,0,0);return merge(P)}
 function modGeo(col){const P=[],c=LC(col);part(P,GB,"#3d3a30",0,.08,0,1.26,.16,1.26);part(P,GB,c.clone().multiplyScalar(.55).lerp(LC("#5a5a46"),.5),0,.44,0,1.0,.56,.84);part(P,GB,c,0,.76,0,1.02,.1,.86);
   for(const k of [-.3,0,.3]){part(P,GS,"#4a4e3a",k,.88,-.12,.26,.18,.26);part(P,GB,"#2a2622",k+.08,.95,.18,.05,.05,.8,-.9,0,0)}return merge(P)}
@@ -2389,10 +2617,12 @@ function snowify(m,sway){m.onBeforeCompile=sh=>{sh.uniforms.uSnow=SNOW;sh.unifor
  sh.vertexShader=sh.vertexShader.replace("#include <common>","#include <common>\nvarying float vNy;varying vec2 vWp;uniform float uTime;").replace("#include <beginnormal_vertex>","#include <beginnormal_vertex>\nvNy=objectNormal.y;").replace("#include <begin_vertex>","#include <begin_vertex>\n"+(sway?"#ifdef USE_INSTANCING\n{vec3 ip=instanceMatrix[3].xyz;float hh=max(position.y,0.);float w=(sin(uTime*1.7+ip.x*.21+ip.z*.17)+.5*sin(uTime*3.1+ip.z*.3+ip.x*.1))*.0045*hh*hh;transformed.x+=w;transformed.z+=w*.6;}\n#endif\n":"")).replace("#include <worldpos_vertex>","#include <worldpos_vertex>\n{vec4 wq=vec4(transformed,1.);\n#ifdef USE_INSTANCING\nwq=instanceMatrix*wq;\n#endif\nvWp=(modelMatrix*wq).xz;}");
  sh.fragmentShader=sh.fragmentShader.replace("#include <common>","#include <common>\nvarying float vNy;varying vec2 vWp;uniform float uSnow;uniform float uTime;uniform float uCloud;\nfloat h21(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\nfloat vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1.,0.)),f.x),mix(h21(i+vec2(0.,1.)),h21(i+vec2(1.,1.)),f.x),f.y);}").replace("#include <color_fragment>","#include <color_fragment>\n{float sn=uSnow*smoothstep(.3,.8,vNy);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.78,.82,.88),sn);vec2 q=vWp*.011+vec2(uTime*.012,uTime*.006);float cl=vn(q)*.65+vn(q*2.1+3.7)*.35;diffuseColor.rgb*=1.-uCloud*.2*smoothstep(.5,.7,cl);}")};m.customProgramCacheKey=()=>sway?"nat-s":"nat"}
 
-function wheat(P,p){const r=rng(p.seed||5),cols=p.cols||["#c9a94e","#b89a46","#9aa04c","#a8a35c","#86934a","#c2b070","#8e7a4c"],tw=p.tw||7,td=p.td||5;
-  for(let x=p.x-p.w/2;x<p.x+p.w/2;x+=tw)for(let z=p.z-p.d/2;z<p.z+p.d/2;z+=td){if(r()<.12)continue;const cx=x+tw/2,cz=z+td/2;if(blocked(cx,cz,1.2)||slope(cx,cz)>.35)continue;
-    const c=cols[(Math.floor((x+400)/(tw*3))*7+Math.floor((z+400)/(td*4))*3)%cols.length],y=Math.min(H(cx-tw/2,cz),H(cx+tw/2,cz),H(cx,cz-td/2),H(cx,cz+td/2),H(cx,cz));
-    part(P,GB,shade(c,.94+r()*.12),cx,y+.1,cz,tw-.5,.22,td-.5)}}
+function wheat(P,p){const r=rng(p.seed||5),cols=p.cols||["#c9a94e","#b89a46","#9aa04c","#a8a35c","#86934a","#c2b070","#8e7a4c"],tw=p.tw||7,td=p.td||5,nx=6,nz=4,ps=[],cs=[],ix=[];
+  for(let x=p.x-p.w/2;x<p.x+p.w/2;x+=tw)for(let z=p.z-p.d/2;z<p.z+p.d/2;z+=td){const skip=r()<.12,cx=x+tw/2,cz=z+td/2;if(skip||blocked(cx,cz,1.2)||slope(cx,cz)>.35)continue;
+    const c=LC(cols[(Math.floor((x+400)/(tw*3))*7+Math.floor((z+400)/(td*4))*3)%cols.length]),v0=ps.length/3,m=.94+r()*.12;
+    for(let j=0;j<=nz;j++)for(let i=0;i<=nx;i++){const e=i===0||j===0||i===nx||j===nz,X=x+.25+(tw-.5)*i/nx,Z=z+.25+(td-.5)*j/nz,q=m*(e?.72:.9+r()*.2);ps.push(X,H(X,Z)+(e?.02:.2+r()*.1),Z);cs.push(c.r*q,c.g*q,c.b*q)}
+    for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){const k=v0+j*(nx+1)+i;ix.push(k,k+nx+1,k+1,k+1,k+nx+1,k+nx+2)}}
+  if(!ps.length)return null;const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(ps,3));g.setAttribute("color",new THREE.Float32BufferAttribute(cs,3));g.setIndex(ix);g.computeVertexNormals();const me=new THREE.Mesh(g,VMAT);me.receiveShadow=true;return me}
 function trenchline(P,p){const r=rng(p.seed||9);alongWall(p.pts,2.2,(x,z,tx,tz,L,i)=>{const ry=Math.atan2(tx,tz)+(i%2?.45:-.45),y=H(x,z),nx=Math.cos(ry),nz=-Math.sin(ry);
    part(P,GB,"#3a2e22",x,y+.05,z,.9,.12,L*1.05,0,ry,0);part(P,GB,"#8a7656",x+nx*.85,y+.22,z+nz*.85,.7,.42,L*1.05,0,ry,0);part(P,GB,"#7e6c50",x-nx*.8,y+.14,z-nz*.8,.5,.26,L*1.05,0,ry,0);
    if(p.ditch&&i%3===0)part(P,GB,"#4a3a2a",x+nx*4,y+.04,z+nz*4,2.2,.1,L*3,0,ry-(i%2?.45:-.45),0);
@@ -2435,7 +2665,7 @@ function mkProp(p,r,canals){
   if(p.k==="bunkers")bunkers(P,p);
   if(p.k==="bridgeP")bridgeP(P,p);
   if(p.k==="borderline")borderline(P,p);
-  if(p.k==="wheat")wheat(P,p);
+  if(p.k==="wheat")obj=wheat(P,p);
   if(p.k==="trenchline")trenchline(P,p);
   if(p.k==="minemarks")minemarks(P,p);
   if(p.k==="factory")factory(P,p);
@@ -2579,13 +2809,14 @@ let G=[],placeLabs=[];
 function mkLabel(text,cls,col){const e=document.createElement("div");e.className="lb "+(cls||"");e.textContent=text;if(col)e.style.setProperty("--c",col);LBL.appendChild(e);return e}
 const V=new THREE.Vector3();let W=1,HH=1;
 function placeLabel(e,x,y,z,op,off){V.set(x,y,z).project(camera);if(V.z>1||op<.03||!showLabels||Math.abs(V.x)>1.2||Math.abs(V.y)>1.2){e.style.opacity=0;e.style.visibility="hidden";return}e.style.visibility="visible";e.style.opacity=op;const px=(V.x*.5+.5)*W,py=(-V.y*.5+.5)*HH-(off||0);e.style.transform=`translate(${px.toFixed(1)}px,${py.toFixed(1)}px) translate(-50%,-100%)`;LQ.push([e,px,py])}
-const LQ=[];function declutter(){const A=[],pr=e=>e.classList.contains("tc")?2:e.classList.contains("pl")?1:3;LQ.sort((a,b)=>pr(b[0])-pr(a[0]));for(const [e,x,y] of LQ){if(e._t!==e.textContent){e._t=e.textContent;e._w=e.offsetWidth||90}const w=e._w,r=[x-w/2-4,y-27,x+w/2+4,y+1];let hit=false;for(const q of A)if(r[0]<q[2]&&r[2]>q[0]&&r[1]<q[3]&&r[3]>q[1]){hit=true;break}if(hit)e.style.opacity=0;else A.push(r)}LQ.length=0}
+let RSV=[],rsT=0;function reserve(){const o=stage.getBoundingClientRect();RSV=["cap","say","prev","play","next","mini","fs","vo","compass"].map(i=>$(i).getBoundingClientRect()).filter(r=>r.width).map(r=>[r.left-o.left-4,r.top-o.top-4,r.right-o.left+4,r.bottom-o.top+4])}
+const LQ=[];function declutter(){if(rsT--<=0){rsT=20;reserve()}const A=RSV.slice(),pr=e=>e.classList.contains("hl")?5:e.classList.contains("tc")?2:e.classList.contains("pl")?1:3;LQ.sort((a,b)=>pr(b[0])-pr(a[0]));for(const [e,x,y] of LQ){if(e._t!==e.textContent){e._t=e.textContent;e._w=e.offsetWidth||90}const w=e._w,r=[x-w/2-4,y-27,x+w/2+4,y+1];let hit=false;for(const q of A)if(r[0]<q[2]&&r[2]>q[0]&&r[1]<q[3]&&r[3]>q[1]){hit=true;break}if(hit)e.style.opacity=0;else A.push(r)}LQ.length=0}
 
 const AIRH=26;
 function buildGroups(b){
   for(const g of G){scene.remove(g.mesh);g.mesh.geometry.dispose();g.mesh.material.dispose();g.lab.remove();for(const f of g.flags){scene.remove(f);disposeAll(f)}if(g.ban){scene.remove(g.ban);disposeAll(g.ban);g.bl.remove()}}
   G=b.groups.map(d=>{
-    const mesh=new THREE.InstancedMesh(d.ship?shipGeo(COL[d.col]):d.boat?boatGeo(COL[d.col]):d.air?planeGeo(COL[d.col]):d.tank?tankGeo(COL[d.col],d.col==="su"||d.col==="in"?"#4d5a36":d.col==="pk"?"#6b6650":"#5a5f66"):d.mod?modGeo(COL[d.col]):d.cav?cavGeo(COL[d.col]):infGeo(COL[d.col]),new THREE.MeshStandardMaterial({vertexColors:true,roughness:.75}),d.n);
+    const mesh=new THREE.InstancedMesh(d.ship?shipGeo(COL[d.col]):d.camel?camelGeo(COL[d.col]):d.boat?boatGeo(COL[d.col]):d.air?planeGeo(COL[d.col]):d.tank?tankGeo(COL[d.col],d.col==="su"||d.col==="in"?"#4d5a36":d.col==="pk"?"#6b6650":"#5a5f66"):d.mod?modGeo(COL[d.col]):d.cav?cavGeo(COL[d.col]):infGeo(COL[d.col]),new THREE.MeshStandardMaterial({vertexColors:true,roughness:.75}),d.n);
     mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);mesh.castShadow=true;mesh.receiveShadow=true;mesh.frustumCulled=false;scene.add(mesh);
     const r=rng(d.n*31+d.name.length),jx=new Float32Array(d.n),jz=new Float32Array(d.n),jr=new Float32Array(d.n),dl=new Float32Array(d.n),nr=Math.max(1,Math.ceil(d.n/(d.c||8)));for(let i=0;i<d.n;i++){jx[i]=r()-.5;jz[i]=r()-.5;jr[i]=(r()-.5)*.25;dl[i]=Math.floor(i/(d.c||8))/nr*.26+r()*.08}
     {const cc=new THREE.Color();for(let i=0;i<d.n;i++){const v=.84+r()*.26;cc.setRGB(v,v*(.98+r()*.04),v*(.97+r()*.05));mesh.setColorAt(i,cc)}mesh.instanceColor.needsUpdate=true}
@@ -2661,6 +2892,66 @@ function stepFlash(){const P=B[cur].ph[ph],fl=(fxOn&&tr>.5&&P.flash)||[],im=P.im
 function puff(x,y,z,s,vx,vy,vz,life){const i=dI++%DN;dPos[i*3]=x;dPos[i*3+1]=y;dPos[i*3+2]=z;dV[i*3]=vx;dV[i*3+1]=vy;dV[i*3+2]=vz;dS0[i]=s;dL[i]=dM[i]=life}
 function stepDust(dt){for(let i=0;i<DN;i++){if(dL[i]>0){dL[i]-=dt;const t=1-dL[i]/dM[i];dPos[i*3]+=dV[i*3]*dt;dPos[i*3+1]+=dV[i*3+1]*dt;dPos[i*3+2]+=dV[i*3+2]*dt;dS[i]=dS0[i]*(1+t*1.6);dA[i]=Math.sin(Math.PI*Math.min(1,t))*.34}else dA[i]=0}dGeo.attributes.position.needsUpdate=true;dGeo.attributes.a.needsUpdate=true;dGeo.attributes.s.needsUpdate=true}
 
+/* ---- living battlefield: projectiles, explosions, birds, hearth smoke ---- */
+const friend=(b,c)=>c==="m"||c==="ar"||c==="su"||c==="mb"||c==="in"||(b.id==="constantinople"&&c==="g");
+const isMod=b=>b.era==="modern"||b.era==="liberation";
+const SN=460,shG=new THREE.BoxGeometry(.1,.1,1),shM=new THREE.InstancedMesh(shG,new THREE.MeshBasicMaterial({color:0xffffff,toneMapped:false}),SN);
+shM.setColorAt(0,new THREE.Color(1,1,1));shM.frustumCulled=false;shM.instanceMatrix.setUsage(THREE.DynamicDrawUsage);scene.add(shM);
+const SH=Array.from({length:SN},()=>({l:0,w:0,p:new THREE.Vector3(),v:new THREE.Vector3(),g:0,k:0}));let shI=0,shake=0;
+const shD=new THREE.Object3D(),shC={arrow:new THREE.Color("#3b2a1a"),tracer:new THREE.Color("#ffd98a"),shell:new THREE.Color("#fff0c0"),dirt:new THREE.Color("#5a4632")},_v1=new THREE.Vector3();
+function shot(kind,x0,y0,z0,x1,y1,z1,wait){
+  const s=SH[shI++%SN],d=Math.hypot(x1-x0,z1-z0);s.kind=kind;s.w=wait||0;s.p.set(x0,y0,z0);
+  if(kind==="arrow"){const T=.7+d/34;s.g=15;s.l=T;s.v.set((x1-x0)/T,(y1-y0)/T+.5*15*T,(z1-z0)/T)}
+  else{const T=Math.max(.08,d/(kind==="shell"?85:120));s.g=0;s.l=T;s.v.set((x1-x0)/T,(y1-y0)/T,(z1-z0)/T)}
+}
+function dirt(x,y,z,n,pw){for(let k=0;k<n;k++){const s=SH[shI++%SN],a=Math.random()*6.283;s.kind="dirt";s.w=0;s.p.set(x,y+.3,z);s.g=16;s.v.set(Math.cos(a)*pw*Math.random(),pw*(1+Math.random()),Math.sin(a)*pw*Math.random());s.l=.7+Math.random()*.7}}
+const BMS=[];for(let i=0;i<14;i++){const s=new THREE.Sprite(FLASHM.clone());s.visible=false;s.renderOrder=4;s.userData={l:0,m:1,z:1};scene.add(s);BMS.push(s)}let bmI=0;
+function glow(x,y,z,size,life){const s=BMS[bmI++%BMS.length];s.position.set(x,y,z);s.userData.l=s.userData.m=life;s.userData.z=size;s.visible=true}
+function boom(x,z,size){const y=H(x,z);glow(x,y+size*.25,z,size*2.4,.32);dirt(x,y,z,Math.round(3+size),3+size*.7);
+  for(let k=0;k<3;k++)SMK.emit(x+(Math.random()-.5)*size*.4,y+.8,z+(Math.random()-.5)*size*.4,size*.8,(Math.random()-.5)*1.4,2+Math.random()*1.6,(Math.random()-.5)*1.4,3.2,.42);
+  const d=camera.position.distanceTo(_v1.set(x,y,z));if(!RM&&d<110)shake=Math.min(.5,shake+size*.035*(1-d/110))}
+function stepShots(dt){
+  for(let i=0;i<SN;i++){const s=SH[i];if(s.l<=0){shD.scale.setScalar(.00001);shD.position.set(0,-50,0);shD.updateMatrix();shM.setMatrixAt(i,shD.matrix);continue}
+    if(s.w>0){s.w-=dt;shD.scale.setScalar(.00001);shD.updateMatrix();shM.setMatrixAt(i,shD.matrix);continue}
+    s.l-=dt;s.v.y-=s.g*dt;s.p.addScaledVector(s.v,dt);
+    if(s.l<=0){if(s.kind==="shell")boom(s.p.x,s.p.z,3.2);else if(s.kind==="tracer"&&Math.random()<.35)puff(s.p.x,H(s.p.x,s.p.z)+.4,s.p.z,1.1,0,1,0,.7)}
+    shD.position.copy(s.p);shD.lookAt(_v1.copy(s.p).add(s.v));const L=s.kind==="arrow"?1.35:s.kind==="tracer"?2.6:s.kind==="shell"?2.2:.35,w=s.kind==="dirt"?3:s.kind==="shell"?2.2:s.kind==="arrow"?.6:1;shD.scale.set(w,w,L);shD.updateMatrix();shM.setMatrixAt(i,shD.matrix);shM.setColorAt(i,shC[s.kind])}
+  shM.instanceMatrix.needsUpdate=true;shM.instanceColor.needsUpdate=true;
+  for(const s of BMS){const u=s.userData;if(u.l<=0){s.visible=false;continue}u.l-=dt;const q=Math.max(0,u.l/u.m);s.scale.setScalar(u.z*(1.25-q*.5));s.material.opacity=q}
+  shake*=Math.pow(.02,dt)}
+function pickU(g){for(let t=0;t<6;t++){const i=(Math.random()*g.d.n)|0;if(g.cs[i]>.6)return i}return -1}
+function foe(b,g){const f=friend(b,g.d.col);let best=null,bd=1e9;for(const e of G){if(e===g||e.cv<.5||e.d.air||e.d.col==="x"||friend(b,e.d.col)===f)continue;const d=Math.hypot(e.cC.x-g.cC.x,e.cC.z-g.cC.z)*(e.st.f?.7:1);if(d<bd){bd=d;best=e}}return bd<120?best:null}
+function volley(b,g,e,frac){
+  const mod=isMod(b),R=Math.random;
+  if(g.d.tank||(g.d.ship&&mod)){const i=pickU(g),j=pickU(e);if(i<0||j<0)return;const x=g.cx[i],z=g.cz[i],y=H(x,z)+1.2,tx=e.cx[j]+(R()-.5)*6,tz=e.cz[j]+(R()-.5)*6;glow(x+(tx-x)*.02,y,z+(tz-z)*.02,3.4,.16);puff(x,y,z,2.2,0,1,0,1);shot("shell",x,y,z,tx,H(tx,tz)+.5,tz);return}
+  const n=mod?Math.max(2,Math.min(9,Math.round(g.cC.w*.35))):Math.max(2,Math.min(22,Math.round(g.d.n*.16*frac)));
+  for(let k=0;k<n;k++){const i=pickU(g),j=pickU(e);if(i<0||j<0)return;const x=g.cx[i],z=g.cz[i],tx=e.cx[j]+(R()-.5)*3,tz=e.cz[j]+(R()-.5)*3,wat=g.d.ship?wlAt(x,z)+1.6:H(x,z)+1.1,d=Math.hypot(tx-x,tz-z);
+    if(!mod&&d<7){const mx=(x+tx)/2,mz=(z+tz)/2;if(R()<.3)puff(mx,H(mx,mz)+.5,mz,1.3,(R()-.5)*2,.8,(R()-.5)*2,.9);if(R()<.4)dirt(mx,H(mx,mz)+.8,mz,1,1.6);continue}
+    shot(mod?"tracer":"arrow",x,wat,z,tx,(e.d.ship?wlAt(tx,tz)+1:H(tx,tz)+.6),tz,mod?k*.07+R()*.05:R()*.4)}
+}
+function stepCombat(dt){
+  if(!fxOn||tr<.3)return;const b=B[cur],mod=isMod(b);
+  for(const g of G){
+    if(g.cv<.6||g.d.air||g.d.col==="x"||g.d.boat)continue;
+    g.ct=(g.ct??Math.random()*2)-dt;if(g.ct>0)continue;
+    const e=foe(b,g);if(!e){g.ct=1.5;continue}
+    if(!(g.st.f||e.st.f)){g.ct=1.2;continue}
+    volley(b,g,e,g.st.f?1:.5);g.ct=(g.d.tank?.55:mod?.9:1.9)*(g.st.f?1:2.2)*(.7+Math.random()*.7)}
+}
+/* birds */
+const BDN=14,bdG=(()=>{const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.BufferAttribute(new Float32Array([0,0,-.35,0,0,.35,-1.3,.35,.1, 0,0,-.35,1.3,.35,.1,0,0,.35]),3));g.computeVertexNormals();return g})();
+const birds=new THREE.InstancedMesh(bdG,new THREE.MeshBasicMaterial({color:LC("#3a342c"),side:THREE.DoubleSide}),BDN);birds.frustumCulled=false;scene.add(birds);
+function stepBirds(){birds.visible=fxOn&&todC.st<.35;if(!birds.visible)return;for(let i=0;i<BDN;i++){const f=i<8?0:1,a=time*(f?.075:-.06)+i*.085+f*2.4,R=(f?74:96)+Math.sin(i*2.1)*7;shD.position.set(Math.cos(a)*R+(f?-10:18),34+f*9+Math.sin(time*.5+i)*1.6+(i%3)*1.3,Math.sin(a)*R*.8);shD.rotation.set(0,-a+(f?Math.PI:0),(f?-1:1)*.2);const fl=Math.sin(time*(6+i%4)+i*1.7);const nr=Math.max(0,Math.min(1,(shD.position.distanceTo(camera.position)-55)/30))*.9+.0001;shD.scale.set(nr,1.7*fl*nr,nr);shD.updateMatrix();birds.setMatrixAt(i,shD.matrix)}birds.instanceMatrix.needsUpdate=true}
+/* smoke from village hearths and camps */
+let HEARTH=[];function setHearths(b){const r=rng(b.seed*7);HEARTH=[];for(const p of b.props){if(!["town","bvillage","camp","pavilions"].includes(p.k)&&!(p.k==="sblocks"&&p.kind==="wood"&&!p.ruin))continue;for(let k=0;k<2&&HEARTH.length<16;k++){const w=(p.w||(p.r||8)*1.4)*.7,d=(p.d||(p.r||8)*1.4)*.7;HEARTH.push([p.x+(r()-.5)*w,p.z+(r()-.5)*d,p.from??0,p.to??99])}}}
+function stepHearth(dt){if(!fxOn)return;for(const [x,z,a,c] of HEARTH)if(ph>=a&&ph<=c&&Math.random()<dt*1.5)MST.emit(x,H(x,z)+3,z,1.6+Math.random(),.5+Math.random()*.4,1.1+Math.random()*.5,.2,5,.2)}
+/* highlight rings on the ground */
+const RNG=[];for(let i=0;i<4;i++){const m=new THREE.Mesh(new THREE.RingGeometry(.955,1,72),new THREE.MeshBasicMaterial({color:LC("#ffd467"),transparent:true,opacity:0,depthWrite:false,depthTest:false,side:THREE.DoubleSide,toneMapped:false}));m.rotation.x=-Math.PI/2;m.renderOrder=3;m.visible=false;scene.add(m);RNG.push(m)}
+let HLG=[],HLP=[],hlT=0;
+function stepRings(dt){hlT+=dt;let i=0;for(const g of HLG){if(i>3)break;const m=RNG[i++],r=Math.max(5,g.cC.w*.5+3),e=Math.min(1,hlT*1.6),q=(hlT*.55)%1;m.visible=true;m.position.set(g.cC.x,H(g.cC.x,g.cC.z)+(g.d.air?AIRH:.6),g.cC.z);m.scale.setScalar(r*(1+.16*q));m.material.opacity=.75*e*(1-q*.75)*Math.max(0,1-Math.max(0,hlT-6)/1.5)}
+  for(const p of HLP){if(i>3)break;const m=RNG[i++],q=(hlT*.55+.3)%1;m.visible=true;m.position.set(p.x,H(p.x,p.z)+.6,p.z);m.scale.setScalar(8*(1+.2*q));m.material.opacity=.65*(1-q*.75)*Math.max(0,1-Math.max(0,hlT-6)/1.5)}
+  for(;i<4;i++)RNG[i].visible=false}
+
 /* rain + wind streaks */
 const WN=1500,wPos=new Float32Array(WN*6),wGeo=new THREE.BufferGeometry();wGeo.setAttribute("position",new THREE.BufferAttribute(wPos,3));
 const wMat=new THREE.LineBasicMaterial({color:0xaec4dc,transparent:true,opacity:0,depthWrite:false});const wLines=new THREE.LineSegments(wGeo,wMat);wLines.frustumCulled=false;wLines.visible=false;scene.add(wLines);
@@ -2675,9 +2966,26 @@ function stepFx(dt){
 }
 
 /* camera */
-const camF={p:new THREE.Vector3(),t:new THREE.Vector3()},camT={p:new THREE.Vector3(),t:new THREE.Vector3()};let ct=1,cdur=2.6;
-controls.addEventListener("start",()=>{ct=1;hideTip()});
-function aimCam(c,snap,from){camT.p.set(...c.p);camT.t.set(...c.t);if(snap||RM){camera.position.copy(camT.p);controls.target.copy(camT.t);ct=1;return}if(from){camera.position.copy(from.p);controls.target.copy(from.t)}camF.p.copy(camera.position);camF.t.copy(controls.target);ct=0;cdur=from?4.2:3.4}
+const camT={p:new THREE.Vector3(),t:new THREE.Vector3()};let ct=1,cdur=2.6;
+let touched=false,camAng=0,durP=3.3;const vP=new THREE.Vector3(),vT=new THREE.Vector3(),dP=new THREE.Vector3(),dT=new THREE.Vector3();
+controls.addEventListener("start",()=>{ct=1;touched=true;hideTip()});
+function aimCam(c,snap,from){camT.p.set(...c.p);camT.t.set(...c.t);camAng=0;if(snap||RM){camera.position.copy(camT.p);controls.target.copy(camT.t);vP.set(0,0,0);vT.set(0,0,0);ct=1;return}if(from){camera.position.copy(from.p);controls.target.copy(from.t);vP.set(0,0,0);vT.set(0,0,0)}ct=0;cdur=from?2.1:1.5}
+function damp(cur,tg,v,st,dt){const o=2/st,x=o*dt,e=1/(1+x+.48*x*x+.235*x*x*x);for(const a of ["x","y","z"]){const c=cur[a]-tg[a],t=(v[a]+o*c)*dt;v[a]=(v[a]-o*t)*e;cur[a]=tg[a]+(c+t)*e}}
+function stepCam(dt){if(ct>=1||followG)return;if(playing)camAng+=dt*.014;dT.copy(camT.t);dP.copy(camT.p).sub(camT.t);const c=Math.cos(camAng),q=Math.sin(camAng);dP.set(dP.x*c+dP.z*q,dP.y,-dP.x*q+dP.z*c).add(camT.t);damp(camera.position,dP,vP,cdur,dt);damp(controls.target,dT,vT,cdur*.9,dt);
+  const fl=H(camera.position.x,camera.position.z)+5;if(camera.position.y<fl)camera.position.y=fl;if(!playing&&camera.position.distanceTo(dP)<.06&&vP.length()<.05)ct=1}
+/* each sentence points at what it talks about */
+onCap=(t,b)=>{for(const g of G)g.lab.classList.remove("hl");for(const p of placeLabs)p.e.classList.remove("hl");HLG=[];HLP=[];hlT=0;
+  for(const [,,l] of hits(t,b)){if(l[1]==="g"){const g=G[l[2]];if(g&&!HLG.includes(g)){HLG.push(g);g.lab.classList.add("hl")}}else{const p=placeLabs[l[2]];if(p&&!HLP.includes(p)){HLP.push(p);p.e.classList.add("hl")}}}
+  if(!autoCam||followG||touched||RM||!G.length)return;const base=b.ph[ph].cam||b.cam,pts=[...HLG.map(g=>[g.tC.x,g.tC.z]),...HLP.map(p=>[p.x,p.z])];
+  const bn=/banner|killed|leader/i.test(t)&&G.find(g=>g.ban&&g.st.bl&&g.tv);
+  if(bn&&capI>0){const x=bn.tC.bx,z=bn.tC.bz,a=.5+ph*1.15;const q=clearView(x,z,Math.sin(a)*26,15,Math.cos(a)*26);aimCam({p:[x+q[0],q[1]+H(x,z),z+q[2]],t:[x,H(x,z)+3,z]});return}
+  if(capI===0||!pts.length)return;
+  let x=0,z=0;for(const q of pts){x+=q[0]/pts.length;z+=q[1]/pts.length}const sp=Math.max(...pts.map(q=>Math.hypot(q[0]-x,q[1]-z))),f=sp>70?.25:.6,bt=base.t,bp=base.p,tx=bt[0]+(x-bt[0])*f,tz=bt[2]+(z-bt[2])*f,zm=sp>45?.95:sp>24?.8:.64;let ox=(bp[0]-bt[0])*zm,oy=(bp[1]-bt[1])*zm,oz=(bp[2]-bt[2])*zm;const d=Math.hypot(ox,oy,oz);const want=Math.min(210,Math.max(d,42,sp*2.1+26));{const m=want/d;ox*=m;oy*=m;oz*=m}
+  const q=clearView(tx,tz,ox,Math.max(oy,14),oz);aimCam({p:[tx+q[0],q[1],tz+q[2]],t:[tx,bt[1],tz]})};
+/* lift the camera until nothing big stands in the way */
+const vRay=new THREE.Raycaster();function clearView(tx,tz,ox,oy,oz){const L=Math.hypot(ox,oy,oz);let h=Math.atan2(oy,Math.hypot(ox,oz));const az=Math.atan2(ox,oz),o=new THREE.Vector3(tx,H(tx,tz)+3,tz),ms=propG.children.filter(m=>m.isMesh&&!m.isInstancedMesh&&m.visible&&m.material===VMAT);ms.push(terrain);
+  for(let k=0;k<6;k++){const p=[Math.sin(az)*Math.cos(h)*L,Math.sin(h)*L,Math.cos(az)*Math.cos(h)*L];vRay.set(o,new THREE.Vector3(...p).sub(new THREE.Vector3(0,3,0)).normalize());vRay.far=L;const hit=vRay.intersectObjects(ms).filter(q=>q.distance>4);if(!hit.length||h>1.2)return p;h+=.17}
+  return [Math.sin(az)*Math.cos(h)*L,Math.sin(h)*L,Math.cos(az)*Math.cos(h)*L]}
 
 /* tooltip + hover */
 function showTip(t,d,x,y,c){tip.innerHTML="";const b=document.createElement("b");b.textContent=t;tip.appendChild(b);tip.appendChild(document.createTextNode(d||""));tip.style.setProperty("--c",c||"#8a6b45");const tw=tip.offsetWidth,th=tip.offsetHeight;tip.style.transform=`translate(${Math.max(8,Math.min(W-tw-8,x+14))}px,${Math.max(8,Math.min(HH-th-8,y+14))}px)`;tip.style.opacity=1}
@@ -2691,7 +2999,7 @@ canvas.addEventListener("pointerdown",e=>{pinned=false;if(e.pointerType==="touch
 canvas.addEventListener("pointerleave",()=>{if(!pinned)hideTip()});
 
 /* resize */
-const ro=new ResizeObserver(()=>{W=stage.clientWidth;HH=stage.clientHeight;renderer.setSize(W,HH,false);camera.aspect=W/HH;camera.updateProjectionMatrix();dU.sc.value=HH*renderer.getPixelRatio()/(2*Math.tan(camera.fov*Math.PI/360))});
+const ro=new ResizeObserver(()=>{W=stage.clientWidth;HH=stage.clientHeight;renderer.setSize(W,HH,false);camera.aspect=W/HH;camera.setViewOffset(W,HH,0,HH*.1,W,HH);camera.updateProjectionMatrix();dU.sc.value=HH*renderer.getPixelRatio()/(2*Math.tan(camera.fov*Math.PI/360))});
 ro.observe(stage);
 
 let growT=1;
@@ -2754,21 +3062,27 @@ $("followX").addEventListener("click",stopFollow);
 $("fs").addEventListener("click",()=>{try{if(document.fullscreenElement)document.exitFullscreen();else{const p=stage.requestFullscreen&&stage.requestFullscreen();p&&p.catch&&p.catch(()=>{})}}catch(err){}});
 
 setPhase=(i,snap)=>{
-  const b=B[cur];ph=Math.max(0,Math.min(b.ph.length-1,i));const P=b.ph[ph];tr=snap?1:0;hold=0;
+  const b=B[cur],jump=!snap&&i!==ph+1;if(jump){snap=true;canvas.classList.remove("dip");void canvas.offsetWidth;canvas.classList.add("dip")}
+  ph=Math.max(0,Math.min(b.ph.length-1,i));const P=b.ph[ph];tr=RM?1:0;hold=0;touched=false;let mmv=0;
   for(const g of G){
     const st=g.d.s[ph]||g.d.s[g.d.s.length-1],T=target(g,st);
-    if(snap){g.fx.set(T.X);g.fz.set(T.Z);g.fs.set(T.S);g.fa=T.a;g.fC={...T.c};g.fo=T.o;g.fv=T.v}
+    if(snap){g.fx.set(T.X);g.fz.set(T.Z);g.fs.set(T.S);g.fa=T.a;g.fC={...T.c};g.fo=T.o;g.fv=T.v;
+      if(T.v&&!RM&&!g.d.air){let bA=null,bd=34;for(const a of P.ar||[]){if(a.c!==g.d.col)continue;const e0=a.p[a.p.length-1],q=Math.hypot(e0[0]-T.c.x,e0[1]-T.c.z);if(q<bd){bd=q;bA=a}}if(bA){const ox=bA.p[0][0]-T.c.x,oz=bA.p[0][1]-T.c.z,l=Math.min(1,95/Math.hypot(ox,oz));for(let q=0;q<g.d.n;q++){g.fx[q]+=ox*l;g.fz[q]+=oz*l}for(const q of ["x","bx"])g.fC[q]+=ox*l;for(const q of ["z","bz"])g.fC[q]+=oz*l}}}
     else{g.fx.set(g.cx);g.fz.set(g.cz);g.fs.set(g.cs);g.fa=g.ca;g.fC={...g.cC};g.fo=g.co;g.fv=g.cv}
     g.tx=T.X;g.tz=T.Z;g.ts=T.S;g.ta=T.a;g.tC=T.c;g.to=T.o;g.tv=T.v;g.st=st;
-    g.mv=Math.hypot(T.c.x-g.fC.x,T.c.z-g.fC.z);
+    g.mv=Math.hypot(T.c.x-g.fC.x,T.c.z-g.fC.z);g.path=null;
+    if(g.fv>.3&&T.v>.3){mmv=Math.max(mmv,g.mv);
+      if(g.mv>12&&!g.d.air){let bs=1e9,bA=null;for(const a of P.ar||[]){if(a.c!==g.d.col)continue;const s0=a.p[0],e0=a.p[a.p.length-1],d0=Math.hypot(s0[0]-g.fC.x,s0[1]-g.fC.z),d1=Math.hypot(e0[0]-T.c.x,e0[1]-T.c.z);if(d0<48&&d1<48&&d0+d1<bs){bs=d0+d1;bA=a}}
+        if(bA&&bA.p.length>2){const pt=[[g.fC.x,g.fC.z],...bA.p.slice(1,-1),[T.c.x,T.c.z]].map(q=>new THREE.Vector3(q[0],0,q[1])),cv=new THREE.CatmullRomCurve3(pt).getSpacedPoints(32),O=new Float32Array(66);for(let k=0;k<33;k++){const u=k/32;O[k*2]=cv[k].x-(g.fC.x+(T.c.x-g.fC.x)*u);O[k*2+1]=cv[k].z-(g.fC.z+(T.c.z-g.fC.z)*u)}g.path=O}}}
     g.lab.textContent=st.l||g.d.name;if(g.bl)g.bl.textContent=st.bl||"";
   }
-  if(TB&&ph===0&&!snap)growT=0;
+  durP=RM?.01:Math.max(3.4,Math.min(8.5,2.8+mmv/20));
+  if(TB&&ph===0)growT=0;
   snT=P.snow||0;snF=snap?snT:SNOW.value;
   const tt=mk(TOD[P.tod]||TOD.day);if(snap){todF=tt;todT=tt}else{todF=mk(TOD.day);for(const key of ["top","hor","sunC","hs","hg"])todF[key].copy(todC[key]);todF.d.copy(todC.d);for(const key of ["si","hi","st","ex"])todF[key]=todC[key];todT=tt}
   buildArrows(P.ar||[]);setFx(P.fx,P.fxc);
-  if((autoCam&&!followG)||snap)aimCam(P.cam||b.cam,snap);
-  hideTip();renderPhase();if(tacOn)drawTac();
+  if((autoCam&&!followG)||(snap&&!jump))aimCam(P.cam||b.cam,snap&&!jump);
+  hideTip();renderPhase();setCap(0);if(tacOn)drawTac();
 };
 loadBattle=i=>{
   cur=i;const b=B[i];
@@ -2780,34 +3094,58 @@ loadBattle=i=>{
   for(let k=0;k<DN;k++)dL[k]=0;SMK.clear();MST.clear();
   renderMeta(b);setPhase(0,true);growT=0;
   const c=b.ph[0].cam||b.cam;aimCam(c,false,{p:new THREE.Vector3(c.p[0]*1.6,c.p[1]*1.7+40,c.p[2]*1.6),t:new THREE.Vector3(...c.t)});
+  setHearths(b);introCard(b);
   if(location.hash!=="#"+b.id)history.replaceState(null,"","#"+b.id);
 };
 
 const ease=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2;
-const dmy=new THREE.Object3D();let last=performance.now(),time=0;
+const dmy=new THREE.Object3D();dmy.rotation.order="YXZ";let last=performance.now(),time=0;
+/* keep it smooth on slower devices */
+let pfN=0,pfS=0,pfR=renderer.getPixelRatio();function perf(d){if(d>.2)return;pfS+=d;if(++pfN<80)return;const a=pfS/pfN;pfN=pfS=0;if(a>.03&&pfR>.8){pfR=Math.max(.8,pfR*.8);renderer.setPixelRatio(pfR);dU.sc.value=HH*pfR/(2*Math.tan(camera.fov*Math.PI/360))}}
+const lerpA=(a,b,w)=>a+(((b-a+Math.PI*3)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI)*w;
+const offAt=(O,u,j)=>{const q=Math.min(31.999,Math.max(0,u*32)),a=q|0;return O[a*2+j]+(O[a*2+2+j]-O[a*2+j])*(q-a)};
+const BQ=[];
 function frame(now){
   requestAnimationFrame(frame);
   if(window.__viewOn===false){last=now;return}
-  const dt=Math.min(.05,(now-last)/1000);last=now;time+=dt;
-  if(tr<1)tr=Math.min(1,tr+dt*spd/DUR);
-  else if(playing){hold+=dt*spd;if(hold>HOLD){if(ph<B[cur].ph.length-1)setPhase(ph+1);else{playing=false;updPlay()}}}
-  prog.style.width=(playing&&tr>=1?Math.min(1,hold/HOLD)*100:0)+"%";
-  growT=Math.min(1,growT+dt/(RM?.01:3.4));
+  const rdt=Math.min(.25,(now-last)/1000),dt=Math.min(.08,rdt);last=now;time+=dt;perf(rdt);
+  if(tr<1&&$("card").hidden)tr=Math.min(1,tr+dt*spd/durP);
+  stepCap(rdt*spd);
+  prog.style.width=((ph+(capI+Math.min(1,capT/capDur(B[cur].ph[ph].s[capI]||"")))/Math.max(1,capN))/B[cur].ph.length*100)+"%";
+  if($("card").hidden)growT=Math.min(1,growT+dt/(RM?.01:9));
   const k=ease(tr);applyTod(k);SNOW.value=snF+(snT-snF)*k;WIND.value=time;CLOUD.value=(1-todC.st)*(1-SNOW.value*.4);
   for(const g of G){
-    const n=g.d.n,fight=g.st&&g.st.f,amp=fight?.3*Math.min(1,k*1.4):0,da=((g.ta-g.fa+Math.PI*3)%(Math.PI*2))-Math.PI,moving=tr<1&&g.mv>3,bob=moving?.12:0;g.ca=g.fa+da*k;
+    const d=g.d,n=d.n,mod=isMod(B[cur]),fight=g.st&&g.st.f&&k>.4,moving=tr<1&&g.mv>3,go=tr<1&&g.mv>6&&!d.air,cols=Math.max(1,g.st.c||d.c||8),rowsN=Math.max(1,Math.ceil(n/cols)),wat=d.ship||d.boat;
+    const face=(u,dx,dz)=>{if(!go||u<=0||u>=1)return lerpA(g.fa,g.ta,k);const w=Math.max(0,Math.min(1,u/.1,(1-u)/.16));return lerpA(u<.5?g.fa:g.ta,Math.atan2(-dx,-dz),w*w*(3-2*w))};
+    {const ex=g.tC.x-g.fC.x,ez=g.tC.z-g.fC.z,O=g.path,h=.03;g.ca=face(k,ex+(O?(offAt(O,k+h,0)-offAt(O,k-h,0))/(2*h):0),ez+(O?(offAt(O,k+h,1)-offAt(O,k-h,1))/(2*h):0))}
+    let L=0,ls=1,bomb=false;const fxs=-Math.sin(g.ca),fzs=-Math.cos(g.ca);
+    if(d.air){const pL=g.L??-130;L=((time*21+d.n*17)%260)-130;g.L=L;ls=Math.max(0,Math.min(1,(130-Math.abs(L))/18));const lt=g.lab.textContent;bomb=/raid|strike|Stuka|strafe|Shturmovik|superiority|over the/i.test(lt);g.dip=bomb||/lift/i.test(lt);
+      if(bomb&&g.cv>.6&&fxOn){if(pL<0&&L>=0)for(let q=0;q<5;q++)BQ.push([q*.16+.1,g.cC.x+(Math.random()-.5)*20+fxs*8,g.cC.z+(Math.random()-.5)*20+fzs*8]);if(L>-46&&L<-6&&Math.random()<dt*16){const i=(Math.random()*n)|0,px=g.cx[i]+fxs*L,pz=g.cz[i]+fzs*L,py=Math.max(H(px,pz),0)+AIRH-7;shot("tracer",px,py,pz,px+fxs*26,H(px+fxs*26,pz+fzs*26),pz+fzs*26)}}}
     for(let i=0;i<n;i++){
-      const ki=g.mv>3&&tr<1?ease(Math.min(1,Math.max(0,tr*1.36-g.dl[i]))):k,x=g.fx[i]+(g.tx[i]-g.fx[i])*ki,z=g.fz[i]+(g.tz[i]-g.fz[i])*ki,s=g.fs[i]+(g.ts[i]-g.fs[i])*ki;g.cx[i]=x;g.cz[i]=z;g.cs[i]=s;
-      const jx=x+Math.sin(time*4+i*2.1)*amp,jz=z+Math.cos(time*3.3+i*1.3)*amp;
-      const wat=g.d.ship||g.d.boat;dmy.position.set(jx,g.d.air?Math.max(H(jx,jz),0)+AIRH+Math.sin(time*.9+i*1.7)*.6:(wat?Math.max(H(jx,jz),wlAt(jx,jz)-.3):H(jx,jz)-.04)+(wat?Math.sin(time*1.5+i)*.08:Math.abs(Math.sin(time*9+i))*bob),jz);dmy.rotation.set(0,g.ca+g.jr[i]*(g.st.lo?2:1),0);dmy.scale.setScalar(Math.max(s,.0001));dmy.updateMatrix();g.mesh.setMatrixAt(i,dmy.matrix);
+      const ki=g.mv>3&&tr<1?ease(Math.min(1,Math.max(0,tr*1.36-g.dl[i]))):k;let x=g.fx[i]+(g.tx[i]-g.fx[i])*ki,z=g.fz[i]+(g.tz[i]-g.fz[i])*ki,yaw=g.ca,pit=0,rol=0,y;const s=g.fs[i]+(g.ts[i]-g.fs[i])*ki;
+      const run=moving&&ki>.004&&ki<.996;
+      if(g.path){x+=offAt(g.path,ki,0);z+=offAt(g.path,ki,1)}
+      if(run&&go){const O=g.path,h=.03;yaw=face(ki,g.tx[i]-g.fx[i]+(O?(offAt(O,ki+h,0)-offAt(O,ki-h,0))/(2*h):0),g.tz[i]-g.fz[i]+(O?(offAt(O,ki+h,1)-offAt(O,ki-h,1))/(2*h):0))}
+      g.cx[i]=x;g.cz[i]=z;g.cs[i]=s;yaw+=g.jr[i]*(g.st.lo?2:1);let sc=s;
+      if(d.air){x+=fxs*L;z+=fzs*L;y=AIRH-(g.dip?9*Math.exp(-(((L+4)/36)**2)):0)+Math.max(H(x,z),0)*.5+Math.sin(time*.9+i*1.7)*.5;pit=g.dip?.5*((L+4)/36)*Math.exp(-(((L+4)/36)**2)):0;rol=Math.sin(time*.8+i)*.07;sc=s*ls}
+      else if(wat){if(d.boat){const q=time*.2+i*1.3,o=Math.sin(q)*7;x-=Math.sin(yaw)*o;z-=Math.cos(yaw)*o;yaw+=Math.PI*(.5-.5*Math.tanh(Math.cos(q)*7))}y=Math.max(H(x,z),wlAt(x,z)-.3)+Math.sin(time*1.5+i)*.08;rol=Math.sin(time*1.2+i*1.9)*.045;pit=Math.sin(time*.9+i)*.03;if(run&&fxOn&&Math.random()<dt*2.2&&H(x,z)<wlAt(x,z))MST.emit(x+Math.sin(yaw)*3.4,wlAt(x,z)+.2,z+Math.cos(yaw)*3.4,2.4,0,.3,0,1.6,.4)}
+      else{
+        if(fight&&!d.tank){const row=(i/cols)|0,q=Math.max(0,Math.sin(time*(mod?1.3:2.2)+(i%cols)*.75+row*.6)),am=(mod?.25:.95)*(1-.65*row/rowsN)*q;x-=Math.sin(yaw)*am;z-=Math.cos(yaw)*am;pit=-q*(mod?.04:.14)*(1-.6*row/rowsN)}
+        y=H(x,z)-.04;
+        if(d.tank){const c1=Math.sin(yaw),c2=Math.cos(yaw);pit=Math.atan2(H(x-c1,z-c2)-H(x+c1,z+c2),2);rol=Math.atan2(H(x+c2,z-c1)-H(x-c2,z+c1),2);if(run)y+=Math.sin(time*23+i*2)*.02;if(fight)pit+=Math.max(0,Math.sin(time*1.7+i*2.4)-.93)*.9}
+        else if(run){if(d.cav){const q=Math.sin(time*11+i*1.7);y+=Math.abs(q)*.24;pit+=q*.11}else{y+=Math.abs(Math.sin(time*7.5+i*.9))*.13;rol=Math.sin(time*7.5+i*.9)*.055}}
+        if(g.tv>.5&&g.fv>.5&&g.ts[i]<.5&&g.fs[i]>.5&&s<1){rol=(1-s)*1.45;sc=s>.3?1:s/.3}
+      }
+      dmy.position.set(x,y,z);dmy.rotation.set(pit,yaw,rol);dmy.scale.setScalar(Math.max(sc,.0001));dmy.updateMatrix();g.mesh.setMatrixAt(i,dmy.matrix);
     }
     g.mesh.instanceMatrix.needsUpdate=true;
     for(const key in g.cC)g.cC[key]=g.fC[key]+(g.tC[key]-g.fC[key])*k;
-    g.co=g.fo+(g.to-g.fo)*k;g.cv=g.fv+(g.tv-g.fv)*k;
-    if(fxOn&&(moving||fight)&&g.cv>.5&&!g.d.air&&!g.d.boat){const rate=moving?Math.min(5,1+n/60):Math.min(3,.5+n/120);for(let e=0;e<rate;e++){if(Math.random()>.6)continue;const idx=(Math.random()*n)|0;if(g.cs[idx]<.5)continue;const x=g.cx[idx],z=g.cz[idx];puff(x+(Math.random()-.5),H(x,z)+.4,z+(Math.random()-.5),moving?2.2:2.8,(Math.random()-.5)*1.5,.9+Math.random(),(Math.random()-.5)*1.5,moving?1.8:2.4)}}
+    if(g.path&&tr<1){const ox=offAt(g.path,k,0),oz=offAt(g.path,k,1);g.cC.x+=ox;g.cC.bx+=ox;g.cC.z+=oz;g.cC.bz+=oz}
+    g.co=Math.max(g.fo+(g.to-g.fo)*k,HLG.includes(g)?1:0);g.cv=g.fv+(g.tv-g.fv)*k;
+    if(fxOn&&(moving||fight)&&g.cv>.5&&!g.d.air&&!g.d.boat){const rate=moving?Math.min(4,1+n/70):1;for(let e=0;e<rate;e++){if(Math.random()>(moving?.5:.16))continue;const idx=(Math.random()*n)|0;if(g.cs[idx]<.5)continue;const x=g.cx[idx],z=g.cz[idx];puff(x+(Math.random()-.5),H(x,z)+.4,z+(Math.random()-.5),moving?2.2:2.8,(Math.random()-.5)*1.5,.9+Math.random(),(Math.random()-.5)*1.5,moving?1.8:2.4)}}
     const sa=Math.sin(g.ca),ca2=Math.cos(g.ca),nf=g.flags.length;
     g.flags.forEach((f,j)=>{const ox=(nf===1?0:(j/(nf-1)-.5))*g.cC.w*.8,oz=g.cC.fo+.6,x=g.cC.x+ox*ca2+oz*sa,z=g.cC.z-ox*sa+oz*ca2;f.position.set(x,H(x,z),z);f.scale.setScalar(Math.max(.001,g.cv));f.visible=g.cv>.02;waveFlag(f,time)});
-    placeLabel(g.lab,g.cC.x,H(g.cC.x,g.cC.z)+(g.d.air?AIRH+4:4.6),g.cC.z,g.co);
+    placeLabel(g.lab,g.cC.x+fxs*L,H(g.cC.x,g.cC.z)*(d.air?0:1)+(d.air?AIRH+4:4.6),g.cC.z+fzs*L,g.co*(d.air?ls:1));
     if(g.ban){g.ban.visible=g.cv>.02;g.ban.position.set(g.cC.bx,H(g.cC.bx,g.cC.bz),g.cC.bz);waveFlag(g.ban,time);placeLabel(g.bl,g.cC.bx,H(g.cC.bx,g.cC.bz)+8.6,g.cC.bz,g.cv>.5&&g.bl.textContent?1:0)}
   }
   for(const p of propG.children){
@@ -2819,16 +3157,18 @@ function frame(now){
   }
   if(TB){const f=ph===0?growT:1;setTrench(f);if(trenchDeco)trenchDeco.visible=f>=.999}
   WATER.color.copy(WATERC).lerp(ICEC,SNOW.value*.55).multiplyScalar(.4+.6*(1-todC.st));  WATER.normalMap.offset.y-=dt*.05;WATER.normalMap.offset.x=Math.sin(time*.3)*.02;
-  for(const m of arrowMats)m.opacity=.9*Math.min(1,k*1.3);
+  for(const m of arrowMats)m.opacity=.9;
+  arrowG.children.forEach((m,i)=>{if(i%2===0)m.geometry.setDrawRange(0,Math.floor(100*Math.min(1,k*1.05+.01))*48);else m.visible=k>.93});
   for(const t of arrowTex)t.offset.x-=dt*.9;
-  stepFx(dt);dU.col.value.set("#d9c6a2").lerp(todC.top,.35*todC.st);stepDust(dt);stepFX2(dt);stepFlash();
-  if(ct<1){ct=Math.min(1,ct+dt/cdur);const kk=ease(ct);camera.position.lerpVectors(camF.p,camT.p,kk);camera.position.y+=Math.sin(Math.PI*kk)*camF.p.distanceTo(camT.p)*.12;controls.target.lerpVectors(camF.t,camT.t,kk)}
+  stepFx(dt);dU.col.value.set("#d9c6a2").lerp(todC.top,.35*todC.st);stepDust(dt);stepFX2(dt);stepFlash();stepCombat(dt);for(let i=BQ.length-1;i>=0;i--){BQ[i][0]-=dt;if(BQ[i][0]<=0){boom(BQ[i][1],BQ[i][2],5);BQ.splice(i,1)}}stepShots(dt);stepBirds();stepHearth(dt);stepRings(dt);
+  stepCam(dt);
   if(followG){_fa.set(followG.cC.x,H(followG.cC.x,followG.cC.z),followG.cC.z);_fb.copy(_fa).sub(controls.target).multiplyScalar(Math.min(1,dt*4));controls.target.add(_fb);camera.position.add(_fb)}
-  controls.autoRotate=playing&&ct>=1&&!followG&&tr>=1&&!RM;controls.autoRotateSpeed=.22;
   controls.update();
   {const sx=Math.round(controls.target.x/4)*4,sz=Math.round(controls.target.z/4)*4;sun.target.position.set(sx,0,sz);sun.position.set(sx+todC.d.x*260,todC.d.y*260,sz+todC.d.z*260)}
   sky.position.copy(camera.position);stars.position.copy(camera.position);
-  renderer.render(scene,camera);
+  const sk=shake>.01?shake:0,s1=sk*Math.sin(time*61),s2=sk*Math.cos(time*53);if(sk){camera.position.x+=s1;camera.position.y+=s2}
+  if(!window.__skip)renderer.render(scene,camera);
+  if(sk){camera.position.x-=s1;camera.position.y-=s2}
   tacMat.opacity+=((tacOn?.95:0)-tacMat.opacity)*Math.min(1,dt*5);tacMesh&&(tacMesh.visible=tacMat.opacity>.01);
   for(const l of tacLabs)placeLabel(l.e,l.x,H(l.x,l.z)+2.4,l.z,tacOn?1:0,6);
   if((mfr++&3)===0)drawMini();
@@ -2849,13 +3189,20 @@ document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(!
 document.querySelector(".fnav").addEventListener("click",e=>{const b=e.target.closest("button[data-s]");if(b)$(b.dataset.s).scrollIntoView({behavior:RM?"auto":"smooth",block:"start"})});
 const mapPick=e=>{const g=e.target.closest(".bt");if(!g)return;nav(B[+g.dataset.i].id)};
 $("map").addEventListener("click",mapPick);$("map").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();mapPick(e)}});
-$("prev").addEventListener("click",()=>{playing=false;updPlay();setPhase(ph-1)});
-$("next").addEventListener("click",()=>{playing=false;updPlay();setPhase(ph+1)});
-$("play").addEventListener("click",()=>{playing=!playing;if(playing&&ph===B[cur].ph.length-1)setPhase(0);else if(playing)hold=HOLD-.5;updPlay()});
-$("dots").addEventListener("click",e=>{const d=e.target.closest("button");if(!d)return;playing=false;updPlay();setPhase(+d.dataset.i)});
+const goStep=i=>{closeCard();capRun=true;setPhase(i)};
+$("prev").addEventListener("click",()=>goStep(ph-1));
+$("next").addEventListener("click",()=>goStep(ph+1));
+function playStory(){playing=!playing;if(playing){const again=ph===B[cur].ph.length-1&&!capRun;closeCard();capRun=true;if(again)setPhase(0);else setCap(capI)}else{capRun=false;hush()}updPlay()}
+$("play").addEventListener("click",playStory);
+$("dots").addEventListener("click",e=>{const d=e.target.closest("button");if(!d)return;goStep(+d.dataset.i)});
+$("cs").addEventListener("click",e=>{const d=e.target.closest("button[data-c]");if(!d)return;closeCard();capRun=playing;setCap(+d.dataset.c);if(!playing&&voice){speak(B[cur].ph[ph].s[capI])}});
+$("card").addEventListener("click",e=>{const k=e.target.closest("button[data-k]");if(!k)return;const v=k.dataset.k;if(v==="go"){closeCard();playing=true;capRun=true;updPlay();setCap(0)}if(v==="look"){closeCard();capRun=true;setCap(0)}if(v==="again"){closeCard();playing=true;capRun=true;updPlay();setPhase(0)}if(v==="file"){closeCard();document.querySelector(".file").scrollIntoView({behavior:RM?"auto":"smooth"})}});
+if(!("speechSynthesis" in window))$("vo").hidden=true;
+$("vo").addEventListener("click",()=>{voice=!voice;$("vo").setAttribute("aria-pressed",voice);if(voice){if(capRun)setCap(capI)}else hush()});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)hush()});
 $("lab").addEventListener("change",e=>{showLabels=e.target.checked});
 $("cam").addEventListener("change",e=>{autoCam=e.target.checked});
-addEventListener("keydown",e=>{if(view!=="camp")return;if(e.target.closest&&e.target.closest("input,textarea,select,#map"))return;if(e.key==="ArrowRight"){setPhase(ph+1);e.preventDefault()}if(e.key==="ArrowLeft"){setPhase(ph-1);e.preventDefault()}});
+addEventListener("keydown",e=>{if(view!=="camp")return;if(e.target.closest&&e.target.closest("input,textarea,select,#map"))return;if(e.key==="ArrowRight"){goStep(ph+1);e.preventDefault()}if(e.key==="ArrowLeft"){goStep(ph-1);e.preventDefault()}if(e.key===" "&&!(e.target.closest&&e.target.closest("button,summary,a"))){playStory();e.preventDefault()}});
 addEventListener("hashchange",()=>go(location.hash.slice(1)||"home"));
 
 window.claude?.hot?.snapshot(()=>({cur,ph}));
