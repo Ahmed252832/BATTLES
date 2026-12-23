@@ -1061,6 +1061,74 @@ const TD={
   {br:{adv:"Muslims escape intact",key:"Order during the retreat",risk:"Pursuit in open country"},tz:[{t:"band",pts:[[0,32],[0,112]],w:30,c:"m",l:"Fighting-withdrawal corridor"},{t:"line",pts:[[-50,-2],[70,-2]],c:"b",dash:1,l:"Byzantines halt here"}]}]}
 };
 B.forEach(b=>{const t=TD[b.id];b.tx=t.tx;b.ph.forEach((p,i)=>Object.assign(p,t.ph[i]))});
+const INS={
+ badr:[
+  {at:0,ph:{t:"The caravan turns away",tod:"day",n:"In Ramadan 2 AH the Prophet (ﷺ) set out from Medina with about 313 men to intercept a large Meccan caravan coming back from Syria under Abu Sufyan. Abu Sufyan learned of it, sent to Mecca for help and turned the caravan west onto the coast road. Mecca sent an army of about 1,000 anyway.",
+   w:"The goal changed from a caravan to a battle the Muslims had not planned for.",ar:[{p:[[-70,-120],[-88,-40],[-86,40],[-56,112]],c:"x"},{p:[[0,-150],[0,-128],[0,-112]],c:"m"},{p:[[0,170],[0,152],[0,140]],c:"q"}],cam:{p:[120,118,130],t:[-20,0,0]},
+   br:{adv:"Neither side yet",key:"The coast road",risk:"Meeting Mecca’s army instead of a caravan"},tz:[{t:"line",pts:[[-70,-120],[-88,-40],[-86,40],[-56,112]],c:"x",l:"Caravan turns to the coast"},{t:"circle",x:0,z:-110,r:12,c:"m",l:"Muslims march from Medina"},{t:"circle",x:0,z:140,r:14,c:"q",dash:1,l:"Meccan army marches north"}]},
+   g:{0:{x:0,z:-110,lo:1.2},3:{x:0,z:140,lo:1.4}}},
+  {at:2,ph:{t:"Prayer at the shelter",tod:"dawn",n:"From the shelter (al-‘Arish) built on a rise behind the lines, the Prophet (ﷺ) prayed long for victory, until his cloak slipped from his shoulders and Abu Bakr reassured him. The Qur’an (8:9) recalls that God answered with the promise of a thousand angels, following one after another.",
+   w:"Faith and resolve were part of the Muslims’ strength against a force three times their size.",cam:{p:[-46,26,-4],t:[-8,0,-24]},
+   br:{adv:"Muslims: position and morale",key:"The command shelter",risk:"A Meccan attack before the rows are ready"},tz:[{t:"circle",x:-12,z:-36,r:8,c:"k",l:"Al-‘Arish, the command shelter"},{t:"line",pts:[[-24,-12],[24,-12]],c:"m",l:"Muslim rows"}]}},
+  {at:5,ph:{t:"Captives and the return",tod:"day",n:"About 70 Meccans were killed, Abu Jahl among them, and about 70 were captured; 14 Muslims were killed. The army went back to Medina with the captives, who were treated well. Many were ransomed, and some who could read and write won their freedom by teaching ten children of Medina each.",
+   w:"Badr made the Muslims a power in Arabia, and set an example for how prisoners should be treated.",ar:[{p:[[0,-24],[0,-70],[0,-112]],c:"m"},{p:[[-8,-30],[-8,-70]],c:"x"}],cam:{p:[60,60,20],t:[0,0,-50]},
+   br:{adv:"Muslims",key:"The road to Medina",risk:"None"},tz:[{t:"line",pts:[[0,-24],[0,-70],[0,-110]],c:"m",l:"Return to Medina"},{t:"circle",x:-8,z:-48,r:7,c:"x",l:"Captives brought to Medina"}]},
+   g:{0:{x:0,z:-62,lo:1.2},4:{x:-8,z:-46},3:{x:0,z:150,o:0}}}],
+ uhud:[
+  {at:1,ph:{t:"Ibn Ubayy turns back",tod:"night",n:"At al-Shawt, between Medina and Uhud, ‘Abdullah ibn Ubayy turned back with about 300 men, saying that his advice to defend Medina from inside had been ignored. About 700 went on, crossing the lava ground to reach the foot of Uhud before dawn.",
+   w:"Losing nearly a third of the army before the fighting made the choice of position even more important.",ar:[{p:[[12,40],[18,58],[22,74]],c:"x"},{p:[[4,60],[2,40],[0,22]],c:"m"}],cam:{p:[70,48,84],t:[10,0,40]},
+   br:{adv:"Quraysh: numbers",key:"Morale",risk:"More men leaving"},tz:[{t:"circle",x:20,z:70,r:10,c:"x",l:"Ibn Ubayy turns back"},{t:"line",pts:[[4,62],[0,22]],c:"m",l:"About 700 go on"}]},
+   g:{0:{x:0,z:22},1:{x:-10,z:26},2:{x:-10,z:30},3:{x:22,z:74}}},
+  {at:6,ph:{t:"Hamra’ al-Asad",tod:"day",n:"The next day the Prophet (ﷺ) called out those who had fought at Uhud, wounded as they were, and led them about 13 km from Medina to Hamra’ al-Asad. They camped there for three nights and lit many fires. Abu Sufyan, who had thought of returning to attack Medina, heard of it and went on to Mecca.",
+   w:"Taking the field again at once showed the Muslims were not broken, and headed off a second attack.",ar:[{p:[[8,96],[30,128],[56,164]],c:"m"},{p:[[-70,40],[-120,50],[-170,60]],c:"q"}],cam:{p:[110,90,170],t:[0,0,70]},
+   br:{adv:"Muslims regain the initiative",key:"The safety of Medina",risk:"A second Meccan attack"},tz:[{t:"line",pts:[[8,96],[30,128],[56,164]],c:"m",l:"March to Hamra’ al-Asad"},{t:"line",pts:[[-70,40],[-120,50],[-170,60]],c:"q",dash:1,l:"Quraysh head for Mecca"}]},
+   g:{0:{x:40,z:142,lo:1.3},2:{x:40,z:142,o:0},4:{x:-150,z:56,lo:1.5},5:{x:-150,z:80},6:{x:-160,z:34}}}],
+ khandaq:[
+  {at:4,ph:{t:"Nu‘aym divides the allies",tod:"night",n:"Nu‘aym ibn Mas‘ud of Ghatafan, who had secretly become Muslim, went to Banu Qurayza and to the Confederate leaders in turn, making each side suspicious of the other. Qurayza asked for hostages before they would fight; the Confederates refused, and the alliance began to fall apart.",
+   w:"A coalition that does not trust itself cannot press home an attack.",cam:{p:[96,74,30],t:[10,0,-10]},
+   br:{adv:"The defence",key:"Trust between the allies",risk:"Qurayza joining the attack"},tz:[{t:"line",pts:[[54,54],[20,0],[-36,-58]],c:"k",dash:1,l:"Trust broken"},{t:"circle",x:54,z:54,r:12,c:"q",dash:1,l:"Banu Qurayza"},{t:"circle",x:-36,z:-60,r:22,c:"q",l:"Confederate leaders"}]}},
+  {at:5,ph:{t:"The siege is lifted",tod:"dawn",n:"After the night of wind, Hudhayfah ibn al-Yaman crossed the trench to scout and found the Confederates packing up. By morning they had gone; the siege had lasted somewhere between two weeks and a month (the sources differ). The Prophet (ﷺ) said that from now on the Muslims would march against them, and they would not march against the Muslims.",
+   w:"The last great attempt to destroy the Muslims in Medina had failed.",ar:[{p:[[-44,-104],[-48,-130],[-52,-160]],c:"q"},{p:[[44,-104],[48,-130],[52,-160]],c:"g"}],
+   br:{adv:"Muslims",key:"The trench held",risk:"None"},tz:[{t:"band",pts:[[-50,-19],[6,-30],[48,-19]],w:6,c:"m",l:"The trench held"},{t:"line",pts:[[-44,-104],[-52,-160]],c:"q",dash:1,l:"Quraysh leave"},{t:"line",pts:[[44,-104],[52,-160]],c:"g",dash:1,l:"Ghatafan leave"}]},
+   g:{1:{x:-50,z:-150,lo:1.6},2:{x:50,z:-150,lo:1.6}}}],
+ khaybar:[
+  {at:3,ph:{t:"The water of al-Zubayr",tod:"day",n:"Defenders from Natat fell back to the hilltop fort of Qal‘at al-Zubayr. After a siege of several days the Muslims learned of the channels that brought its water (al-Waqidi says from a man of Khaybar) and cut them, and the defenders came out to fight and were beaten.",
+   w:"Cutting the water decided the siege faster than any assault.",ar:[{p:[[-38,-8],[-46,-26],[-54,-40]],c:"m"}],cam:{p:[-10,42,4],t:[-56,0,-44]},
+   br:{adv:"Muslims",key:"The fort’s water",risk:"A long siege in the heat"},tz:[{t:"circle",x:-60,z:-48,r:9,c:"q",l:"Qal‘at al-Zubayr"},{t:"line",pts:[[-84,-74],[-62,-52]],c:"k",dash:1,l:"Water channels cut"}]},
+   g:{0:{x:-48,z:-30},4:{x:-60,z:-44}}},
+  {at:6,ph:{t:"Fadak and the harvest",tod:"day",n:"When they heard of Khaybar’s surrender, the people of Fadak made peace on similar terms. The Prophet (ﷺ) let the people of Khaybar stay on their land and farm it in return for half of the harvest, an arrangement that lasted until the caliphate of ‘Umar.",
+   w:"Agreements, not slaughter, ended the campaign and gave Medina a steady income.",ar:[{p:[[160,-10],[120,4],[80,12]],c:"x"}],
+   br:{adv:"Muslims",key:"The harvest of the oasis",risk:"None"},tz:[{t:"circle",x:-86,z:44,r:24,c:"k",l:"Groves farmed for half the harvest"},{t:"line",pts:[[160,-10],[120,4],[80,12]],c:"x",l:"Envoys from Fadak"}]},
+   g:{0:{x:-8,z:88},1:{x:-28,z:92},6:{x:72,z:24,o:0}}}],
+ mutah:[
+  {at:1,ph:{t:"From Masharif to Mu’tah",tod:"day",n:"Marching north, the Muslims met the Byzantine army near the village of Masharif. Rather than fight there, Zayd ibn Harithah led them back to Mu’tah and drew them up, with Qutbah ibn Qatadah on the right and ‘Ubayah ibn Malik on the left.",
+   w:"Picking the ground mattered all the more for a force outnumbered many times over.",ar:[{p:[[-8,-70],[-4,-10],[0,40]],c:"m"},{p:[[-12,-94],[-12,-60]],c:"b"}],cam:{p:[110,96,90],t:[0,0,-20]},
+   br:{adv:"Byzantines: numbers",key:"Choosing where to fight",risk:"Being caught in the open"},tz:[{t:"circle",x:-12,z:-96,r:14,c:"b",l:"First contact near Masharif"},{t:"circle",x:0,z:46,r:20,c:"m",l:"Better ground at Mu’tah"}]},
+   g:{0:{x:0,z:50},1:{x:27,z:50},2:{x:-27,z:50},4:{x:-12,z:-44},5:{x:54,z:-40}}},
+  {at:6,ph:{t:"The returners",tod:"day",n:"When the army reached Medina, some people taunted the men as runaways. The Prophet (ﷺ) answered that they were not runaways but returners, who would go back to fight again. He had already told the people of the deaths of the three commanders, and described Khalid as one of the swords of God.",
+   w:"Bringing the army home was counted a success, not a defeat.",ar:[{p:[[0,100],[0,132],[0,166]],c:"m"},{p:[[-12,-20],[-12,-60]],c:"b"}],cam:{p:[90,90,170],t:[0,0,70]},
+   br:{adv:"Muslims: army preserved",key:"Morale at home",risk:"None"},tz:[{t:"line",pts:[[0,100],[0,166]],c:"m",l:"Home to Medina"},{t:"line",pts:[[-50,-50],[70,-50]],c:"b",dash:1,l:"Byzantines stay north"}]},
+   g:{0:{x:0,z:148,lo:1.4},1:{x:-24,z:152,lo:1.4},2:{x:24,z:152,lo:1.4},4:{x:-12,z:-60},5:{x:54,z:-62}}}],
+ tabuk:[
+  {at:0,ph:{t:"Preparing in Medina",tod:"day",n:"In the heat of summer, at harvest time, the Prophet (ﷺ) announced an expedition north against the Byzantines and asked for funds. ‘Uthman equipped a large part of the army, ‘Umar gave half his wealth and Abu Bakr everything he had. Some poor Muslims wept because there were no mounts for them, while hypocrites made excuses to stay behind.",
+   w:"The ‘Army of Hardship’ was raised only through great sacrifice.",cam:{p:[60,64,196],t:[0,0,130]},
+   br:{adv:"None yet",key:"Funds and mounts",risk:"Heat, distance and thirst"},tz:[{t:"circle",x:10,z:150,r:24,c:"m",l:"The army gathers at Medina"}]},
+   g:{0:{x:0,z:150,lo:1.3},1:{x:34,z:156,lo:1.3}}},
+  {at:4,ph:{t:"Khalid at Dumat al-Jandal",tod:"night",n:"Khalid ibn al-Walid rode with 420 horsemen to Dumat al-Jandal and captured its ruler, Ukaydir ibn ‘Abd al-Malik, who was out on a moonlit night hunting wild cattle. Ukaydir was later brought to Medina and made peace, agreeing to pay the jizyah.",
+   w:"Securing Dumat al-Jandal extended Muslim influence to the edge of Syria and Iraq.",ar:[{p:[[112,-14],[138,-10],[160,-8]],c:"m"}],cam:{p:[172,44,46],t:[146,0,-10]},
+   br:{adv:"Muslims",key:"The northern trade route",risk:"Fighting far from the main army"},tz:[{t:"circle",x:150,z:-8,r:12,c:"m",l:"Ukaydir captured"}]},
+   g:{2:{x:150,z:-8},3:{x:-120,z:-100,o:0}}}],
+ maritsa:[
+  {at:7,ph:{t:"The road to Macedonia",tod:"day",n:"King Vukašin and Despot Jovan Uglješa both died, drowned in the river or killed on the field. Within a few years Vukašin’s son Marko and other rulers in Macedonia had become Ottoman vassals, paying tribute and sending troops, and Evrenos Bey later took Serres (1383).",
+   w:"With the Serbian princes of the south gone, the road into Macedonia and the Balkans lay open.",ar:[{p:[[-30,-30],[-80,-80],[-120,-118]],c:"m"}],cam:{p:[40,80,40],t:[-70,0,-70]},
+   br:{adv:"Ottomans",key:"Macedonia",risk:"None left"},tz:[{t:"line",pts:[[-30,-30],[-80,-80],[-120,-118]],c:"m",l:"Towards Serres and Macedonia"}]},
+   g:{0:{x:-68,z:22,o:0},1:{x:-70,z:-14,o:0},2:{x:-74,z:-76,lo:1.3},3:{x:-104,z:-104,lo:1.3}}}]
+};
+B.forEach(b=>{const L=(INS[b.id]||[]).slice().sort((p,q)=>q.at-p.at);
+ for(const I of L){const k=I.at;b.ph.splice(k,0,I.ph);
+  b.groups.forEach((G,gi)=>{const pv=G.s[Math.max(0,k-1)],o=I.g&&I.g[gi];G.s.splice(k,0,o?Object.assign({c:pv.c,a:pv.a},o):Object.assign({},pv,{l:""}))});
+  b.props.forEach(p=>{if(p.from==null&&p.to==null)return;const f=p.from??0;if(f>=k){if(p.from!=null)p.from++;if(p.to!=null)p.to++}else if(p.to!=null&&p.to>=k-1)p.to++})}});
+
 
 const TL=[
  {y:622,t:"Hijrah to Medina",d:"The Prophet (ﷺ) and the Meccan Muslims emigrate to Medina; year 1 of the Islamic calendar."},
