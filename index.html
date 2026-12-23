@@ -214,6 +214,21 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 410px;border-bottom:1px so
 #pn{margin:0;font-size:16px}
 .why{margin-top:12px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--acc) 12%,transparent);font-size:15px}
 .why b{color:var(--acc)}
+.when{display:inline-flex;align-items:center;gap:7px;margin:2px 0 8px;font:600 13.5px 'Source Sans 3',sans-serif;color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent);padding:3px 10px;border-radius:999px}
+.when::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.8}
+.kx{margin-top:12px;padding:10px 12px 6px;border:1px solid var(--line);border-radius:10px;font-size:14.5px}
+.kx b{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.kx ul{margin:6px 0 4px;padding-left:18px}.kx li{margin:4px 0;line-height:1.45}
+.onmap{margin-top:12px;font-size:13px}.onmap b{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;opacity:.75}.onmap small{opacity:.6}
+#pm{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+#pm button{display:inline-flex;align-items:center;gap:6px;font:600 12.5px 'Source Sans 3',sans-serif;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:inherit;cursor:pointer}
+#pm button:hover{border-color:var(--c)}#pm i{width:9px;height:9px;border-radius:2px;background:var(--c)}
+.now.fresh>*{animation:fup .55s cubic-bezier(.2,.7,.2,1) both}.now.fresh>*:nth-child(2){animation-delay:.04s}.now.fresh>*:nth-child(3){animation-delay:.08s}.now.fresh>*:nth-child(4){animation-delay:.12s}.now.fresh>*:nth-child(n+5){animation-delay:.16s}
+@keyframes fup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#fade{position:absolute;inset:0;z-index:6;background:radial-gradient(ellipse at center,#1d1710 0%,#0b0805 100%);opacity:0;pointer-events:none;transition:opacity .45s ease;display:grid;place-items:center;color:#f4ead6;text-align:center}
+#fade.on{opacity:1}#fade b{display:block;font:700 clamp(26px,4vw,44px)/1.1 'Josefin Sans','Source Sans 3',sans-serif}#fade small{display:block;font:600 14px 'Source Sans 3',sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.7;margin-bottom:8px}
+#c{filter:saturate(1.05) contrast(1.04)}
+@media (prefers-reduced-motion:reduce){.now.fresh>*{animation:none}}
 .tac{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 12px;font-size:14.5px;margin:12px 0 0;padding:10px 12px;border:1px dashed var(--line);border-radius:10px}
 .tac dt{font-weight:700;color:var(--mute)}.tac dd{margin:0}
 .ph3{font-size:15px;font-family:'Source Sans 3',sans-serif;color:var(--mute);text-transform:none;font-weight:700}
@@ -258,6 +273,7 @@ details.set summary{cursor:pointer;font-weight:700;min-height:32px}
     <div id="tlegend"><span><i style="background:#1f9a6a"></i>Muslim area of control</span><span><i style="background:#d23b2a"></i>Opponents</span><span><i style="background:#f2b632"></i>Key ground</span><span><i style="background:repeating-linear-gradient(90deg,#fff 0 4px,transparent 4px 7px)"></i>Threat or lost cover</span><span>Grid: 10 units</span></div>
     <div class="dock"><button id="prev" aria-label="Previous step">◀</button><button id="play" aria-label="Play">▶</button><button id="next" aria-label="Next step">▶▶</button><span id="dockS"></span></div>
     <div id="prog"></div>
+    <div id="fade"><div><small id="fadeY"></small><b id="fadeT"></b></div></div>
     <div id="loading">Preparing the battlefield…</div>
   </section>
   <aside class="panel">
@@ -265,9 +281,12 @@ details.set summary{cursor:pointer;font-weight:700;min-height:32px}
     <div class="now" aria-live="polite">
       <div class="step" id="stepn"></div>
       <h2 id="pt"></h2>
+      <div class="when" id="pd"></div>
       <p id="pn"></p>
       <div class="why"><b>Why it matters.</b> <span id="pw"></span></div>
+      <div class="kx"><b>What’s happening</b><ul id="pk"></ul></div>
       <dl class="tac" id="tacb"></dl>
+      <div class="onmap"><b>On the map now</b> <small>(click to follow)</small><div id="pm"></div></div>
     </div>
     <div><h3 class="ph3">Steps</h3><ol id="dots" aria-label="Steps"></ol></div>
     <details class="set" open>
@@ -436,7 +455,7 @@ table.st{width:100%;border-collapse:collapse;font-size:15.5px}
 const $=i=>document.getElementById(i);
 const COL={m:"#1f8a62",ar:"#7fd0a8",q:"#b8432f",q2:"#7d2418",g:"#cf7d26",b:"#5d4fa3",x:"#8f8a80",su:"#b5302a",de:"#55606e",ro:"#9a8436"};
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const DUR=RM?0.01:2.6, HOLD=11;
+const DUR=RM?0.01:3.3, HOLD=12;
 const TODN={day:"Day",dawn:"Dawn",dusk:"Evening",night:"Night",storm:"Night · storm",winter:"Winter day"};
 function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 
@@ -1260,6 +1279,85 @@ B.forEach(b=>{const L=(INS[b.id]||[]).slice().sort((p,q)=>q.at-p.at);
  for(const I of L){const k=I.at;b.ph.splice(k,0,I.ph);
   b.groups.forEach((G,gi)=>{const pv=G.s[Math.max(0,k-1)],o=I.g&&I.g[gi];G.s.splice(k,0,o?Object.assign({c:pv.c,a:pv.a},o):Object.assign({},pv,{l:""}))});
   b.props.forEach(p=>{if(p.from==null&&p.to==null)return;const f=p.from??0;if(f>=k){if(p.from!=null)p.from++;if(p.to!=null)p.to++}else if(p.to!=null&&p.to>=k-1)p.to++})}});
+const STEPX={
+ badr:[["Ramadan, 2 AH · March 624",["The caravan is said to have carried goods worth about 50,000 dinars, guarded by some 30–40 men.","The Muslims had about 70 camels and only two or three horses, so men took turns to ride."]],
+  ["Evening, 16 Ramadan",["Al-Hubab ibn al-Mundhir advised camping at the well nearest the enemy and stopping up the others.","Rain fell in the night; the Qur’an (8:11) speaks of it as a blessing that steadied the believers."]],
+  ["Dawn, 17 Ramadan",["The Prophet (ﷺ) straightened the rows himself, with an arrow in his hand.","The Qur’an (8:42) describes the two armies on the near and far sides of the valley."]],
+  ["Morning, 17 Ramadan",["Sa‘d ibn Mu‘adh suggested the shelter, with fast camels ready in case of defeat.","The Prophet’s prayer that morning is recorded in Sahih Muslim, narrated from ‘Umar ibn al-Khattab."]],
+  ["Morning, 17 Ramadan",["‘Utbah, his brother Shaybah and his son al-Walid stepped out and asked for opponents of their own tribe.","Hamzah, ‘Ali and ‘Ubaydah ibn al-Harith answered; ‘Ubaydah was mortally wounded."]],
+  ["Late morning, 17 Ramadan",["The Prophet (ﷺ) threw a handful of pebbles towards the enemy; the Qur’an (8:17) refers to this throw.","Abu Jahl, the Meccan commander, was struck down by two young men of the Ansar, Mu‘adh and Mu‘awwidh."]],
+  ["Midday, 17 Ramadan",["About 70 Meccans were killed, many of them leaders of Quraysh.","The Muslims stayed three days at Badr before going home."]],
+  ["Late Ramadan, 2 AH",["Ransoms ranged up to 4,000 dirhams a captive, depending on wealth.","Al-‘Abbas, the Prophet’s uncle, was among the captives and paid a ransom."]]],
+ uhud:[["Friday, Shawwal 3 AH · March 625",["The Prophet (ﷺ) had preferred to defend Medina from inside, but agreed to march out after many, especially younger men, urged it.","He put on his armour and set out after the Friday prayer."]],
+  ["Night before the battle",["Some boys who wanted to fight, such as ‘Abdullah ibn ‘Umar, aged 14, were sent home as too young.","The Muslims had only a handful of horses, against about 200 Meccan cavalry."]],
+  ["Saturday morning",["‘Abdullah ibn Jubayr commanded the fifty archers on the hill.","Their orders were to hold the hill whatever happened, whether they saw the army winning or losing."]],
+  ["Saturday morning",["Hamzah fought at the front until he was killed by a javelin thrown by Wahshi.","The Meccan standard-bearers of Banu ‘Abd al-Dar fell one after another."]],
+  ["Late morning",["About forty of the fifty archers left; ‘Abdullah ibn Jubayr and a few others stayed and were killed.","They thought the battle was won and went down for the spoils."]],
+  ["Midday",["A rumour spread that the Prophet (ﷺ) had been killed, and many lost heart.","He was wounded in the face, and a small group of companions shielded him with their bodies."]],
+  ["Afternoon",["About 70 Muslims were killed, Hamzah among them.","Abu Sufyan called out from below the mountain, and ‘Umar answered him."]],
+  ["Sunday, the next day",["Only those who had fought at Uhud were allowed to join the march.","Ma‘bad al-Khuza‘i met Abu Sufyan on the road and warned him that a large army was coming."]]],
+ khandaq:[["Shawwal 5 AH · early 627",["The trench was suggested by Salman al-Farisi, drawing on Persian practice.","Groups of ten men each dug a set length; the digging took about six days to two weeks (accounts vary)."]],
+  ["Shawwal 5 AH",["The Confederates numbered about 10,000: Quraysh, Ghatafan and their allies.","They were taken aback by the trench, a defence Arab armies had not met before."]],
+  ["Days of the siege",["‘Amr ibn ‘Abd Wudd crossed at a narrow point and challenged the Muslims; ‘Ali killed him in single combat.","On one day the fighting was so constant that prayers were delayed until after sunset, as reported in Sahih al-Bukhari."]],
+  ["During the siege",["Banu Qurayza, bound by treaty to defend Medina, were persuaded by Huyayy ibn Akhtab to break it.","Sa‘d ibn Mu‘adh and Sa‘d ibn ‘Ubadah were sent to confirm the news."]],
+  ["Late in the siege",["Nu‘aym told each side, in secret, that the other meant to betray it.","His plan worked because both sides trusted him."]],
+  ["A cold, stormy night",["The Qur’an (33:9) recalls the wind and unseen forces sent against the Confederates.","Tents were blown down, fires put out and cooking pots overturned."]],
+  ["The next morning",["Only a few Muslims were killed in the whole siege; Sa‘d ibn Mu‘adh later died of an arrow wound.","Straight afterwards the Muslims besieged Banu Qurayza."]]],
+ khaybar:[["Muharram 7 AH · May 628",["About 1,400 men marched, those who had been at al-Hudaybiyah.","At dawn, farmers going out with spades and baskets saw the army and ran back crying ‘Muhammad and the army!’ (Sahih al-Bukhari)."]],
+  ["The first days",["Camping at al-Raji‘ put the army between Khaybar and its Ghatafan allies.","Ghatafan turned back to protect their own homes after hearing rumours of a raid."]],
+  ["The first days of fighting",["Na‘im was the first fort to fall; Mahmud ibn Maslamah was killed by a millstone dropped from its wall.","The fort of al-Sa‘b ibn Mu‘adh held the most food and supplies in Khaybar."]],
+  ["After several days’ siege",["Qal‘at al-Zubayr stood on a high rocky hill and could not easily be stormed.","Once its water was cut, the defenders had to come out."]],
+  ["The following days",["The forts of al-Shiqq fell after hard fighting.","Their defenders fell back to al-Katibah, the last and strongest group of forts."]],
+  ["Late in the campaign",["The Prophet (ﷺ) said he would give the banner to a man who loves God and His Messenger; the next day he gave it to ‘Ali.","Safiyyah bint Huyayy was among the captives of al-Qamus; the Prophet (ﷺ) freed and married her."]],
+  ["The end of the siege",["The defenders of al-Watih and al-Sulalim asked for peace, and their lives were spared.","Ja‘far ibn Abi Talib arrived from Abyssinia at this time; the Prophet (ﷺ) said he did not know which made him happier."]],
+  ["After the conquest",["‘Abdullah ibn Rawahah was sent each year to estimate the harvest share fairly.","Fadak, gained without fighting, was set aside for the Prophet’s family and the community’s needs."]]],
+ mutah:[["Jumada al-Ula 8 AH · September 629",["About 3,000 men set out; the Prophet (ﷺ) named Zayd, then Ja‘far, then ‘Abdullah ibn Rawahah to command in turn.","At Ma‘an they learned the enemy was far larger than expected; ‘Abdullah ibn Rawahah urged them on."]],
+  ["Days later, near al-Karak",["Masharif was a village in the Balqa’ region, east of the Dead Sea.","Mu’tah offered better ground for the much smaller army."]],
+  ["The battle begins",["Zayd ibn Harithah, the Prophet’s freed slave and former adopted son, carried the banner first.","He fell fighting at the head of the army."]],
+  ["The second commander",["Ja‘far fought on after losing both hands, holding the banner with his arms.","The Prophet (ﷺ) said he had been given two wings in Paradise, and he became known as Ja‘far al-Tayyar."]],
+  ["The third commander",["‘Abdullah ibn Rawahah hesitated for a moment, then took the banner and fought until he was killed.","Thabit ibn Aqram picked up the banner and called on the men to choose a leader; they chose Khalid ibn al-Walid."]],
+  ["The night after the first day",["Khalid said nine swords broke in his hand that day (Sahih al-Bukhari).","According to al-Waqidi, he swapped the wings and brought the rear guard forward to look like fresh troops."]],
+  ["The following day",["Only about a dozen Muslims are named as killed, though accounts differ.","The Byzantines, unsure what they faced, did not pursue far."]],
+  ["The return to Medina",["The Prophet (ﷺ) told the people of the commanders’ deaths before the news arrived, with tears in his eyes.","He went to Ja‘far’s family and comforted his children."]]],
+ tabuk:[["Rajab 9 AH · autumn 630",["It was the hottest season and the dates were ripening, which made leaving hard.","Three believers, including Ka‘b ibn Malik, stayed behind without excuse; the Qur’an (9:118) tells of their forgiveness."]],
+  ["On the march",["About 30,000 men with some 10,000 horses travelled about 700 km.","Water was so short that, by some reports, camels were slaughtered for the water in their stomachs."]],
+  ["On the way north",["At al-Hijr, the ruins of the people of Thamud, the Prophet (ﷺ) told the army not to drink its water and to pass by quickly.","Dough made with that water was fed to the camels instead (Sahih al-Bukhari)."]],
+  ["About twenty days at Tabuk",["The Byzantine army never appeared.","The Prophet (ﷺ) consulted his companions and decided not to advance further north."]],
+  ["At Tabuk",["Yuhanna ibn Ru’bah, ruler of Aylah, agreed to pay the jizyah in return for protection.","The people of Jarba’ and Adhruh made similar agreements."]],
+  ["During the stay",["Khalid was told he would find Ukaydir out hunting wild cattle.","Ukaydir’s brother Hassan was killed resisting."]],
+  ["Ramadan 9 AH",["On the way back the ‘Mosque of Harm’ (Masjid al-Dirar) was destroyed, as the Qur’an (9:107) describes.","Tabuk was the Prophet’s last military expedition."]]],
+ maritsa:[["September 1371",["King Vukašin and his brother, Despot Jovan Uglješa, led the Serbian lords of Macedonia.","They hoped to drive the Ottomans out of Thrace while Sultan Murad I was in Anatolia."]],
+  ["Late September 1371",["The army marched down the Maritsa towards Edirne, taken by the Ottomans in the 1360s.","Estimates of the Serbian army range from 20,000 to 70,000; medieval figures are unreliable."]],
+  ["Evening, 25 September",["The Serbs camped at Chernomen, near today’s Ormenio in Greece.","Accounts say they kept a poor watch, sure of victory."]],
+  ["Night, 25–26 September",["Lala Şahin Pasha, the Ottoman commander in Europe, had far fewer men.","Ottoman tradition links the frontier commander Evrenos Bey to the attack."]],
+  ["Before dawn, 26 September",["The Ottomans attacked the sleeping camp from several sides.","The Serbs had no time to form up."]],
+  ["Before dawn, 26 September",["Many Serbs drowned in the Maritsa while trying to escape.","In Turkish the battle is called the Battle of Çirmen."]],
+  ["Dawn, 26 September",["Both Vukašin and Uglješa were killed.","Ottoman losses were light."]],
+  ["1371 and after",["Prince Marko, Vukašin’s son, became an Ottoman vassal and later a hero of Serbian epic songs.","Eighteen years later came the Battle of Kosovo (1389)."]]],
+ constantinople:[["Spring–August 1452",["The fortress went up in about four months, opposite Anadolu Hisarı on the Asian shore.","In November 1452 its guns sank a Venetian ship that refused to stop."]],
+  ["Early April 1453",["The siege began on 6 April.","Constantine XI had the great chain stretched across the Golden Horn before the Ottomans arrived."]],
+  ["From mid-April",["The great bombard could fire only a few times a day.","The defenders filled the gaps with barrels of earth and wooden stockades."]],
+  ["20 April",["The relief ships were taller than the Ottoman galleys, and their crews hurled fire and missiles down onto them.","The chronicles say Mehmed rode his horse into the sea in frustration as he watched."]],
+  ["22 April",["The route ran from the Bosphorus over the hill behind Galata to the Valley of the Springs.","Around 70 ships are said to have been moved, hauled by oxen and men."]],
+  ["Late April – May",["A Venetian night attack on 28 April was betrayed and failed.","The pontoon bridge let Ottoman guns fire on the walls from the harbour side."]],
+  ["May 1453",["The defenders found and destroyed more than a dozen tunnels (accounts vary).","Captured miners revealed where other tunnels were."]],
+  ["Monday, 28 May",["Mehmed toured his army, promising rewards for the first men on the walls.","In the city, icons were carried in procession along the walls."]],
+  ["Early hours, 29 May",["A small gate, the Kerkoporta, is said to have been left open, letting some Ottomans in.","Ottoman flags appeared on the towers before the main defence broke."]],
+  ["29 May – 1 June",["Mehmed led the first Friday prayer in Hagia Sophia on 1 June.","The name Istanbul was long used informally; it became the city’s only official name in 1930."]]],
+ stalingrad:[["July–August 1942",["Operation Blue began on 28 June 1942.","The Soviet Stalingrad Front was formed on 12 July to defend the city."]],
+  ["23–26 August 1942",["Around 600 aircraft took part in the raids.","Fires burned for days; burning oil even spread across the Volga."]],
+  ["23 August – 12 September",["At Rynok and Spartanovka, militia and factory workers helped hold the Germans back.","Tanks still being finished at the Tractor Factory were driven straight into battle."]],
+  ["13–16 September",["The central station changed hands many times in a few days.","The 13th Guards suffered about 30 percent casualties in their first 24 hours in the city."]],
+  ["Late September – October",["Pavlov’s House was turned into a strongpoint with minefields and machine-gun posts.","Fighting often split single buildings, with enemies on different floors."]],
+  ["14 October – early November",["The Tractor Factory fell on 15 October.","Hundreds of Soviet guns and rocket launchers fired from the east bank."]],
+  ["11 November 1942",["Lyudnikov’s men held a strip of bank only a few hundred metres across for weeks.","Supplies reached them only at night, by boat or air drop."]],
+  ["19–20 November 1942",["More than a million Soviet troops took part.","The attack opened in fog and snow with a huge artillery barrage."]],
+  ["23 November 1942",["Göring promised 500 tonnes of supplies a day; deliveries averaged around 100.","The pocket was roughly 50–60 km across."]],
+  ["12–23 December 1942",["Manstein’s tanks reached the Myshkova river.","Inside the pocket, rations were cut again and again; soldiers ate their horses."]],
+  ["10–26 January 1943",["The attack opened with a barrage from about 7,000 guns and mortars.","After the airfields fell, wounded men could no longer be flown out."]],
+  ["31 January – 2 February 1943",["Paulus was the first German field marshal ever to be captured.","The last organised resistance ended in the Tractor Factory area on 2 February."]]]
+};
+B.forEach(b=>{const X=STEPX[b.id];if(X)b.ph.forEach((p,i)=>{if(X[i]){p.d=X[i][0];p.k=X[i][1]}})});
 
 
 const TL=[
@@ -1305,6 +1403,9 @@ function renderPhase(){
   const b=B[cur],P=b.ph[ph];
   $("stepn").textContent=`${b.name} · step ${ph+1} of ${b.ph.length}`;
   $("pt").textContent=P.t;$("pn").textContent=P.n;$("pw").textContent=P.w;
+  $("pd").textContent=P.d||"";$("pd").style.display=P.d?"":"none";$("pk").innerHTML=(P.k||[]).map(x=>`<li>${x}</li>`).join("");$("pk").parentNode.hidden=!(P.k&&P.k.length);
+  $("pm").innerHTML=b.groups.map((g,j)=>{const st=g.s[ph]||g.s[g.s.length-1];return st.o===0?"":`<button data-g="${j}" style="--c:${COL[g.col]}"><i></i>${g.name}</button>`}).join("");
+  {const nw=document.querySelector(".now");nw.classList.remove("fresh");void nw.offsetWidth;nw.classList.add("fresh")}
   const br=P.br;$("tacb").innerHTML=br?`<dt>Advantage</dt><dd>${br.adv}</dd><dt>Key ground</dt><dd>${br.key}</dd><dt>Danger</dt><dd>${br.risk}</dd>`:"";
   $("capS").textContent=`${b.name} · step ${ph+1} of ${b.ph.length}`;$("capT").textContent=TODN[P.tod]||"";$("capH").textContent=P.t;
   $("prev").disabled=ph===0;$("next").disabled=ph===b.ph.length-1;
@@ -1334,10 +1435,12 @@ const card=b=>`<button class="card" data-go="${b.id}" aria-label="Open ${b.name}
 $("cards").innerHTML=B.filter(b=>!b.era).map(card).join("");$("cards2").innerHTML=B.filter(b=>b.era==="later").map(card).join("");$("cards3").innerHTML=B.filter(b=>b.era==="modern").map(card).join("");$("tl2").innerHTML=B.filter(b=>b.era).map(b=>`<li class="b"><span class="y">${b.year.replace(" CE","")}</span><span class="d"></span><div><button data-go="${b.id}">${b.tt||"Battle of "+b.name}</button><p>${b.sum}</p></div></li>`).join("");
 const VIEWS=["home","camp","timeline","about"];let view="home",loaded=false,started=false;
 function show(v){view=v;for(const k of VIEWS)$("v-"+k).hidden=k!==v;document.querySelectorAll(".nav [data-go]").forEach(b=>{if(b.dataset.go===v)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});window.__viewOn=v==="camp"}
+function switchBattle(bi){const f=$("fade"),b=B[bi];$("fadeY").textContent=b.year.replace(" CE","")+(b.era==="modern"?"":" CE");$("fadeT").textContent=b.tt||(b.id==="khandaq"?"Battle of the Trench":b.id==="tabuk"?"Expedition of Tabuk":"Battle of "+b.name);
+  if(RM){loadBattle(bi);return}f.classList.add("on");setTimeout(()=>{loadBattle(bi);setTimeout(()=>f.classList.remove("on"),120)},470)}
 function go(r){
   if(r==="camp")r=B[cur].id;
   const bi=B.findIndex(b=>b.id===r);
-  if(bi>=0){show("camp");if(!loaded||bi!==cur){playing=false;updPlay();loadBattle(bi);loaded=true}if(!started&&window.__start3d){started=true;window.__start3d()}}
+  if(bi>=0){show("camp");if(!loaded){playing=false;updPlay();loadBattle(bi);loaded=true}else if(bi!==cur){playing=false;updPlay();switchBattle(bi)}if(!started&&window.__start3d){started=true;window.__start3d()}}
   else{r=VIEWS.includes(r)?r:"home";show(r);if(location.hash!=="#"+r)history.replaceState(null,"","#"+r)}
   scrollTo({top:0,behavior:"auto"});
 }
@@ -1384,13 +1487,13 @@ const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:"h
 renderer.setPixelRatio(Math.min(devicePixelRatio,small?1.5:2));
 renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-const scene=new THREE.Scene();scene.fog=new THREE.Fog(0xcccccc,230,560);
+const scene=new THREE.Scene();scene.fog=new THREE.Fog(0xcccccc,290,720);
 const camera=new THREE.PerspectiveCamera(42,1,.5,2000);
 const controls=new THREE.OrbitControls(camera,canvas);
 controls.enableDamping=true;controls.dampingFactor=.08;controls.maxPolarAngle=1.38;controls.minDistance=8;controls.maxDistance=230;
 const LC=h=>new THREE.Color(h).convertSRGBToLinear();
 const hemi=new THREE.HemisphereLight(0xffffff,0x000000,.5);scene.add(hemi);
-const sun=new THREE.DirectionalLight(0xffffff,2);sun.castShadow=true;sun.shadow.mapSize.set(small?1024:2048,small?1024:2048);
+const sun=new THREE.DirectionalLight(0xffffff,2);sun.castShadow=true;sun.shadow.mapSize.set(small?1024:3072,small?1024:3072);
 {const s=sun.shadow.camera;s.left=-100;s.right=100;s.top=100;s.bottom=-100;s.near=10;s.far=700}
 sun.shadow.bias=-.0005;sun.shadow.normalBias=.05;scene.add(sun,sun.target);
 
@@ -1501,6 +1604,7 @@ function part(P,geo,col,x,y,z,sx,sy,sz,rx=0,ry=0,rz=0){
 }
 function merge(P){let n=0;for(const g of P)n+=g.attributes.position.count;const pos=new Float32Array(n*3),nor=new Float32Array(n*3),col=new Float32Array(n*3);let o=0;for(const g of P){const c=g.attributes.position.count;pos.set(g.attributes.position.array,o*3);nor.set(g.attributes.normal.array,o*3);col.set(g.attributes.color.array,o*3);o+=c;g.dispose()}const m=new THREE.BufferGeometry();m.setAttribute("position",new THREE.BufferAttribute(pos,3));m.setAttribute("normal",new THREE.BufferAttribute(nor,3));m.setAttribute("color",new THREE.BufferAttribute(col,3));m.computeBoundingSphere();return m}
 const VMAT=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.88});VMAT.userData.keep=true;snowify(VMAT);
+const VEGMAT=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.88});VEGMAT.userData.keep=true;snowify(VEGMAT,true);
 const shade=(h,f)=>LC(h).multiplyScalar(f);
 
 /* props */
@@ -1593,7 +1697,7 @@ function mkFires(p,r){
 let VPOS={palm:[],acacia:[],tree:[],oak:[],grass:[]},CLR=[];const VEG={};
 function blockedV(x,z,m){for(const a of CLR)if(x>a[0]&&x<a[2]&&z>a[1]&&z<a[3])return true;return blocked(x,z,m)||lavaAmt(CB,x,z)>.05||slope(x,z)>.4}
 function vegGeos(kind){if(VEG[kind])return VEG[kind];const r=rng(kind.length*131+7),out=[];for(let v=0;v<6;v++){const P=[];if(kind==="palm")palm(P,0,0,r,0);else if(kind==="acacia")acacia(P,0,0,r,0);else if(kind==="oak")oak(P,0,0,r,0);else if(kind==="grass")grassTuft(P,r);else tree(P,0,0,r,0);const g=merge(P);g.userData.keep=true;out.push(g)}return VEG[kind]=out}
-function buildVeg(r){const d=new THREE.Object3D();for(const kind in VPOS){const L=VPOS[kind];if(!L.length)continue;const geos=vegGeos(kind),bk=geos.map(()=>[]);L.forEach(p=>bk[(r()*geos.length)|0].push(p));bk.forEach((L2,v)=>{if(!L2.length)return;const im=new THREE.InstancedMesh(geos[v],VMAT,L2.length);L2.forEach(([x,z,s],i)=>{d.position.set(x,H(x,z)-.05,z);d.rotation.set(0,r()*6.283,0);d.scale.setScalar(s||(.82+r()*.36));d.updateMatrix();im.setMatrixAt(i,d.matrix)});im.castShadow=kind!=="grass";im.receiveShadow=true;im.userData={from:0,to:99,k:"veg"};propG.add(im)})}}
+function buildVeg(r){const d=new THREE.Object3D();for(const kind in VPOS){const L=VPOS[kind];if(!L.length)continue;const geos=vegGeos(kind),bk=geos.map(()=>[]);L.forEach(p=>bk[(r()*geos.length)|0].push(p));bk.forEach((L2,v)=>{if(!L2.length)return;const im=new THREE.InstancedMesh(geos[v],VEGMAT,L2.length);L2.forEach(([x,z,s],i)=>{d.position.set(x,H(x,z)-.05,z);d.rotation.set(0,r()*6.283,0);d.scale.setScalar(s||(.82+r()*.36));d.updateMatrix();im.setMatrixAt(i,d.matrix)});im.castShadow=kind!=="grass";im.receiveShadow=true;im.userData={from:0,to:99,k:"veg"};propG.add(im)})}}
 const MUD=["#d9c3a0","#cdb38a","#e3d1ae","#c7a77e","#d4b994"],STONE=["#cfc1a4","#bfae8f","#d9cdb3","#b8a88c","#c6b89c"];
 function Wf(x,z,ry){const cs=Math.cos(ry),sn=Math.sin(ry);return (dx,dz)=>[x+dx*cs+dz*sn,z-dx*sn+dz*cs]}
 function courtyard(P,x,z,w,d,ry,r,cols){
@@ -1874,7 +1978,10 @@ function rubble(P,p){const r=rng(p.seed||3);for(let k=0;k<(p.n||60);k++){const x
 function steelwreck(P,p){const r=rng(p.seed||5);for(const [x,z,ry] of p.pts){tankParts(P,"#2a2a28",["#3b3a36","#46423c"][(r()*2)|0],x,H(x,z)-.1,z,ry||r()*6)}}
 /* snow */
 const SNOW={value:0};const ICEC=LC("#cfd9df");
-function snowify(m){m.onBeforeCompile=sh=>{sh.uniforms.uSnow=SNOW;sh.vertexShader=sh.vertexShader.replace("#include <common>","#include <common>\nvarying float vNy;").replace("#include <beginnormal_vertex>","#include <beginnormal_vertex>\nvNy=objectNormal.y;");sh.fragmentShader=sh.fragmentShader.replace("#include <common>","#include <common>\nvarying float vNy;uniform float uSnow;").replace("#include <color_fragment>","#include <color_fragment>\n{float sn=uSnow*smoothstep(.3,.8,vNy);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.78,.82,.88),sn);}")};m.customProgramCacheKey=()=>"snow"}
+const WIND={value:0},CLOUD={value:1};
+function snowify(m,sway){m.onBeforeCompile=sh=>{sh.uniforms.uSnow=SNOW;sh.uniforms.uTime=WIND;sh.uniforms.uCloud=CLOUD;
+ sh.vertexShader=sh.vertexShader.replace("#include <common>","#include <common>\nvarying float vNy;varying vec2 vWp;uniform float uTime;").replace("#include <beginnormal_vertex>","#include <beginnormal_vertex>\nvNy=objectNormal.y;").replace("#include <begin_vertex>","#include <begin_vertex>\n"+(sway?"#ifdef USE_INSTANCING\n{vec3 ip=instanceMatrix[3].xyz;float hh=max(position.y,0.);float w=(sin(uTime*1.7+ip.x*.21+ip.z*.17)+.5*sin(uTime*3.1+ip.z*.3+ip.x*.1))*.0045*hh*hh;transformed.x+=w;transformed.z+=w*.6;}\n#endif\n":"")).replace("#include <worldpos_vertex>","#include <worldpos_vertex>\n{vec4 wq=vec4(transformed,1.);\n#ifdef USE_INSTANCING\nwq=instanceMatrix*wq;\n#endif\nvWp=(modelMatrix*wq).xz;}");
+ sh.fragmentShader=sh.fragmentShader.replace("#include <common>","#include <common>\nvarying float vNy;varying vec2 vWp;uniform float uSnow;uniform float uTime;uniform float uCloud;\nfloat h21(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\nfloat vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1.,0.)),f.x),mix(h21(i+vec2(0.,1.)),h21(i+vec2(1.,1.)),f.x),f.y);}").replace("#include <color_fragment>","#include <color_fragment>\n{float sn=uSnow*smoothstep(.3,.8,vNy);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.78,.82,.88),sn);vec2 q=vWp*.011+vec2(uTime*.012,uTime*.006);float cl=vn(q)*.65+vn(q*2.1+3.7)*.35;diffuseColor.rgb*=1.-uCloud*.2*smoothstep(.5,.7,cl);}")};m.customProgramCacheKey=()=>sway?"nat-s":"nat"}
 
 function mkProp(p,r,canals){
   const P=[];let obj=null;
@@ -2026,7 +2133,8 @@ function waveFlag(f,t){const p=f.userData.cloth.geometry.attributes.position,bx=
 let G=[],placeLabs=[];
 function mkLabel(text,cls,col){const e=document.createElement("div");e.className="lb "+(cls||"");e.textContent=text;if(col)e.style.setProperty("--c",col);LBL.appendChild(e);return e}
 const V=new THREE.Vector3();let W=1,HH=1;
-function placeLabel(e,x,y,z,op,off){V.set(x,y,z).project(camera);if(V.z>1||op<.03||!showLabels||Math.abs(V.x)>1.2||Math.abs(V.y)>1.2){e.style.opacity=0;e.style.visibility="hidden";return}e.style.visibility="visible";e.style.opacity=op;e.style.transform=`translate(${((V.x*.5+.5)*W).toFixed(1)}px,${((-V.y*.5+.5)*HH-(off||0)).toFixed(1)}px) translate(-50%,-100%)`}
+function placeLabel(e,x,y,z,op,off){V.set(x,y,z).project(camera);if(V.z>1||op<.03||!showLabels||Math.abs(V.x)>1.2||Math.abs(V.y)>1.2){e.style.opacity=0;e.style.visibility="hidden";return}e.style.visibility="visible";e.style.opacity=op;const px=(V.x*.5+.5)*W,py=(-V.y*.5+.5)*HH-(off||0);e.style.transform=`translate(${px.toFixed(1)}px,${py.toFixed(1)}px) translate(-50%,-100%)`;LQ.push([e,px,py])}
+const LQ=[];function declutter(){const A=[],pr=e=>e.classList.contains("tc")?2:e.classList.contains("pl")?1:3;LQ.sort((a,b)=>pr(b[0])-pr(a[0]));for(const [e,x,y] of LQ){if(e._t!==e.textContent){e._t=e.textContent;e._w=e.offsetWidth||90}const w=e._w,r=[x-w/2-4,y-27,x+w/2+4,y+1];let hit=false;for(const q of A)if(r[0]<q[2]&&r[2]>q[0]&&r[1]<q[3]&&r[3]>q[1]){hit=true;break}if(hit)e.style.opacity=0;else A.push(r)}LQ.length=0}
 
 const AIRH=26;
 function buildGroups(b){
@@ -2034,10 +2142,11 @@ function buildGroups(b){
   G=b.groups.map(d=>{
     const mesh=new THREE.InstancedMesh(d.ship?shipGeo(COL[d.col]):d.boat?boatGeo(COL[d.col]):d.air?planeGeo(COL[d.col]):d.tank?tankGeo(COL[d.col],d.col==="su"?"#4d5a36":"#5a5f66"):d.mod?modGeo(COL[d.col]):d.cav?cavGeo(COL[d.col]):infGeo(COL[d.col]),new THREE.MeshStandardMaterial({vertexColors:true,roughness:.75}),d.n);
     mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);mesh.castShadow=true;mesh.receiveShadow=true;mesh.frustumCulled=false;scene.add(mesh);
-    const r=rng(d.n*31+d.name.length),jx=new Float32Array(d.n),jz=new Float32Array(d.n),jr=new Float32Array(d.n);for(let i=0;i<d.n;i++){jx[i]=r()-.5;jz[i]=r()-.5;jr[i]=(r()-.5)*.25}
+    const r=rng(d.n*31+d.name.length),jx=new Float32Array(d.n),jz=new Float32Array(d.n),jr=new Float32Array(d.n),dl=new Float32Array(d.n),nr=Math.max(1,Math.ceil(d.n/(d.c||8)));for(let i=0;i<d.n;i++){jx[i]=r()-.5;jz[i]=r()-.5;jr[i]=(r()-.5)*.25;dl[i]=Math.floor(i/(d.c||8))/nr*.26+r()*.08}
+    {const cc=new THREE.Color();for(let i=0;i<d.n;i++){const v=.84+r()*.26;cc.setRGB(v,v*(.98+r()*.04),v*(.97+r()*.05));mesh.setColorAt(i,cc)}mesh.instanceColor.needsUpdate=true}
     const nf=d.fl??Math.max(1,Math.min(5,Math.round(d.n/60))),flags=[];for(let k=0;k<nf;k++){const f=mkFlag(COL[d.col]);scene.add(f);flags.push(f)}
     const z0={x:0,z:0,bx:0,bz:0,w:0,fo:0};
-    const g={d,mesh,jx,jz,jr,flags,cx:new Float32Array(d.n),cz:new Float32Array(d.n),cs:new Float32Array(d.n),fx:new Float32Array(d.n),fz:new Float32Array(d.n),fs:new Float32Array(d.n),ca:0,fa:0,cC:{...z0},fC:{...z0},co:0,fo:0,cv:0,fv:0,mv:0,lab:mkLabel(d.name,"",COL[d.col])};
+    const g={d,mesh,jx,jz,jr,dl,flags,cx:new Float32Array(d.n),cz:new Float32Array(d.n),cs:new Float32Array(d.n),fx:new Float32Array(d.n),fz:new Float32Array(d.n),fs:new Float32Array(d.n),ca:0,fa:0,cC:{...z0},fC:{...z0},co:0,fo:0,cv:0,fv:0,mv:0,lab:mkLabel(d.name,"",COL[d.col])};
     if(d.banner){g.ban=mkFlag("#f4efe2",true);scene.add(g.ban);g.bl=mkLabel("","bn")}
     return g;
   });
@@ -2045,7 +2154,7 @@ function buildGroups(b){
 function target(g,st){
   const d=g.d,n=d.n,vis=st.o===0?0:Math.min(n,st.n??n),cols=st.c||d.c,sp=(d.sp||1.6)*(st.lo||1),rows=Math.max(1,Math.ceil(Math.max(vis,1)/cols)),used=Math.min(cols,Math.max(vis,1)),a=(st.a||0)*Math.PI/180,ca=Math.cos(a),sa=Math.sin(a);
   const X=new Float32Array(n),Z=new Float32Array(n),S=new Float32Array(n);
-  for(let i=0;i<n;i++){const col=i%cols,row=Math.floor(i/cols);let ox=(col-(used-1)/2)*sp,oz=(row-(rows-1)/2)*sp;if(st.lo){ox+=g.jx[i]*sp*.7;oz+=g.jz[i]*sp*.7}X[i]=st.x+ox*ca+oz*sa;Z[i]=st.z-ox*sa+oz*ca;S[i]=i<vis?1:0}
+  for(let i=0;i<n;i++){const col=i%cols,row=Math.floor(i/cols);let ox=(col-(used-1)/2)*sp,oz=(row-(rows-1)/2)*sp;if(st.lo){ox+=g.jx[i]*sp*.7;oz+=g.jz[i]*sp*.7}else{ox+=g.jx[i]*sp*.16;oz+=g.jz[i]*sp*.16}X[i]=st.x+ox*ca+oz*sa;Z[i]=st.z-ox*sa+oz*ca;S[i]=i<vis?1:0}
   const fo=-(rows/2)*sp-1.6;
   return {X,Z,S,a,o:(vis===0||st.l==="")?0:1,v:vis>0?1:0,c:{x:st.x,z:st.z,bx:st.x+fo*sa,bz:st.z+fo*ca,w:used*sp,fo}};
 }
@@ -2123,7 +2232,7 @@ function stepFx(dt){
 /* camera */
 const camF={p:new THREE.Vector3(),t:new THREE.Vector3()},camT={p:new THREE.Vector3(),t:new THREE.Vector3()};let ct=1,cdur=2.6;
 controls.addEventListener("start",()=>{ct=1;hideTip()});
-function aimCam(c,snap,from){camT.p.set(...c.p);camT.t.set(...c.t);if(snap||RM){camera.position.copy(camT.p);controls.target.copy(camT.t);ct=1;return}if(from){camera.position.copy(from.p);controls.target.copy(from.t)}camF.p.copy(camera.position);camF.t.copy(controls.target);ct=0;cdur=from?3.8:2.6}
+function aimCam(c,snap,from){camT.p.set(...c.p);camT.t.set(...c.t);if(snap||RM){camera.position.copy(camT.p);controls.target.copy(camT.t);ct=1;return}if(from){camera.position.copy(from.p);controls.target.copy(from.t)}camF.p.copy(camera.position);camF.t.copy(controls.target);ct=0;cdur=from?4.2:3.4}
 
 /* tooltip + hover */
 function showTip(t,d,x,y,c){tip.innerHTML="";const b=document.createElement("b");b.textContent=t;tip.appendChild(b);tip.appendChild(document.createTextNode(d||""));tip.style.setProperty("--c",c||"#8a6b45");const tw=tip.offsetWidth,th=tip.offsetHeight;tip.style.transform=`translate(${Math.max(8,Math.min(W-tw-8,x+14))}px,${Math.max(8,Math.min(HH-th-8,y+14))}px)`;tip.style.opacity=1}
@@ -2194,6 +2303,7 @@ mini.addEventListener("click",e=>{const r=mini.getBoundingClientRect(),x=-MR+(e.
 /* ---------- follow an army ---------- */
 const _fa=new THREE.Vector3(),_fb=new THREE.Vector3();
 function stopFollow(){followG=null;$("follow").hidden=true}
+$("pm").addEventListener("click",e=>{const bt=e.target.closest("button[data-g]");if(!bt)return;const g=G[+bt.dataset.g];if(!g)return;followG=g;ct=1;$("followN").textContent=g.st.l||g.d.name;$("follow").hidden=false});
 canvas.addEventListener("dblclick",e=>{const r=canvas.getBoundingClientRect();mouse.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mouse,camera);const hit=ray.intersectObjects(G.filter(g=>g.cv>.2).map(g=>g.mesh))[0];if(!hit)return;followG=G.find(q=>q.mesh===hit.object);ct=1;$("followN").textContent=followG.st.l||followG.d.name;$("follow").hidden=false});
 $("followX").addEventListener("click",stopFollow);
 $("fs").addEventListener("click",()=>{try{if(document.fullscreenElement)document.exitFullscreen();else{const p=stage.requestFullscreen&&stage.requestFullscreen();p&&p.catch&&p.catch(()=>{})}}catch(err){}});
@@ -2238,11 +2348,11 @@ function frame(now){
   else if(playing){hold+=dt*spd;if(hold>HOLD){if(ph<B[cur].ph.length-1)setPhase(ph+1);else{playing=false;updPlay()}}}
   prog.style.width=(playing&&tr>=1?Math.min(1,hold/HOLD)*100:0)+"%";
   growT=Math.min(1,growT+dt/(RM?.01:3.4));
-  const k=ease(tr);applyTod(k);SNOW.value=snF+(snT-snF)*k;
+  const k=ease(tr);applyTod(k);SNOW.value=snF+(snT-snF)*k;WIND.value=time;CLOUD.value=(1-todC.st)*(1-SNOW.value*.4);
   for(const g of G){
     const n=g.d.n,fight=g.st&&g.st.f,amp=fight?.3*Math.min(1,k*1.4):0,da=((g.ta-g.fa+Math.PI*3)%(Math.PI*2))-Math.PI,moving=tr<1&&g.mv>3,bob=moving?.12:0;g.ca=g.fa+da*k;
     for(let i=0;i<n;i++){
-      const x=g.fx[i]+(g.tx[i]-g.fx[i])*k,z=g.fz[i]+(g.tz[i]-g.fz[i])*k,s=g.fs[i]+(g.ts[i]-g.fs[i])*k;g.cx[i]=x;g.cz[i]=z;g.cs[i]=s;
+      const ki=g.mv>3&&tr<1?ease(Math.min(1,Math.max(0,tr*1.36-g.dl[i]))):k,x=g.fx[i]+(g.tx[i]-g.fx[i])*ki,z=g.fz[i]+(g.tz[i]-g.fz[i])*ki,s=g.fs[i]+(g.ts[i]-g.fs[i])*ki;g.cx[i]=x;g.cz[i]=z;g.cs[i]=s;
       const jx=x+Math.sin(time*4+i*2.1)*amp,jz=z+Math.cos(time*3.3+i*1.3)*amp;
       const wat=g.d.ship||g.d.boat;dmy.position.set(jx,g.d.air?Math.max(H(jx,jz),0)+AIRH+Math.sin(time*.9+i*1.7)*.6:(wat?Math.max(H(jx,jz),wlAt(jx,jz)-.3):H(jx,jz)-.04)+(wat?Math.sin(time*1.5+i)*.08:Math.abs(Math.sin(time*9+i))*bob),jz);dmy.rotation.set(0,g.ca+g.jr[i]*(g.st.lo?2:1),0);dmy.scale.setScalar(Math.max(s,.0001));dmy.updateMatrix();g.mesh.setMatrixAt(i,dmy.matrix);
     }
@@ -2256,8 +2366,10 @@ function frame(now){
     if(g.ban){g.ban.visible=g.cv>.02;g.ban.position.set(g.cC.bx,H(g.cC.bx,g.cC.bz),g.cC.bz);waveFlag(g.ban,time);placeLabel(g.bl,g.cC.bx,H(g.cC.bx,g.cC.bz)+8.6,g.cC.bz,g.cv>.5&&g.bl.textContent?1:0)}
   }
   for(const p of propG.children){
-    const u=p.userData;p.visible=ph>=u.from&&ph<=u.to;
-    if(u.k==="fires"&&p.visible)for(const f of u.fl){const q=1+.22*Math.sin(time*13+f.ph)+.12*Math.sin(time*31+f.ph*2);f.flame.scale.set(.62*f.sc,1.25*q*f.sc,.62*f.sc);f.glow.material.opacity=.42+.18*Math.sin(time*9+f.ph)}
+    const u=p.userData,tg=(ph>=u.from&&ph<=u.to)?1:0;
+    if(u.pulse){p.visible=!!tg}else if(u.from===0&&u.to===99){p.visible=true;u.e=1}else{if(u.cv===undefined||RM)u.cv=tg;else if(u.cv!==tg)u.cv+=Math.sign(tg-u.cv)*Math.min(Math.abs(tg-u.cv),dt*.85*spd);
+      const e=u.cv<=0?0:u.cv>=1?1:1-Math.pow(1-u.cv,3);u.e=e;p.visible=e>.003;if(u.k!=="fires")p.scale.y=Math.max(e,.001)}
+    if(u.k==="fires"&&p.visible)for(const f of u.fl){const q=1+.22*Math.sin(time*13+f.ph)+.12*Math.sin(time*31+f.ph*2);const ee=u.e??1;f.flame.scale.set(.62*f.sc*ee,1.25*q*f.sc*ee,.62*f.sc*ee);f.glow.material.opacity=(.42+.18*Math.sin(time*9+f.ph))*ee}
     if(u.pulse){p.scale.setScalar(1+Math.sin(time*3)*.06);p.material.opacity=.6+Math.sin(time*3)*.3}
   }
   if(TB){const f=ph===0?growT:1;setTrench(f);if(trenchDeco)trenchDeco.visible=f>=.999}
@@ -2267,6 +2379,7 @@ function frame(now){
   stepFx(dt);dU.col.value.set("#d9c6a2").lerp(todC.top,.35*todC.st);stepDust(dt);stepFX2(dt);stepFlash();
   if(ct<1){ct=Math.min(1,ct+dt/cdur);const kk=ease(ct);camera.position.lerpVectors(camF.p,camT.p,kk);camera.position.y+=Math.sin(Math.PI*kk)*camF.p.distanceTo(camT.p)*.12;controls.target.lerpVectors(camF.t,camT.t,kk)}
   if(followG){_fa.set(followG.cC.x,H(followG.cC.x,followG.cC.z),followG.cC.z);_fb.copy(_fa).sub(controls.target).multiplyScalar(Math.min(1,dt*4));controls.target.add(_fb);camera.position.add(_fb)}
+  controls.autoRotate=playing&&ct>=1&&!followG&&tr>=1&&!RM;controls.autoRotateSpeed=.22;
   controls.update();
   {const sx=Math.round(controls.target.x/4)*4,sz=Math.round(controls.target.z/4)*4;sun.target.position.set(sx,0,sz);sun.position.set(sx+todC.d.x*260,todC.d.y*260,sz+todC.d.z*260)}
   sky.position.copy(camera.position);stars.position.copy(camera.position);
@@ -2275,6 +2388,7 @@ function frame(now){
   for(const l of tacLabs)placeLabel(l.e,l.x,H(l.x,l.z)+2.4,l.z,tacOn?1:0,6);
   if((mfr++&3)===0)drawMini();
   for(const p of placeLabs)placeLabel(p.e,p.x,H(p.x,p.z)+3,p.z,.95,12);
+  declutter();
   cmp.setAttribute("transform","rotate("+(controls.getAzimuthalAngle()*180/Math.PI).toFixed(1)+")");
 }
 window.__aim=(p,t)=>aimCam({p,t},true);window.__start3d=()=>{$("loading").remove();requestAnimationFrame(frame)};
