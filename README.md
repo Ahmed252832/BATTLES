@@ -32,6 +32,7 @@ Positions and movements are simplified reconstructions from the traditional sira
 - **Battle of Kamalpur**: six months of attacks on the border outpost, the siege and the surrender letters.
 - **Battle of Akhaura**: Daruin, Operation Nut Crack, Gangasagar and the Titas bridge.
 - **Battle of the Belonia Bulge**: the June battle and the November encirclement that ended in the first surrender to the Mukti Bahini.
+- **Battle of Sylhet**: Z Force and Indian brigades close in, Gurkhas are flown in by helicopter, and the fortress town surrenders on 16 December.
 
 ## How the story is told
 
