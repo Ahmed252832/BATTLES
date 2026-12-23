@@ -24,3 +24,10 @@ Positions and movements are simplified reconstructions from the traditional sira
 
 - **Battle of Stalingrad (1942–43)**: twelve steps from Operation Blue to the German surrender, with the ruined city, the factories, Mamayev Kurgan, the Volga crossings, Operation Uranus and the winter pocket.
 - **Battle of Kursk (1943)**: eleven steps from the salient and its defence belts through Ponyri, Prokhorovka and the Soviet counter-offensives to the liberation of Kharkov.
+
+## Liberation War 1971
+
+- **Battle of Hilli**: the fortified villages of Morapara, Noapara and Basudebpur, the bypass to Bogra and the second battle.
+- **Battle of Kamalpur**: six months of attacks on the border outpost, the siege and the surrender letters.
+- **Battle of Akhaura**: Daruin, Operation Nut Crack, Gangasagar and the Titas bridge.
+- **Battle of the Belonia Bulge**: the June battle and the November encirclement that ended in the first surrender to the Mukti Bahini.

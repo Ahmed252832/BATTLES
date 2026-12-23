@@ -140,6 +140,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,[t
   <h2 style="margin-top:44px">Modern battles</h2>
   <p class="lead">Turning points of the 20th century, rebuilt in the same way.</p>
   <div class="cards" id="cards3"></div>
+  <h2 style="margin-top:44px">Liberation War 1971</h2>
+  <p class="lead">Battles of the Bangladesh Liberation War, rebuilt in the same way.</p>
+  <div class="cards" id="cards4"></div>
 </div></section>
 <section class="sec" style="padding-top:0"><div class="in">
   <h2>How to explore</h2>
@@ -407,11 +410,11 @@ table.st{width:100%;border-collapse:collapse;font-size:15.5px}
 <section class="sec"><div class="in about">
   <div>
     <h2>What this is</h2>
-    <p>An interactive history of six campaigns from the life of the Prophet Muhammad (ﷺ): Badr, Uhud, the Trench, Khaybar, Mu’tah and Tabuk. Each is rebuilt as a 3D battle map with its terrain, towns, water and armies, told in steps, with a tactical view and a fact file. Later battles, Maritsa (1371) and the Conquest of Constantinople (1453), and the battles of Stalingrad (1942–43) and Kursk (1943) are built in the same way.</p>
+    <p>An interactive history of six campaigns from the life of the Prophet Muhammad (ﷺ): Badr, Uhud, the Trench, Khaybar, Mu’tah and Tabuk. Each is rebuilt as a 3D battle map with its terrain, towns, water and armies, told in steps, with a tactical view and a fact file. Later battles, Maritsa (1371) and the Conquest of Constantinople (1453), and the battles of Stalingrad (1942–43) and Kursk (1943) are built in the same way. A Liberation War section covers Hilli, Kamalpur, Akhaura and the Belonia Bulge (1971).</p>
     <h2>No people are shown</h2>
     <p>Out of respect, the Prophet (ﷺ), his companions and every other fighter appear only as formation stands, flags and labels. Animals, buildings and landscape are shown; people are not.</p>
     <h2>How the scenes were made</h2>
-    <p>Positions and movements are simplified reconstructions from the traditional accounts. Terrain is schematic and not to scale, and troop numbers are approximate; where the sources disagree, the text says so. One stand is roughly 10 fighters, except at Tabuk and Maritsa, where one stand is about 100, Constantinople, where it is about 200, Stalingrad, where a stand very roughly stands for 3,000 men, and Kursk, where it is about 5,000, and the Byzantine army at Mu’tah and the defenders of Khaybar, which are drawn at a symbolic size. Al-Hijr is shown beside Tabuk, though it lies about 300 km to the south.</p>
+    <p>Positions and movements are simplified reconstructions from the traditional accounts. Terrain is schematic and not to scale, and troop numbers are approximate; where the sources disagree, the text says so. One stand is roughly 10 fighters, except at Tabuk and Maritsa, where one stand is about 100, Constantinople, where it is about 200, Stalingrad, where a stand very roughly stands for 3,000 men, Kursk, where it is about 5,000, and the 1971 battles, where stands show positions rather than numbers, and the Byzantine army at Mu’tah and the defenders of Khaybar, which are drawn at a symbolic size. Al-Hijr is shown beside Tabuk, though it lies about 300 km to the south.</p>
     <p>The tactical zones explain the traditional accounts; their sizes and distances are illustrative. Where a detail comes from Quran commentary (tafsir) instead of the Quran itself, the label says so.</p>
     <h2>Keyboard</h2>
     <table class="keys"><tbody><tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Previous or next step</td></tr><tr><td><kbd>T</kbd></td><td>Tactical view on or off</td></tr><tr><td><kbd>Esc</kbd></td><td>Stop following an army</td></tr><tr><td>Double-click</td><td>Follow an army</td></tr></tbody></table>
@@ -426,6 +429,7 @@ table.st{width:100%;border-collapse:collapse;font-size:15.5px}
       <li><b>Ibn Sa‘d, al-Tabaqat al-Kabir</b><span>Biographies of the companions and campaign lists.</span></li>
       <li><b>Al-Tabari, Tarikh al-Rusul wa al-Muluk</b><span>The great early history that gathers many of these reports.</span></li>
       <li><b>Theophanes the Confessor, Chronographia</b><span>A Byzantine chronicle of the early 9th century that records Mu’tah.</span></li>
+      <li><b>For the Liberation War</b><span>Banglapedia; K M Shafiullah’s <i>Muktijuddhe Bangladesh</i>; A. T. M. Abdul Wahab’s <i>Mukti Bahini Wins Victory</i>; Lachhman Singh’s <i>Victory in Bangladesh</i>; reports in The Daily Star, The Business Standard and Dawn. Numbers often differ between Bangladeshi, Indian and Pakistani accounts, and the text says so.</span></li>
       <li><b>For Kursk</b><span>David Glantz and Jonathan House’s <i>The Battle of Kursk</i>, Niklas Zetterling and Anders Frankson’s <i>Kursk 1943: A Statistical Analysis</i>, and Valeriy Zamulin’s work on Prokhorovka.</span></li>
       <li><b>For Stalingrad</b><span>Antony Beevor’s <i>Stalingrad</i>, David Glantz and Jonathan House’s <i>When Titans Clashed</i>, and Vasily Chuikov’s memoirs; casualty figures vary widely between sources.</span></li>
       <li><b>For Maritsa</b><span>Modern histories of the Ottoman Balkans, including John V. A. Fine’s and George Ostrogorsky’s; troop numbers there are especially uncertain.</span></li>
@@ -454,7 +458,7 @@ table.st{width:100%;border-collapse:collapse;font-size:15.5px}
 <script>
 {
 const $=i=>document.getElementById(i);
-const COL={m:"#1f8a62",ar:"#7fd0a8",q:"#b8432f",q2:"#7d2418",g:"#cf7d26",b:"#5d4fa3",x:"#8f8a80",su:"#b5302a",de:"#55606e",ro:"#9a8436"};
+const COL={m:"#1f8a62",ar:"#7fd0a8",q:"#b8432f",q2:"#7d2418",g:"#cf7d26",b:"#5d4fa3",x:"#8f8a80",su:"#b5302a",de:"#55606e",ro:"#9a8436",mb:"#1b7f4c",in:"#d07a2a",pk:"#566480"};
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const DUR=RM?0.01:3.3, HOLD=12;
 const TODN={day:"Day",dawn:"Dawn",dusk:"Evening",night:"Night",storm:"Night · storm",winter:"Winter day"};
@@ -1194,6 +1198,284 @@ const B=[
   {r:"The first salute",t:"The salute fired in Moscow on 5 August 1943 for Orel and Belgorod began a wartime tradition of artillery salutes for each major victory."}],
  af:["Germany lost the strategic initiative in the east for the rest of the war.","The Red Army advanced to the Dnieper river by the end of September 1943.","German armoured strength in the east was badly worn down, and units were withdrawn to Italy.","Kursk showed that a well-prepared defence in depth could stop a modern armoured offensive."],
  dk:["Kursk is often called the largest tank battle in history, with thousands of tanks on both sides.","Prokhorovka’s battlefield is today a memorial with a museum and a bell tower.","The scene compresses the salient: Prokhorovka, Ponyri and Kursk are really much further apart."]}
+,
+{id:"hilli",era:"liberation",name:"Hilli",tt:"Battle of Hilli",year:"1971",date:"Liberation War · 22 November – 11 December 1971",place:"Hilli, on the border in Dinajpur, north-west Bangladesh",
+ f:{ml:"Mukti Bahini & India",mc:COL.mb,m:13000,mt:"A division + Mukti Bahini",e:3000,et:"One brigade",en:"Pakistan Army",ec:COL.pk},
+ lg:[["Mukti Bahini & Indian Army","mb"],["Pakistan Army","pk"]],
+ sum:"The bloodiest battle on the eastern front. Fortified villages around the border town of Hilli held out for weeks, until the joint forces went around them towards Bogra and took Hilli in a second battle.",
+ cmd:"Mukti Bahini & India: Major Quazi Nuruzzaman (Sector 7), Major General Lachhman Singh Lehl (Indian 20th Mountain Division). Pakistan: Brigadier Tajammul Hussain Malik (205 Infantry Brigade), 4th Battalion Frontier Force.",
+ out:"Victory for the joint forces. Hilli was cleared on 11 December, opening the way to Bogra; the formal surrender in the sector came on 18 December.",
+ cam:{p:[-170,110,130],t:[-40,0,0]},gr:["#86a052","#55663a","#78924c"],seed:81,
+ bumps:[[-20,-80,1.5,40],[60,60,1.5,40]],
+ water:[{pts:[[60,-180],[50,-90],[66,0],[54,90],[62,180]],w:5,d:2.4,lvl:-1.2}],
+ roads:[{pts:[[-180,4],[-96,2],[-20,6],[60,12],[180,22]],w:2.4},{pts:[[-60,-40],[-56,-6],[-70,34]],w:1.6}],
+ props:[{k:"station",x:-76,z:-14},{k:"rails",pts:[[-88,-180],[-86,-80],[-84,0],[-88,90],[-94,180]]},
+  {k:"borderline",pts:[[-112,-180],[-104,-80],[-98,0],[-106,80],[-118,180]]},
+  {k:"bop",x:-76,z:36,s:16,seed:2},{k:"bunkers",pts:[[-66,-46],[-58,-38],[-54,-48],[-62,-30],[-50,-8],[-60,-2],[-54,6],[-40,36],[-34,44],[-36,-34],[-30,-28],[-66,12],[-72,4]]},
+  {k:"trenchline",pts:[[-72,-52],[-50,-52],[-46,-30],[-70,-26],[-72,-52]],seed:3},{k:"trenchline",pts:[[-66,-12],[-46,-12],[-46,10],[-66,10]],seed:4},{k:"trenchline",pts:[[-46,30],[-28,30],[-28,50],[-46,50]],seed:5},
+  {k:"sblocks",x:-70,z:14,w:18,d:14,bs:7,seed:84,fl:1},
+  {k:"bvillage",x:-60,z:-40,n:8,r:12,seed:1},{k:"bvillage",x:-56,z:-2,n:7,r:11,seed:2},{k:"bvillage",x:-36,z:40,n:7,r:11,seed:3},{k:"bvillage",x:-32,z:-30,n:6,r:10,seed:4},{k:"bvillage",x:-130,z:10,n:12,r:16,seed:5},{k:"bvillage",x:-140,z:-90,n:8,r:12,seed:6},
+  {k:"bvillage",x:-10,z:-80,n:8,r:12,seed:7},{k:"bvillage",x:30,z:50,n:9,r:13,seed:8},{k:"bvillage",x:100,z:-40,n:9,r:13,seed:9},{k:"bvillage",x:110,z:70,n:8,r:12,seed:10},{k:"bvillage",x:-20,z:110,n:8,r:12,seed:11},{k:"bvillage",x:150,z:20,n:14,r:16,seed:12},{k:"bvillage",x:20,z:-140,n:7,r:11,seed:13},{k:"bvillage",x:-150,z:120,n:8,r:12,seed:14},
+  {k:"rubble",x:-52,z:-10,w:50,d:100,n:90,seed:15,from:1},{k:"steelwreck",pts:[[-82,-46,1],[-50,-30,2.5],[-40,0,4]],from:2},
+  {k:"fires",pts:[[-60,-40],[-56,-4],[-74,34]],from:1,to:2},{k:"fires",pts:[[-40,40],[-34,-30]],from:5,to:5},
+  {k:"wheat",x:0,z:0,w:360,d:360,seed:31,tw:8,td:6,cols:["#c2b05a","#a89a4c","#9aa84e","#7f9a48","#b8a85e","#8aa058","#6f8a44"]},
+  {k:"trees",kind:"tree",x:-160,z:-30,n:30,r:20,r0:0},{k:"trees",kind:"oak",x:80,z:-120,n:20,r:16,r0:0},{k:"grass",n:900}],
+ places:[{t:"Hilli station",x:-76,z:-22,d:"Hilli railway station, on the line along the border."},{t:"Morapara",x:-60,z:-50,d:"The strongest Pakistani position, turned into a fortress by 4 FF."},{t:"Noapara",x:-56,z:-14,d:"A fortified village taken in the first battle."},{t:"Basudebpur BOP",x:-76,z:26,d:"A border outpost next to Morapara, taken by 5 Garhwal Rifles."},{t:"Dangapara and Hakimpur",x:-34,z:52,d:"Positions taken in the second battle on 11 December."},{t:"India (West Bengal)",x:-150,z:-10,d:"Indian territory across the border."},{t:"Road to Bogra",x:160,z:6,d:"The road east to Bogra, the goal of the 20th Mountain Division."}],
+ groups:[
+  {name:"Mukti Bahini (Sector 7)",col:"mb",mod:1,n:10,c:5,sp:1.7,fl:2,i:"Freedom fighters of Sector 7, who raided, scouted and guided the joint forces. Stands here show positions, not exact numbers.",s:[{x:-140,z:-40,a:-90,l:"Mukti Bahini (Sector 7)"},{x:-112,z:-30,a:-90,l:"Mukti Bahini scouts and guides"},{x:-108,z:-24,a:-90,l:""},{x:-108,z:-24,a:-90,l:""},{x:-20,z:-112,a:-60,l:"Guiding the columns around Hilli"},{x:-46,z:12,a:-90,f:1,l:""},{x:40,z:12,a:-90,l:"Hilli and Bogra freed"}]},
+  {name:"8 Guards",col:"in",mod:1,n:10,c:5,sp:1.7,fl:2,i:"The battalion that led the assault on Morapara; it won three Maha Vir Chakras.",s:[{x:-150,z:-50,a:-90,l:"8 Guards (Indian Army)"},{x:-72,z:-40,a:-90,f:1,lo:1.2,l:"8 Guards storm Morapara"},{x:-64,z:-40,a:-90,f:1,lo:1.3,l:"Bunker to bunker, pond to pond"},{x:-64,z:-40,a:-90,l:"Holding Morapara"},{x:-64,z:-40,a:-90,l:""},{x:-40,z:40,a:-90,f:1,l:"Second battle: Dangapara and Hakimpur"},{x:-30,z:10,l:""}]},
+  {name:"5 Garhwal Rifles",col:"in",mod:1,n:8,c:4,sp:1.7,fl:1,i:"Attacked Basudebpur to draw fire away from Morapara.",s:[{x:-150,z:30,a:-90,l:"5 Garhwal Rifles"},{x:-80,z:36,a:-90,f:1,l:"5 Garhwal take Basudebpur"},{x:-76,z:36,a:-90,l:""},{x:-76,z:36,a:-90,l:""},{x:-76,z:36,a:-90,l:""},{x:-50,z:28,a:-90,f:1,l:""},{x:-40,z:28,l:""}]},
+  {name:"22 Maratha Light Infantry",col:"in",mod:1,n:8,c:4,sp:1.7,fl:1,i:"Came in to reinforce the depleted 8 Guards and held Noapara.",s:[{x:-156,z:-10,a:-90,l:"22 Maratha Light Infantry"},{x:-128,z:-10,a:-90,l:""},{x:-62,z:-4,a:-90,f:1,l:"22 Maratha reinforce, take Noapara"},{x:-60,z:-4,a:-90,l:""},{x:-60,z:-4,a:-90,l:""},{x:-36,z:6,a:-90,f:1,l:""},{x:-20,z:6,l:""}]},
+  {name:"Indian armour",col:"in",tank:1,n:6,c:3,sp:3.2,fl:1,i:"T-55 tanks of 63 Cavalry and, later, other armour of the 20th Mountain Division.",s:[{x:-150,z:-84,a:-90,l:"T-55 tanks (63 Cavalry)"},{x:-90,z:-48,a:-90,f:1,l:""},{x:-82,z:-46,a:-90,l:""},{x:-82,z:-46,a:-90,l:""},{x:20,z:-96,a:-60,l:"The division bypasses Hilli"},{x:100,z:-24,a:-90,f:1,l:"Driving on Bogra"},{x:156,z:16,a:-90,l:"Bogra"}]},
+  {name:"Other brigades of the 20th Mountain Division",col:"in",mod:1,n:16,c:8,sp:1.7,fl:2,i:"The 66, 165 and 340 brigades, which went around Hilli towards Bogra.",s:[{x:-150,z:-150,o:0},{x:-150,z:-150,o:0},{x:-150,z:-150,o:0},{x:-150,z:-150,o:0},{x:-30,z:-124,a:-60,l:"Other brigades swing north"},{x:80,z:-54,a:-90,l:""},{x:146,z:-6,a:-90,l:""}]},
+  {name:"4th Frontier Force",col:"pk",mod:1,n:14,c:7,sp:1.7,fl:2,i:"The Pakistani battalion defending Hilli, part of the 205 Infantry Brigade.",s:[{x:-58,z:-12,a:90,lo:1.6,l:"4 Frontier Force (Pakistan)"},{x:-56,z:-12,a:90,lo:1.6,f:1,l:""},{x:-50,z:-12,a:90,lo:1.6,f:1,l:"4 FF counter-attacks"},{x:-44,z:4,a:90,lo:1.5,f:1,l:"Major Akram killed, 5 December"},{x:-44,z:4,a:90,lo:1.5,l:"Cut off"},{x:-22,z:10,a:90,lo:1.8,f:1,n:8,l:"Hilli falls, 11 December"},{x:0,z:10,o:0}]},
+  {name:"Pakistani tanks",col:"pk",tank:1,n:3,c:3,sp:3.2,fl:1,i:"Old M24 Chaffee light tanks supporting the defenders.",s:[{x:-40,z:-8,a:90,l:"M24 Chaffee tanks"},{x:-50,z:-30,a:90,f:1,l:""},{x:-50,z:-30,a:90,f:1,l:""},{x:-40,z:-12,a:90,l:""},{x:40,z:10,a:90,l:"205 Brigade falls back"},{x:120,z:20,a:90,l:""},{x:120,z:20,o:0}]},
+  {name:"Indian Air Force",col:"in",air:1,n:4,c:2,sp:7,fl:0,i:"Indian aircraft attacked the Pakistani positions once open war began on 3 December.",s:[{x:-40,z:0,o:0},{x:-40,z:0,o:0},{x:-40,z:0,o:0},{x:-44,z:-6,a:-90,l:"Indian air strikes"},{x:-44,z:-6,o:0},{x:10,z:4,a:-90,l:""},{x:10,z:4,o:0}]}
+ ],
+ ph:[
+  {t:"Sector 7",tod:"day",d:"April – November 1971",k:["Hilli lay on the railway close to the Indian border, on the road towards Bogra.","Sector 7 was led by Major Nazmul Huq and, after his death in September, by Major Quazi Nuruzzaman."],
+   n:"After the Pakistani army’s crackdown of 25 March 1971, Bengali soldiers and volunteers fought on as the Mukti Bahini. The border town of Hilli in Dinajpur lay in Sector 7. The Pakistani 205 Infantry Brigade fortified the villages around it, and its 4th Battalion Frontier Force turned Morapara into a stronghold of bunkers and trenches.",
+   w:"Whoever held Hilli controlled the way into north Bengal towards Bogra.",cam:{p:[-160,80,90],t:[-60,0,-6]},
+   br:{adv:"Pakistan: fortified villages",key:"Morapara",risk:"Attacking across open paddy fields"},tz:[{t:"line",pts:[[-112,-180],[-98,0],[-118,180]],c:"x",dash:1,l:"Border with India"},{t:"circle",x:-60,z:-40,r:14,c:"pk",l:"Morapara stronghold"},{t:"circle",x:-56,z:-2,r:10,c:"pk",l:"Noapara"}]},
+  {t:"The first attack",tod:"night",d:"Night of 22–23 November 1971",k:["Pakistani accounts say the attack began at 01:30.","The Indian plan had been postponed several times before D-Day was finally set for 22 November."],
+   n:"Before war had been declared, the Indian 202 Mountain Brigade of the 20th Mountain Division attacked with Mukti Bahini support. The 8th Guards assaulted Morapara, while the 5th Garhwal Rifles attacked the smaller fort at Basudebpur to draw fire away from them.",
+   w:"Fortified villages turned every field and pond into a killing ground.",ar:[{p:[[-150,-50],[-110,-46],[-74,-40]],c:"in"},{p:[[-150,30],[-110,32],[-80,36]],c:"in"}],smoke:[[-60,-40],[-74,34]],flash:[[-60,-12],[-50,-8]],impact:[[-90,-46],[-86,34]],cam:{p:[-140,56,10],t:[-60,0,-14]},
+   br:{adv:"Pakistan: prepared defences",key:"Morapara",risk:"Heavy losses in the open"},tz:[{t:"line",pts:[[-150,-50],[-74,-40]],c:"in",l:"8 Guards attack"},{t:"line",pts:[[-150,30],[-80,36]],c:"in",l:"5 Garhwal attack"}]},
+  {t:"Bunker to bunker",tod:"dawn",d:"23–24 November 1971",k:["4 FF made several counter-attacks over the next 19 days; all were beaten back by 8 Guards and 22 Maratha.","8 Guards won three Maha Vir Chakras, becoming the most decorated Indian battalion of the war."],
+   n:"The fighting went on from bunker to bunker, pond to pond and trench to trench, as General Lachhman Singh later wrote. The 22nd Maratha Light Infantry came in to reinforce the depleted 8th Guards. Morapara, Noapara and Basudebpur were taken, but Hilli itself still held.",
+   w:"The first battle won ground, but at a terrible price.",ar:[{p:[[-128,-10],[-90,-8],[-64,-4]],c:"in"},{p:[[-44,-12],[-56,-24]],c:"pk"}],smoke:[[-56,-4],[-62,-38]],mist:1,cam:{p:[-110,40,40],t:[-58,0,-12]},
+   br:{adv:"Joint forces, slowly",key:"The fortified villages",risk:"Counter-attacks by 4 FF"},tz:[{t:"circle",x:-60,z:-40,r:12,c:"in",l:"Morapara taken"},{t:"circle",x:-56,z:-2,r:9,c:"in",l:"Noapara taken"},{t:"circle",x:-76,z:36,r:9,c:"in",l:"Basudebpur taken"},{t:"circle",x:-70,z:12,r:10,c:"pk",l:"Hilli still holds"}]},
+  {t:"War declared",tod:"day",d:"3–5 December 1971",k:["The battle had already been going on for ten days when war was declared.","According to a Pakistani account, 4 FF lost about 150 killed and as many wounded."],
+   n:"On 3 December open war broke out between India and Pakistan, and Indian aircraft joined the attacks on the Pakistani positions. On 5 December Major Muhammad Akram of 4 FF was killed at Hilli; Pakistan later gave him its highest military award, the Nishan-e-Haider.",
+   w:"Open war brought air power and the whole of the 20th Mountain Division into play.",ar:[],smoke:[[-44,4],[-50,-30]],cam:{p:[-120,70,80],t:[-50,0,0]},
+   br:{adv:"Joint forces",key:"Air power",risk:"A long, costly siege"},tz:[{t:"circle",x:-46,z:0,r:16,c:"pk",dash:1,l:"Positions under air attack"}]},
+  {t:"Going around",tod:"day",d:"5–10 December 1971",k:["Heavy losses at Hilli forced the Indian command to change its plans for attacking fortified positions.","Mukti Bahini fighters knew the roads, rivers and villages and guided the columns."],
+   n:"Rather than keep attacking the Hilli fortress head-on, the 20th Mountain Division sent its other brigades and tanks around it to the north, guided by Mukti Bahini fighters, to drive on Bogra and cut the defenders off from the rear.",
+   w:"Going around strongpoints achieved more than frontal assaults had.",ar:[{p:[[-150,-150],[-60,-130],[10,-104],[80,-54],[150,-6]],c:"in"}],cam:{p:[-40,150,150],t:[20,0,-30]},
+   br:{adv:"Joint forces",key:"The road to Bogra",risk:"Leaving Hilli in the rear"},tz:[{t:"line",pts:[[-150,-150],[-60,-130],[10,-104],[80,-54],[150,-6]],c:"in",l:"The bypass to Bogra"},{t:"ring",x:-56,z:0,r:30,c:"in",dash:1,l:"Hilli isolated"}]},
+  {t:"The second battle",tod:"day",d:"10–11 December 1971",k:["The second battle was far less fierce: the defenders were cut off and their morale had fallen.","Indian losses in the whole sector were 371 killed and about 960 wounded."],
+   n:"With Hilli now isolated, the 8th Guards and 22nd Maratha attacked again. By midday on 11 December they had taken the last Pakistani positions, including Dangapara and Hakimpur, and Hilli was free.",
+   w:"Cut off, even the strongest position could not hold.",ar:[{p:[[-64,-30],[-50,10],[-40,40]],c:"in"},{p:[[-60,-4],[-40,6]],c:"in"}],smoke:[[-40,40],[-34,-30]],cam:{p:[-110,50,90],t:[-44,0,16]},
+   br:{adv:"Joint forces",key:"The last positions",risk:"None left"},tz:[{t:"circle",x:-36,z:44,r:10,c:"in",l:"Dangapara and Hakimpur fall"}]},
+  {t:"Bogra and surrender",tod:"dusk",d:"14–18 December 1971",k:["On 16 December the Pakistani army in the east surrendered in Dhaka, and Bangladesh was free.","Hilli is remembered as one of the bloodiest battles of the eastern front."],
+   n:"Indian columns and the Mukti Bahini closed on Bogra while the war ended. After the general surrender in Dhaka on 16 December, the formal surrender in the Hilli and Bogra sector took place on 18 December.",
+   w:"Hilli opened the road to the liberation of north Bengal.",ar:[{p:[[100,-24],[130,0],[156,16]],c:"in"}],cam:{p:[0,110,140],t:[80,0,10]},
+   br:{adv:"Victory",key:"—",risk:"—"},tz:[{t:"circle",x:156,z:18,r:14,c:"mb",l:"Bogra"}]}
+ ],
+ bg:["On 25 March 1971 the Pakistani army launched Operation Searchlight against the people of East Pakistan. Bangladesh declared independence, and Bengali soldiers, police and volunteers formed the Mukti Bahini.",
+  "The Mukti Bahini was organised into 11 sectors. North-western Bangladesh, including Hilli, formed Sector 7.",
+  "From November, Indian forces began operations alongside the Mukti Bahini in border areas; on 3 December open war between India and Pakistan began."],
+ st:[["Main units","Indian 20th Mountain Division, Mukti Bahini","205 Infantry Brigade (4 FF, 3 and 32 Baluch)"],["Armour","T-55 tanks","M24 Chaffee light tanks"],["Losses","Indian sector: 371 killed, ~960 wounded","4 FF: ~150 killed (Pakistani account)"]],
+ pp:[{n:"Major Quazi Nuruzzaman",r:"Commander of Mukti Bahini Sector 7."},{n:"Major General Lachhman Singh Lehl",r:"Commander of the Indian 20th Mountain Division, who later wrote ‘Victory in Bangladesh’."},{n:"Brigadier F. S. Bhatty",r:"Commander of the Indian 202 Mountain Brigade, which attacked Hilli."},
+  {n:"Brigadier Tajammul Hussain Malik",r:"Commander of the Pakistani 205 Infantry Brigade.",e:1},{n:"Major Muhammad Akram",r:"Officer of 4 FF, killed at Hilli on 5 December.",e:1}],
+ qh:"Remembered",
+ q:[{r:"Lachhman Singh, Victory in Bangladesh",t:"The Indian divisional commander described the fighting of 24 November as going on bunker to bunker, pond to pond and trench to trench."},
+  {r:"On both sides",t:"Hilli is commemorated in Bangladesh, India and Pakistan, and is studied as an example of fighting for fortified villages."}],
+ af:["Hilli’s fall opened north-western Bangladesh to the joint forces.","Bogra and the north were freed as the war ended on 16 December.","The battle showed the cost of frontal attacks on prepared positions, and the value of going around them."],
+ dk:["Hilli town lies right on the border; part of it is in India.","The scene simplifies the villages and their positions around Hilli."],
+ tx:[{h:"Fortified villages",p:"Defence",t:"Bunkers among ponds, bamboo and huts turned each village into a fort with fields of fire across open paddy."},{h:"Frontal assault",p:"Attack",t:"Night attacks on Morapara won ground, but at very heavy cost."},{h:"Bypassing",p:"Manoeuvre",t:"Going around Hilli towards Bogra cut the defenders off and made them give up."},{h:"Local knowledge",p:"Intelligence",t:"Mukti Bahini fighters guided columns along tracks the enemy did not expect."}]},
+{id:"kamalpur",era:"liberation",name:"Kamalpur",tt:"Battle of Kamalpur",year:"1971",date:"Liberation War · 12 June – 4 December 1971",place:"Kamalpur, Bakshiganj, Jamalpur, at the foot of the Garo Hills",
+ f:{ml:"Mukti Bahini & India",mc:COL.mb,m:3000,mt:"Sector 11 + a brigade",e:160,et:"~160 (or 60–70)",en:"Pakistan Army",ec:COL.pk},
+ lg:[["Mukti Bahini & Indian Army","mb"],["Pakistan Army","pk"]],
+ sum:"A fortified border outpost on the northern route to Dhaka, attacked again and again for six months. After a final siege by the joint forces, its garrison surrendered on 4 December 1971.",
+ cmd:"Mukti Bahini: Major Abu Taher (Sector 11, wounded), Squadron Leader Hamidullah Khan, Major Ziaur Rahman (Z Force), Major Moinul Hossain Chowdhury (1st East Bengal). India: Brigadier Hardev Singh Kler (95 Mountain Brigade). Pakistan: Captain Ahsan Malik (31st Baluch).",
+ out:"Victory for the joint forces. The garrison surrendered on 4 December, opening the way to Jamalpur and Dhaka.",
+ cam:{p:[-110,90,60],t:[0,0,-70]},gr:["#7f9c50","#4f6238","#6e8c48"],seed:83,
+ bumps:[[-120,-176,22,40],[-40,-180,18,36],[40,-178,24,40],[130,-172,20,40],[-170,-140,12,30],[170,-140,12,30],[0,-150,6,24]],
+ water:[{pts:[[-180,-40],[-100,-30],[-40,-46],[30,-36],[100,-50],[180,-40]],w:3.5,d:2,lvl:-1.2}],
+ roads:[{pts:[[20,-150],[10,-110],[0,-84],[6,-20],[10,40],[4,110],[0,180]],w:2.2}],
+ props:[{k:"bop",x:0,z:-84,s:22,seed:7},{k:"borderline",pts:[[-180,-118],[-90,-114],[0,-120],[90,-116],[180,-120]]},
+  {k:"trenchline",pts:[[-24,-104],[24,-104],[28,-66],[-24,-64],[-24,-104]],seed:8},{k:"minemarks",pts:[[-30,-110],[30,-110],[34,-60],[-30,-58]],seed:9},
+  {k:"bunkers",pts:[[-20,-70],[18,-70],[-22,-98],[20,-100]]},
+  {k:"bvillage",x:20,z:-146,n:10,r:13,seed:21},{k:"bvillage",x:-36,z:-70,n:8,r:12,seed:22},{k:"bvillage",x:-50,z:-104,n:6,r:10,seed:23},{k:"bvillage",x:30,z:-40,n:7,r:11,seed:24},
+  {k:"bvillage",x:10,z:44,n:14,r:16,seed:25},{k:"bvillage",x:-80,z:20,n:8,r:12,seed:26},{k:"bvillage",x:80,z:0,n:8,r:12,seed:27},{k:"bvillage",x:-60,z:110,n:8,r:12,seed:28},{k:"bvillage",x:70,z:120,n:8,r:12,seed:29},{k:"bvillage",x:0,z:170,n:12,r:14,seed:30},{k:"bvillage",x:-120,z:-80,n:6,r:10,seed:31},{k:"bvillage",x:120,z:-84,n:6,r:10,seed:32},
+  {k:"rubble",x:0,z:-84,w:60,d:50,n:80,seed:33,from:1},{k:"fires",pts:[[0,-84],[-10,-90]],from:1,to:1},{k:"fires",pts:[[0,-84],[8,-78],[-6,-92]],from:5,to:5,big:1},
+  {k:"wheat",x:0,z:40,w:360,d:280,seed:34,tw:8,td:6,cols:["#6f9a4a","#5f8a44","#7aa858","#86a85a","#689a50","#9aa84e"]},
+  {k:"trees",kind:"tree",x:-120,z:-160,n:90,r:40,r0:0},{k:"trees",kind:"tree",x:-30,z:-165,n:80,r:34,r0:0},{k:"trees",kind:"tree",x:60,z:-162,n:90,r:40,r0:0},{k:"trees",kind:"tree",x:150,z:-160,n:60,r:30,r0:0},{k:"grass",n:900}],
+ places:[{t:"Kamalpur BOP",x:0,z:-96,d:"The Pakistani border outpost: bunkers, trenches, wire and minefields."},{t:"Mahendraganj (India)",x:20,z:-160,d:"Headquarters of Mukti Bahini Sector 11, about 2 km from Kamalpur."},{t:"Garo Hills",x:-60,z:-176,d:"The hills of Meghalaya, India, rising just north of the border."},{t:"Dhanua Kamalpur",x:-50,z:-114,d:"Where Major Abu Taher was wounded on 14 November."},{t:"Bakshiganj",x:10,z:30,d:"The road south from Kamalpur, towards Jamalpur and Dhaka."},{t:"To Jamalpur",x:0,z:160,d:"Jamalpur fell on 10–11 December."}],
+ groups:[
+  {name:"Sector 11 fighters",col:"mb",mod:1,n:12,c:6,sp:1.7,fl:2,i:"Freedom fighters of Sector 11, the largest Mukti Bahini sector. Stands show positions, not exact numbers.",s:[{x:20,z:-132,a:180,l:"Sector 11 fighters (Mahendraganj)"},{x:16,z:-110,a:180,f:1,l:""},{x:-30,z:-100,a:180,f:1,lo:1.4,l:"Raids, ambushes and mines"},{x:-40,z:-104,a:180,f:1,l:"Abu Taher wounded, 14 November"},{x:-36,z:-86,a:-90,lo:1.3,l:"Siege lines"},{x:-30,z:-86,a:-90,l:""},{x:4,z:-40,a:180,l:"On to Bakshiganj and Jamalpur"}]},
+  {name:"1st East Bengal Regiment (Z Force)",col:"mb",mod:1,n:10,c:5,sp:1.7,fl:2,i:"Regular Bengali battalion of Ziaur Rahman’s Z Force, commanded by Major Moinul Hossain Chowdhury.",s:[{x:-50,z:-140,a:180,l:"Z Force (Ziaur Rahman)"},{x:-8,z:-98,a:180,f:1,lo:1.2,l:"1st East Bengal attacks, 31 July"},{x:-50,z:-140,a:180,l:""},{x:-60,z:-150,o:0},{x:-60,z:-150,o:0},{x:-60,z:-150,o:0},{x:-60,z:-150,o:0}]},
+  {name:"Indian 95 Mountain Brigade",col:"in",mod:1,n:14,c:7,sp:1.7,fl:2,i:"Brigadier Hardev Singh Kler’s brigade, which joined Sector 11 in the final siege.",s:[{x:70,z:-150,o:0},{x:70,z:-150,o:0},{x:70,z:-150,o:0},{x:70,z:-150,o:0},{x:34,z:-82,a:90,lo:1.3,l:"Indian 95 Mountain Brigade (Kler)"},{x:32,z:-82,a:90,l:""},{x:10,z:-16,a:180,l:""}]},
+  {name:"Joint forces blocking the road",col:"mb",mod:1,n:8,c:8,sp:1.7,fl:1,i:"Positions cutting the road from Bakshiganj, so the garrison could not be relieved.",s:[{x:0,z:-60,o:0},{x:0,z:-60,o:0},{x:0,z:-60,o:0},{x:0,z:-60,o:0},{x:2,z:-56,a:0,lo:1.3,l:"Road to Bakshiganj cut"},{x:2,z:-56,a:0,l:""},{x:2,z:-56,o:0}]},
+  {name:"31st Baluch garrison",col:"pk",mod:1,n:6,c:3,sp:1.7,fl:1,i:"The Pakistani garrison of Kamalpur BOP under Captain Ahsan Malik. Its size is disputed: about 160 by Bangladeshi accounts, 60–70 by Pakistani ones.",s:[{x:0,z:-86,lo:1.4,l:"31st Baluch garrison (Pakistan)"},{x:0,z:-86,lo:1.4,f:1,l:""},{x:0,z:-86,lo:1.4,f:1,l:""},{x:0,z:-86,lo:1.4,f:1,l:""},{x:0,z:-86,lo:1.4,l:"Besieged for 21 days"},{x:0,z:-86,lo:1.4,l:"Offered surrender"},{x:4,z:-64,c:6,lo:1.1,l:"The garrison surrenders, 4 December"}]},
+  {name:"Pakistani troops at Bakshiganj",col:"pk",mod:1,n:8,c:4,sp:1.7,fl:1,i:"Troops behind Kamalpur who tried to reinforce and resupply it.",s:[{x:12,z:36,a:0,l:"Pakistani troops at Bakshiganj"},{x:8,z:-40,a:0,f:1,l:"Reinforcements"},{x:12,z:36,a:0,l:""},{x:12,z:36,a:0,l:""},{x:8,z:-24,a:0,f:1,l:"Relief attempt fails, 29 November"},{x:12,z:50,a:0,l:""},{x:12,z:160,o:0}]},
+  {name:"Indian Air Force",col:"in",air:1,n:3,c:3,sp:7,fl:0,i:"Aircraft that attacked the post with rockets and cannon on 4 December.",s:[{x:0,z:-84,o:0},{x:0,z:-84,o:0},{x:0,z:-84,o:0},{x:0,z:-84,o:0},{x:0,z:-84,o:0},{x:0,z:-90,a:0,l:"Air strikes on the post"},{x:0,z:-90,o:0}]},
+  {name:"The messengers",col:"mb",mod:1,n:1,c:1,sp:1.7,fl:1,i:"Teenage freedom fighters who carried the surrender letters to the outpost.",s:[{x:16,z:-102,o:0},{x:16,z:-102,o:0},{x:16,z:-102,o:0},{x:16,z:-102,o:0},{x:16,z:-102,o:0},{x:8,z:-96,l:"Bashir Ahmed carries the letter"},{x:8,z:-96,o:0}]}
+ ],
+ ph:[
+  {t:"Gateway to Dhaka",tod:"day",d:"June 1971",k:["Sector 11 was the largest Mukti Bahini sector, commanded by Major Abu Taher.","The first attack on Kamalpur was made on 12 June 1971."],
+   n:"Kamalpur border outpost, at the foot of the Garo Hills in Bakshiganj, Jamalpur, stood on the route from the north towards Dhaka. Troops of the Pakistani 31st Baluch Regiment fortified it with bunkers, trenches, wire and mines. Across the border, about 2 km away at Mahendraganj in India, was the headquarters of Mukti Bahini Sector 11.",
+   w:"Kamalpur was the northern gateway to Dhaka.",cam:{p:[-110,90,60],t:[0,0,-70]},
+   br:{adv:"Pakistan: fortified post",key:"Kamalpur BOP",risk:"Attacking across mines and open fields"},tz:[{t:"circle",x:0,z:-84,r:18,c:"pk",l:"Kamalpur BOP"},{t:"line",pts:[[-180,-118],[0,-120],[180,-120]],c:"x",dash:1,l:"Border with India"},{t:"circle",x:20,z:-146,r:12,c:"mb",l:"Sector 11 HQ"}]},
+  {t:"Monsoon attack",tod:"storm",fx:"rain",d:"31 July 1971",k:["The battalion was commanded by Major Moinul Hossain Chowdhury.","Captain Salahuddin Momtaz was awarded the Bir Uttam after his death."],
+   n:"In the monsoon rain, the 1st East Bengal Regiment of Ziaur Rahman’s Z Force attacked the outpost. The fighting was fierce and the attackers suffered heavy losses; Captain Salahuddin Momtaz was among those killed.",
+   w:"Even a failed attack tied down the garrison and hardened the Mukti Bahini.",ar:[{p:[[-50,-140],[-30,-118],[-10,-100]],c:"mb"}],smoke:[[0,-84]],cam:{p:[-80,50,-30],t:[-4,0,-92]},
+   br:{adv:"Pakistan",key:"The wire and minefields",risk:"Heavy losses in the open"},tz:[{t:"line",pts:[[-50,-140],[-10,-100]],c:"mb",l:"1st East Bengal attack"},{t:"band",pts:[[-30,-110],[30,-110]],w:6,c:"k",dash:1,l:"Mines and wire"}]},
+  {t:"Eighteen battles",tod:"day",d:"August – November 1971",k:["Bangladeshi accounts say 497 Pakistani troops were killed in the Kamalpur fighting.","Sector 11 was divided into sub-sectors such as Mahendraganj, Mankarchar and Purakasia."],
+   n:"Through the following months the freedom fighters kept up the pressure with raids, ambushes and mines around Kamalpur, attacking the outpost and the reinforcements sent to it. In all, 18 battles were fought there between June and late November.",
+   w:"Constant pressure wore the garrison down.",ar:[{p:[[-60,-104],[-36,-100]],c:"mb"},{p:[[8,10],[8,-40]],c:"pk"}],cam:{p:[90,80,10],t:[0,0,-70]},
+   br:{adv:"Stalemate",key:"The road to Bakshiganj",risk:"Ambushes on the road"},tz:[{t:"band",pts:[[6,-20],[10,40]],w:10,c:"mb",dash:1,l:"Ambushes on the supply road"}]},
+  {t:"Taher wounded",tod:"dawn",d:"14 November 1971",k:["Abu Taher was later awarded the Bir Uttam.","Squadron Leader Hamidullah Khan took command of Sector 11."],
+   n:"During a battle at Dhanua Kamalpur on 14 November, the sector commander, Major Abu Taher, was hit by a shell and lost his leg. The attack was one of several that the garrison beat back in November.",
+   w:"Losing their commander did not stop the fighters of Sector 11.",ar:[{p:[[-50,-120],[-30,-104]],c:"mb"}],smoke:[[-30,-100]],mist:1,cam:{p:[-90,40,-60],t:[-30,0,-100]},
+   br:{adv:"Pakistan holds",key:"Dhanua Kamalpur",risk:"Losing leaders"},tz:[{t:"circle",x:-44,z:-106,r:8,c:"k",l:"Abu Taher wounded"}]},
+  {t:"The siege",tod:"day",d:"21 November – 3 December 1971",k:["Major General Gurbax Singh was wounded by a mine on his way towards Kamalpur.","Brigadier Kler decided to besiege Kamalpur rather than storm it again."],
+   n:"After the joint forces of the Mukti Bahini and the Indian Army were formed on 21 November, the Indian 95 Mountain Brigade and Sector 11 fighters surrounded Kamalpur and cut it off. A Pakistani attempt to resupply the garrison on 29 November failed, but the defenders still held out.",
+   w:"Cutting the outpost off achieved what direct attacks had not.",ar:[{p:[[8,10],[8,-30]],c:"pk"}],cam:{p:[90,90,40],t:[0,0,-76]},
+   br:{adv:"Joint forces",key:"The encirclement",risk:"A relief force breaking through"},tz:[{t:"ring",x:0,z:-84,r:32,c:"mb",l:"Kamalpur surrounded"},{t:"line",pts:[[8,10],[8,-30]],c:"pk",l:"Relief attempt"}]},
+  {t:"The surrender letters",tod:"day",d:"4 December 1971",k:["Bashir Ahmed was later awarded the Bir Protik.","The garrison commander, Captain Ahsan Malik, was ordered by his superiors to surrender."],
+   n:"On 4 December Indian aircraft struck the post with rockets and cannon. The joint commanders decided to offer the garrison a chance to surrender, and teenage freedom fighters volunteered to carry the letters across the open ground: first Bashir Ahmed, then Anisul Haque Akhanda Sanju.",
+   w:"Courage without weapons ended the siege.",ar:[{p:[[16,-104],[10,-98],[6,-94]],c:"mb"}],smoke:[[0,-84],[8,-78]],flash:[[2,-88]],impact:[[-4,-82]],cam:{p:[50,40,-40],t:[2,0,-90]},
+   br:{adv:"Joint forces",key:"The garrison’s will",risk:"The messengers being shot"},tz:[{t:"line",pts:[[16,-104],[6,-94]],c:"mb",l:"The messengers cross"}]},
+  {t:"Kamalpur free",tod:"dusk",d:"4 December 1971 and after",k:["4 December is observed every year as Kamalpur’s liberation day.","Jamalpur was taken on 10–11 December, and the joint forces pressed on towards Dhaka."],
+   n:"That afternoon Captain Ahsan Malik surrendered with his men. Bangladeshi accounts give 162 soldiers; Pakistani accounts describe a much smaller garrison of 60–70. The road south through Bakshiganj and Jamalpur towards Dhaka lay open.",
+   w:"The northern gateway to Dhaka was open.",ar:[{p:[[4,-40],[6,20],[4,100]],c:"mb"}],cam:{p:[-60,80,40],t:[4,0,-40]},
+   br:{adv:"Victory",key:"—",risk:"—"},tz:[{t:"line",pts:[[4,-40],[6,20],[4,160]],c:"mb",l:"Road to Jamalpur and Dhaka"}]}
+ ],
+ bg:["After 25 March 1971, many Bengali soldiers of the East Bengal Regiment and East Pakistan Rifles joined the Mukti Bahini, which was organised into 11 sectors.","Sector 11 covered the Mymensingh and Tangail regions, with its headquarters at Mahendraganj in Meghalaya, India.","Regular battalions were formed into brigades named after their commanders: Z Force, K Force and S Force."],
+ st:[["Attacks on the outpost","18 battles, June–November","—"],["Final siege","Indian 95 Brigade + Sector 11","31st Baluch company"],["Garrison at surrender","—","162 (Bangladeshi accounts) / 60–70 (Pakistani)"]],
+ pp:[{n:"Major Abu Taher",r:"Commander of Sector 11; lost a leg at Dhanua Kamalpur on 14 November."},{n:"Squadron Leader Hamidullah Khan",r:"Took command of Sector 11 after Taher was wounded."},{n:"Major Ziaur Rahman",r:"Commander of Z Force."},{n:"Captain Salahuddin Momtaz",r:"Killed in the attack of 31 July; awarded the Bir Uttam."},{n:"Bashir Ahmed",r:"Teenage freedom fighter who carried the first surrender letter; awarded the Bir Protik."},{n:"Brigadier Hardev Singh Kler",r:"Commander of the Indian 95 Mountain Brigade."},{n:"Captain Ahsan Malik",r:"Commander of the Pakistani garrison.",e:1}],
+ qh:"Remembered",
+ q:[{r:"Kamalpur Liberation Day",t:"Every year on 4 December, the people of Bakshiganj and Jamalpur remember the liberation of Kamalpur and those who died there."},{r:"The messengers",t:"The story of the teenage fighters who walked to the outpost with surrender letters is one of the best known of the war in the north."}],
+ af:["The fall of Kamalpur opened the northern road towards Jamalpur, Mymensingh and Dhaka.","Jamalpur fell on 10–11 December, and Indian paratroops landed at Tangail on 11 December.","Pakistani forces in the east surrendered in Dhaka on 16 December."],
+ dk:["Sector 11 headquarters at Mahendraganj was only about 2 km from the outpost.","The scene simplifies the outpost and the villages around it."],
+ tx:[{h:"Fortified outpost",p:"Defence",t:"Bunkers, wire and mines made the BOP hard to take by direct attack."},{h:"Wearing down",p:"Attrition",t:"Months of raids, ambushes and attacks kept the garrison under constant pressure."},{h:"Siege",p:"Strategy",t:"Cutting the road and surrounding the post made relief impossible."},{h:"The offer to surrender",p:"Morale",t:"Offering terms after air strikes ended the fighting without a final assault."}]},
+{id:"akhaura",era:"liberation",name:"Akhaura",tt:"Battle of Akhaura",year:"1971",date:"Liberation War · 30 November – 5 December 1971",place:"Akhaura, Brahmanbaria, on the border opposite Agartala",
+ f:{ml:"Mukti Bahini & India",mc:COL.mb,m:8000,mt:"S Force + Indian units",e:2500,et:"Part of a brigade",en:"Pakistan Army",ec:COL.pk},
+ lg:[["Mukti Bahini & Indian Army","mb"],["Pakistan Army","pk"]],
+ sum:"The fortified railway junction of Akhaura, on the border opposite Agartala, fell to the Mukti Bahini’s S Force and the Indian 57th Mountain Division after a week of fighting, opening the eastern road to Dhaka.",
+ cmd:"Mukti Bahini: Major K M Shafiullah (S Force: 2nd and 11th East Bengal). India: Major General B. F. Gonsalves (57th Mountain Division). Pakistan: 27 Infantry Brigade.",
+ out:"Victory for the joint forces. Akhaura and the Titas railway bridge were taken on 5 December.",
+ cam:{p:[150,100,150],t:[20,0,10]},gr:["#86a052","#55663a","#78924c"],seed:85,
+ bumps:[[160,-120,8,40],[170,40,7,36],[150,140,6,30]],
+ water:[{pts:[[-14,-200],[-6,-100],[-12,-20],[-4,60],[-16,140],[-8,200]],w:7,d:2.6,lvl:-1.2},{pts:[[-180,80],[-120,70],[-60,84],[-14,70]],w:3,d:2,lvl:-1.2}],
+ roads:[{pts:[[-180,-14],[-90,-10],[-12,-6],[40,-6],[120,0],[180,2]],w:2.4}],
+ props:[{k:"station",x:48,z:-14},{k:"station",x:66,z:58},
+  {k:"rails",pts:[[40,0],[18,-2]]},{k:"rails",pts:[[-30,-4],[-90,-8],[-180,-12]]},{k:"bridgeP",pts:[[18,-2],[-30,-4]],y:1.2},
+  {k:"rails",pts:[[40,0],[56,40],[64,70],[70,130],[74,180]]},{k:"rails",pts:[[40,0],[60,-50],[90,-120],[110,-180]]},
+  {k:"borderline",pts:[[110,-180],[104,-90],[112,0],[102,80],[110,180]]},
+  {k:"bunkers",pts:[[30,-10],[50,8],[56,-20],[24,14],[66,0],[60,48],[72,64],[58,70],[20,-30],[44,-34],[0,10],[4,-14]]},
+  {k:"trenchline",pts:[[16,-26],[64,-28],[72,14],[20,20],[16,-26]],seed:41},{k:"trenchline",pts:[[54,46],[78,50],[78,74],[54,74]],seed:42},
+  {k:"sblocks",x:34,z:10,w:22,d:16,bs:7,seed:86,fl:1},{k:"sblocks",x:-146,z:-24,w:30,d:20,bs:7,seed:87,fl:2},{k:"sblocks",x:150,z:0,w:30,d:30,bs:8,seed:88,fl:2},
+  {k:"bvillage",x:30,z:-84,n:9,r:13,seed:41},{k:"bvillage",x:20,z:70,n:8,r:12,seed:42},{k:"bvillage",x:-40,z:30,n:8,r:12,seed:43},{k:"bvillage",x:-60,z:-60,n:8,r:12,seed:44},{k:"bvillage",x:-100,z:60,n:8,r:12,seed:45},{k:"bvillage",x:80,z:110,n:7,r:11,seed:46},{k:"bvillage",x:70,z:-150,n:7,r:11,seed:47},{k:"bvillage",x:-60,z:140,n:8,r:12,seed:48},{k:"bvillage",x:-100,z:-120,n:7,r:11,seed:49},{k:"bvillage",x:140,z:-70,n:8,r:12,seed:50},
+  {k:"rubble",x:40,z:10,w:70,d:100,n:90,seed:51,from:2},{k:"steelwreck",pts:[[60,30,1],[30,-20,2]],from:4},
+  {k:"fires",pts:[[20,70],[30,60]],from:0,to:0},{k:"fires",pts:[[40,-4],[54,10]],from:2,to:4},{k:"fires",pts:[[66,58],[60,66]],from:3,to:3,big:1},
+  {k:"wheat",x:0,z:0,w:360,d:360,seed:52,tw:8,td:6,cols:["#c2b05a","#a89a4c","#9aa84e","#7f9a48","#b8a85e","#8aa058","#6f8a44"]},
+  {k:"trees",kind:"tree",x:160,z:-120,n:60,r:30,r0:0},{k:"trees",kind:"tree",x:168,z:60,n:50,r:28,r0:0},{k:"grass",n:900}],
+ places:[{t:"Akhaura junction",x:48,z:-24,d:"A railway junction with lines to Brahmanbaria, Comilla and Sylhet."},{t:"Gangasagar",x:66,z:48,d:"A fortified station about 4 km south of Akhaura, the key to its capture."},{t:"Titas river and bridge",x:-8,z:-14,d:"The railway bridge over the Titas, the way west to Brahmanbaria."},{t:"Daruin",x:20,z:80,d:"Where Sepoy Mostafa Kamal fell on 18 April 1971."},{t:"Agartala (India)",x:150,z:-14,d:"The capital of Tripura, within shelling distance of Akhaura."},{t:"Brahmanbaria",x:-146,z:-36,d:"The district town west of Akhaura, taken without resistance after Akhaura fell."},{t:"Rajapur",x:30,z:-96,d:"Taken by S Force as it advanced on Akhaura from the north."},{t:"Kodda",x:-34,z:30,d:"Where 4 Guards blocked the Titas west of Akhaura."}],
+ groups:[
+  {name:"S Force (2nd and 11th East Bengal)",col:"mb",mod:1,n:14,c:7,sp:1.7,fl:2,i:"The Mukti Bahini brigade of Major K M Shafiullah. Stands show positions, not exact numbers.",s:[{x:60,z:-150,o:0},{x:40,z:-112,a:180,l:"S Force (Shafiullah)"},{x:30,z:-82,a:180,f:1,l:"S Force takes Rajapur"},{x:30,z:-62,a:180,f:1,l:""},{x:30,z:-44,a:180,f:1,l:"Pressing on Akhaura"},{x:36,z:-22,a:180,f:1,l:""},{x:-60,z:-14,a:90,l:"On to Brahmanbaria"}]},
+  {name:"4th East Bengal at Daruin",col:"mb",mod:1,n:6,c:3,sp:1.7,fl:1,i:"Bengali soldiers holding Daruin in April 1971.",s:[{x:20,z:76,a:90,l:"4th East Bengal at Daruin"},{x:20,z:76,o:0},{x:20,z:76,o:0},{x:20,z:76,o:0},{x:20,z:76,o:0},{x:20,z:76,o:0},{x:20,z:76,o:0}]},
+  {name:"14 Guards (73 Mountain Brigade)",col:"in",mod:1,n:10,c:5,sp:1.7,fl:2,i:"The Indian battalion that attacked Gangasagar.",s:[{x:150,z:70,o:0},{x:150,z:70,o:0},{x:150,z:70,o:0},{x:72,z:58,a:90,f:1,l:"14 Guards at Gangasagar"},{x:58,z:40,a:0,l:""},{x:52,z:20,a:0,f:1,l:""},{x:-60,z:20,a:90,l:""}]},
+  {name:"10 Bihar and 18 Rajput (311 Brigade)",col:"in",mod:1,n:14,c:7,sp:1.7,fl:2,i:"The Indian battalions that captured Akhaura and the Titas bridge.",s:[{x:150,z:0,o:0},{x:150,z:0,o:0},{x:150,z:0,o:0},{x:150,z:0,o:0},{x:92,z:2,a:90,l:"10 Bihar and 18 Rajput"},{x:46,z:0,a:90,f:1,lo:1.2,l:"Akhaura captured, 5 December"},{x:-40,z:-4,a:90,l:""}]},
+  {name:"4 Guards",col:"in",mod:1,n:8,c:4,sp:1.7,fl:1,i:"Set up a block across the Titas at Kodda, west of Akhaura.",s:[{x:60,z:120,o:0},{x:60,z:120,o:0},{x:60,z:120,o:0},{x:60,z:120,o:0},{x:-34,z:24,a:-90,l:"4 Guards block the Titas at Kodda"},{x:-34,z:22,a:-90,f:1,l:""},{x:-70,z:10,a:90,l:""}]},
+  {name:"Pakistani garrison",col:"pk",mod:1,n:16,c:8,sp:1.7,fl:2,i:"Troops of the Pakistani 27 Infantry Brigade defending Akhaura.",s:[{x:40,z:70,a:-90,lo:1.2,f:1,l:"Pakistani troops attack Daruin"},{x:40,z:-4,lo:1.5,l:"27 Infantry Brigade troops (Pakistan)"},{x:40,z:-4,lo:1.5,f:1,l:""},{x:44,z:2,lo:1.5,f:1,l:""},{x:40,z:-4,lo:1.5,f:1,l:"Akhaura surrounded"},{x:-70,z:-10,lo:1.6,n:6,l:"A few escape to Brahmanbaria"},{x:-120,z:-10,o:0}]},
+  {name:"Gangasagar defenders",col:"pk",mod:1,n:6,c:3,sp:1.7,fl:1,i:"The fortified Pakistani position at Gangasagar.",s:[{x:64,z:62,o:0},{x:64,z:62,lo:1.3,l:"Gangasagar defences"},{x:64,z:62,lo:1.3,l:""},{x:64,z:62,lo:1.3,f:1,l:""},{x:70,z:80,o:0},{x:70,z:80,o:0},{x:70,z:80,o:0}]}
+ ],
+ ph:[
+  {t:"Daruin",tod:"day",d:"18 April 1971",k:["Mostafa Kamal is one of seven Bir Sreshtho, Bangladesh’s highest award for bravery.","He was buried at Daruin, near where he fell."],
+   n:"In April 1971 Bengali soldiers of the 4th East Bengal Regiment held positions at Daruin, near Akhaura. When Pakistani troops attacked, Sepoy Mostafa Kamal stayed behind with his light machine gun to cover his comrades’ withdrawal and was killed. He was awarded the Bir Sreshtho.",
+   w:"One soldier’s sacrifice let his whole company escape.",ar:[{p:[[60,64],[44,68],[30,72]],c:"pk"}],smoke:[[22,74]],cam:{p:[90,46,120],t:[30,0,70]},
+   br:{adv:"Pakistan: numbers",key:"Daruin",risk:"Being overrun"},tz:[{t:"circle",x:20,z:76,r:8,c:"mb",l:"Mostafa Kamal’s position"}]},
+  {t:"A fortified junction",tod:"day",d:"October – November 1971",k:["S Force was formed on 1 October 1971 under Major K M Shafiullah.","Akhaura lay within shelling distance of Agartala, the capital of Tripura."],
+   n:"Akhaura was a railway junction on the border, opposite Agartala in Tripura, with lines to Brahmanbaria, Comilla and Sylhet. Troops of the Pakistani 27 Infantry Brigade fortified it and nearby Gangasagar with bunkers and trenches. Major K M Shafiullah’s S Force, the 2nd and 11th East Bengal Regiments, operated in the area.",
+   w:"Akhaura guarded the railway and road from the border towards Dhaka.",cam:{p:[150,100,150],t:[20,0,10]},
+   br:{adv:"Pakistan: prepared defences",key:"Akhaura junction and Gangasagar",risk:"Being cut off at the Titas"},tz:[{t:"circle",x:44,z:-4,r:28,c:"pk",l:"Akhaura defences"},{t:"circle",x:66,z:60,r:12,c:"pk",l:"Gangasagar"},{t:"line",pts:[[110,-180],[112,0],[110,180]],c:"x",dash:1,l:"Border with India"}]},
+  {t:"Operation Nut Crack",tod:"night",d:"30 November – 2 December 1971",k:["Shafiullah’s own account dates the battle from 1 to 5 December.","Long firefights left the Mukti Bahini short of ammunition."],
+   n:"The battle for Akhaura, codenamed Operation Nut Crack, began on 30 November. S Force attacked from the north, took Rajapur and closed on Akhaura, while troops of the Indian 57th Mountain Division prepared to strike from the east and south.",
+   w:"Pressure from the north fixed the defenders in place.",ar:[{p:[[40,-140],[34,-110],[30,-86]],c:"mb"}],smoke:[[30,-84],[40,-30]],cam:{p:[110,70,-110],t:[34,0,-50]},
+   br:{adv:"Joint forces",key:"Rajapur",risk:"Running short of ammunition"},tz:[{t:"line",pts:[[40,-140],[30,-86]],c:"mb",l:"S Force advances"},{t:"circle",x:30,z:-84,r:10,c:"mb",l:"Rajapur taken"}]},
+  {t:"Gangasagar",tod:"night",d:"3–4 December 1971",k:["Gangasagar was the key to the capture of Akhaura.","Albert Ekka’s was the only Param Vir Chakra awarded on the eastern front in 1971."],
+   n:"The 14th Guards of the Indian 73 Mountain Brigade attacked the fortified station of Gangasagar, about 4 km south of Akhaura. Lance Naik Albert Ekka destroyed enemy machine-gun posts in the face of heavy fire and was killed; he was awarded India’s highest gallantry award, the Param Vir Chakra.",
+   w:"Taking Gangasagar opened Akhaura from the south.",ar:[{p:[[140,70],[100,64],[76,60]],c:"in"}],smoke:[[66,58],[60,66]],flash:[[60,48],[72,64]],impact:[[80,60],[76,52]],cam:{p:[130,46,110],t:[66,0,58]},
+   br:{adv:"Joint forces, at a cost",key:"Gangasagar station",risk:"Machine guns covering open ground"},tz:[{t:"circle",x:66,z:60,r:10,c:"in",l:"Gangasagar attacked"}]},
+  {t:"Closing the ring",tod:"day",d:"4 December 1971",k:["The Titas and its railway bridge were the defenders’ only route west.","Open war between India and Pakistan had begun on 3 December."],
+   n:"While S Force pressed from the north, the 4th Guards set up a block across the Titas river at Kodda, west of Akhaura, cutting the way out towards Brahmanbaria. The 10th Bihar and 18th Rajput moved in from the east.",
+   w:"Surrounded on three sides, Akhaura could not be held for long.",ar:[{p:[[60,110],[-10,60],[-34,26]],c:"in"},{p:[[140,2],[110,2],[90,2]],c:"in"},{p:[[30,-60],[32,-40]],c:"mb"}],smoke:[[40,-4]],cam:{p:[40,140,150],t:[20,0,0]},
+   br:{adv:"Joint forces",key:"The Titas crossing",risk:"The garrison escaping west"},tz:[{t:"ring",x:40,z:-4,r:36,c:"mb",dash:1,l:"Akhaura surrounded"},{t:"circle",x:-34,z:24,r:8,c:"in",l:"Block at Kodda"}]},
+  {t:"Akhaura falls",tod:"dawn",d:"5 December 1971",k:["Subadar Ashraf Ali Khan, Lieutenant Badiuzzaman and several sepoys of the Mukti Bahini were killed in the battle.","Akhaura was the 57th Mountain Division’s first objective of the war."],
+   n:"After hard fighting, the 10th Bihar and 18th Rajput captured Akhaura and the railway bridge over the Titas on the morning of 5 December, with the Mukti Bahini closing in from the north. A few Pakistani soldiers escaped to Brahmanbaria.",
+   w:"The eastern gateway towards Dhaka was open.",ar:[{p:[[90,2],[60,0],[44,-2]],c:"in"},{p:[[30,-40],[36,-20]],c:"mb"},{p:[[0,-6],[-40,-8],[-70,-10]],c:"pk"}],smoke:[[44,-2]],mist:1,cam:{p:[100,50,60],t:[30,0,-6]},
+   br:{adv:"Victory",key:"The Titas bridge",risk:"—"},tz:[{t:"circle",x:-6,z:-4,r:8,c:"in",l:"Titas bridge captured"},{t:"circle",x:44,z:-4,r:14,c:"mb",l:"Akhaura freed"}]},
+  {t:"Towards the Meghna",tod:"day",d:"6–12 December 1971",k:["The Meghna Heli Bridge operation ran from 9 to 12 December.","Akhaura opened the eastern road to Dhaka."],
+   n:"From Akhaura the joint forces turned west. Brahmanbaria was taken without resistance, then Ashuganj on the Meghna, and from 9 December Indian helicopters ferried troops across the Meghna towards Dhaka.",
+   w:"Ten days after Akhaura, the Pakistani army surrendered in Dhaka.",ar:[{p:[[-40,-6],[-100,-10],[-170,-14]],c:"mb"}],cam:{p:[-40,110,120],t:[-100,0,-10]},
+   br:{adv:"Victory",key:"—",risk:"—"},tz:[{t:"line",pts:[[-40,-6],[-170,-14]],c:"mb",l:"On to Brahmanbaria and the Meghna"}]}
+ ],
+ bg:["After 25 March 1971, the 4th East Bengal Regiment revolted and fought delaying actions in the Brahmanbaria area before crossing to India.","Akhaura, opposite Agartala in Tripura, lay on the main railway from Chattogram and Sylhet towards Dhaka.","In late 1971 the Mukti Bahini’s regular brigades, including S Force, stepped up attacks along the eastern border."],
+ st:[["Main units","S Force (2 and 11 East Bengal); Indian 57th Mountain Division","Troops of 27 Infantry Brigade"],["Key awards","Bir Sreshtho (Mostafa Kamal, April); Param Vir Chakra (Albert Ekka)","—"],["Duration","About a week","—"]],
+ pp:[{n:"Sepoy Mostafa Kamal",r:"4th East Bengal; killed at Daruin on 18 April 1971; Bir Sreshtho."},{n:"Major K M Shafiullah",r:"Commander of S Force; later the first chief of the Bangladesh Army."},{n:"Major General B. F. Gonsalves",r:"Commander of the Indian 57th Mountain Division."},{n:"Lance Naik Albert Ekka",r:"14 Guards; killed at Gangasagar; Param Vir Chakra."},{n:"Pakistani 27 Infantry Brigade",r:"Defended Akhaura and Brahmanbaria.",e:1}],
+ qh:"Remembered",
+ q:[{r:"Bir Sreshtho Mostafa Kamal",t:"His grave and a memorial at Daruin in Akhaura are visited every year, and many places in Bangladesh bear his name."},{r:"Albert Ekka",t:"India honours him with memorials, and a park in Agartala and a stamp issued in 2000 bear his name."}],
+ af:["Brahmanbaria and Ashuganj fell soon after, and Indian forces crossed the Meghna by helicopter.","The joint forces reached the outskirts of Dhaka by mid-December.","The Pakistani army in the east surrendered in Dhaka on 16 December 1971."],
+ dk:["Akhaura is still an important rail junction and a border crossing to Agartala.","The scene simplifies the stations, villages and river around Akhaura."],
+ tx:[{h:"Fortified junction",p:"Defence",t:"Bunkers around the station and at Gangasagar covered the approaches."},{h:"Fixing and outflanking",p:"Manoeuvre",t:"S Force held the defenders from the north while Indian brigades struck from the east and south."},{h:"Cutting the escape route",p:"Encirclement",t:"The block at Kodda on the Titas trapped the garrison."},{h:"Joint operations",p:"Command",t:"Mukti Bahini and Indian units fought as one plan, each using its strengths."}]},
+{id:"belonia",era:"liberation",name:"Belonia Bulge",tt:"Battle of the Belonia Bulge",year:"1971",date:"Liberation War · June and 5–10 November 1971",place:"The Belonia bulge, Feni, bordered by Tripura on three sides",
+ f:{ml:"Mukti Bahini & India",mc:COL.mb,m:2000,mt:"10 East Bengal + allies",e:null,en:"Pakistan Army",ec:COL.pk,eu:"Garrison of the bulge"},
+ lg:[["Mukti Bahini & Indian Army","mb"],["Pakistan Army","pk"]],
+ sum:"A finger of land surrounded by India on three sides. Driven out in June, the Mukti Bahini returned in November, encircled the Pakistani garrison and forced the first surrender of Pakistani troops directly to the Mukti Bahini.",
+ cmd:"Mukti Bahini: Major Zafar Imam (10th East Bengal Regiment), Sector 2 under Khaled Mosharraf. India: 83 Mountain Brigade of the 23rd Mountain Division.",
+ out:"Victory for the Mukti Bahini. The Pakistani troops in the bulge surrendered on the night of 10 November.",
+ cam:{p:[150,120,150],t:[0,0,-20]},gr:["#86a052","#55663a","#78924c"],seed:87,
+ bumps:[[-130,-80,16,40],[-140,50,14,40],[-110,-150,12,30],[130,-70,16,40],[140,60,14,40],[100,-160,12,30],[0,-178,12,34]],
+ water:[{pts:[[10,-200],[6,-120],[-6,-60],[4,0],[-8,60],[0,120],[10,200]],w:4,d:2.2,lvl:-1.2}],
+ roads:[{pts:[[0,-150],[-4,-80],[-2,20],[-6,100],[0,180]],w:2.2}],
+ props:[{k:"rails",pts:[[16,190],[16,120],[20,40],[18,-40],[14,-120],[10,-150]]},{k:"station",x:28,z:-80},{k:"station",x:30,z:24},
+  {k:"borderline",pts:[[-180,130],[-62,120],[-56,40],[-60,-60],[-50,-138],[0,-150],[50,-138],[60,-60],[56,40],[62,120],[180,130]]},
+  {k:"bop",x:0,z:-132,s:14,seed:11},{k:"bunkers",pts:[[-10,-84],[10,-72],[-14,-60],[6,-40],[-8,-20],[12,-10]]},{k:"trenchline",pts:[[-20,-96],[20,-96],[22,-30],[-22,-30],[-20,-96]],seed:12},
+  {k:"bvillage",x:-6,z:-80,n:12,r:15,seed:61},{k:"bvillage",x:-10,z:24,n:10,r:13,seed:62},{k:"bvillage",x:-32,z:-40,n:7,r:11,seed:63},{k:"bvillage",x:34,z:-20,n:7,r:11,seed:64},{k:"bvillage",x:-28,z:80,n:7,r:11,seed:65},{k:"bvillage",x:40,z:140,n:9,r:13,seed:66},
+  {k:"sblocks",x:0,z:168,w:40,d:18,bs:7,seed:89,fl:2},{k:"bvillage",x:10,z:-166,n:10,r:13,seed:67},{k:"bvillage",x:-100,z:0,n:8,r:12,seed:68},{k:"bvillage",x:100,z:10,n:8,r:12,seed:69},
+  {k:"rubble",x:0,z:-60,w:50,d:100,n:80,seed:70,from:1},{k:"fires",pts:[[-30,-40],[30,-20]],from:1,to:1},{k:"fires",pts:[[0,-132],[-6,-80]],from:3,to:4},{k:"fires",pts:[[-10,46]],from:4,to:4,big:1},
+  {k:"wheat",x:0,z:-10,w:96,d:280,seed:71,tw:7,td:5,cols:["#6f9a4a","#5f8a44","#7aa858","#9aa84e","#b8a85e","#8aa058"]},{k:"wheat",x:0,z:160,w:360,d:40,seed:72,tw:8,td:6,cols:["#6f9a4a","#7aa858","#9aa84e","#b8a85e"]},
+  {k:"trees",kind:"tree",x:-130,z:-60,n:110,r:50,r0:0},{k:"trees",kind:"tree",x:-130,z:70,n:90,r:44,r0:0},{k:"trees",kind:"tree",x:130,z:-60,n:110,r:50,r0:0},{k:"trees",kind:"tree",x:130,z:70,n:90,r:44,r0:0},{k:"trees",kind:"tree",x:0,z:-172,n:50,r:30,r0:0},{k:"grass",n:900}],
+ places:[{t:"Belonia (India)",x:10,z:-176,d:"The Indian town in Tripura at the tip of the bulge."},{t:"Belonia BOP",x:0,z:-142,d:"The border outpost taken by 2 Rajput with Mukti Bahini fighters."},{t:"Parshuram",x:-6,z:-94,d:"Taken by 3 Dogra on 8 November."},{t:"Fulgazi",x:-10,z:10,d:"A village in the middle of the bulge."},{t:"Muhuri river",x:-10,z:60,d:"The river running down the bulge."},{t:"Tripura (India)",x:-130,z:-10,d:"Indian hills on three sides of the bulge."},{t:"Feni",x:0,z:156,d:"Freed on 6 December 1971."}],
+ groups:[
+  {name:"Sector 2 fighters (June)",col:"mb",mod:1,n:10,c:5,sp:1.7,fl:2,i:"Freedom fighters under Captain Zafar Imam in the first battle. Stands show positions, not exact numbers.",s:[{x:-80,z:-30,o:0},{x:-24,z:-34,a:180,lo:1.4,f:1,l:"Sector 2 fighters dig in (Zafar Imam)"},{x:-90,z:-30,o:0},{x:-90,z:-30,o:0},{x:-90,z:-30,o:0},{x:-90,z:-30,o:0},{x:-90,z:-30,o:0}]},
+  {name:"10th East Bengal Regiment",col:"mb",mod:1,n:12,c:12,sp:1.7,fl:2,i:"The regular Bengali battalion of Major Zafar Imam, which carried out the encirclement.",s:[{x:-110,z:46,o:0},{x:-110,z:46,o:0},{x:-40,z:44,a:-90,l:"10th East Bengal crosses in the rain"},{x:-4,z:48,a:0,lo:1.4,l:"Blocking positions across the bulge"},{x:-4,z:48,a:0,lo:1.4,f:1,l:"Holding under air attack"},{x:0,z:30,a:0,lo:1.2,l:"Surrender to the Mukti Bahini"},{x:0,z:130,a:180,l:"On to Feni"}]},
+  {name:"Mukti Bahini blocking companies",col:"mb",mod:1,n:6,c:6,sp:1.7,fl:1,i:"Companies cutting the routes from the east side of the bulge.",s:[{x:90,z:-10,o:0},{x:90,z:-10,o:0},{x:50,z:-10,a:90,l:""},{x:30,z:-6,a:90,lo:1.3,l:""},{x:30,z:-6,a:90,lo:1.3,f:1,l:""},{x:24,z:-6,a:90,l:""},{x:24,z:-6,o:0}]},
+  {name:"Indian 83 Mountain Brigade",col:"in",mod:1,n:12,c:6,sp:1.7,fl:2,i:"Units of the Indian 23rd Mountain Division attacking from the north.",s:[{x:0,z:-176,o:0},{x:0,z:-176,o:0},{x:0,z:-176,o:0},{x:4,z:-118,a:180,f:1,l:"2 Rajput take Belonia BOP"},{x:6,z:-86,a:180,f:1,l:"3 Dogra take Parshuram"},{x:6,z:-60,a:180,l:""},{x:10,z:120,a:180,l:"Joint advance on Feni"}]},
+  {name:"Pakistani garrison",col:"pk",mod:1,n:14,c:7,sp:1.7,fl:2,i:"The Pakistani troops holding the bulge.",s:[{x:0,z:-64,lo:1.6,l:"Pakistani troops in the bulge"},{x:-10,z:-40,a:90,f:1,lo:1.3,l:"Counter-attack drives the fighters out"},{x:0,z:-56,lo:1.6,l:""},{x:0,z:-44,lo:1.5,l:"Surrounded at daylight"},{x:0,z:-16,a:180,lo:1.4,f:1,l:"Trying to break out"},{x:0,z:6,c:7,lo:1.2,n:12,l:"Surrender, 10 November"},{x:0,z:6,o:0}]},
+  {name:"Pakistani Sabre jets",col:"pk",air:1,n:4,c:2,sp:7,fl:0,i:"F-86 Sabres sent to break the encirclement.",s:[{x:-10,z:46,o:0},{x:-10,z:46,o:0},{x:-10,z:46,o:0},{x:-10,z:46,o:0},{x:-10,z:40,a:0,l:"Sabre jets strafe the Mukti Bahini"},{x:-10,z:40,o:0},{x:-10,z:40,o:0}]}
+ ],
+ ph:[
+  {t:"A finger of land",tod:"day",d:"1971",k:["Sector 2 of the Mukti Bahini, under Khaled Mosharraf, covered this area.","The bulge was a natural route for fighters crossing from Tripura."],
+   n:"The Belonia bulge, in Feni district, pushes north into Indian territory like a finger, with India on three sides. Holding it protected communications around Feni on the corridor between Dhaka and Chattogram. A river and a branch railway run down its length.",
+   w:"Its shape made it easy to infiltrate and hard to defend.",cam:{p:[150,120,150],t:[0,0,-20]},
+   br:{adv:"Pakistan holds the bulge",key:"The roads to Feni",risk:"Being surrounded from three sides"},tz:[{t:"line",pts:[[-62,120],[-56,40],[-60,-60],[-50,-138],[0,-150],[50,-138],[60,-60],[56,40],[62,120]],c:"x",dash:1,l:"Border with India on three sides"}]},
+  {t:"The first battle",tod:"storm",fx:"rain",d:"June 1971",k:["It showed that the Mukti Bahini could take and hold ground, not just raid.","Resupply from across the border was uncertain throughout."],
+   n:"In June, fighters of Sector 2 under Captain Zafar Imam slipped into the bulge and dug trenches and bunkers around villages such as Darbarpur, Jammura and Boshikpur, with help from the villagers. Short of ammunition and heavy weapons, and facing artillery and air power, they were eventually forced out by a strong Pakistani counter-attack.",
+   w:"Even in defeat, the fighters proved they could fight set-piece battles.",ar:[{p:[[-90,-30],[-50,-32],[-26,-34]],c:"mb"},{p:[[0,-60],[-14,-44]],c:"pk"}],smoke:[[-30,-40],[30,-20]],cam:{p:[-100,60,40],t:[-14,0,-40]},
+   br:{adv:"Pakistan: firepower",key:"The villages of the bulge",risk:"Running out of ammunition"},tz:[{t:"circle",x:-24,z:-36,r:14,c:"mb",l:"Fighters dig in"},{t:"line",pts:[[0,-60],[-14,-44]],c:"pk",l:"Counter-attack"}]},
+  {t:"Night of rain",tod:"night",fx:"rain",d:"Night of 5 November 1971",k:["Some accounts date the infiltration to the night of 2 November.","The companies dug in during the night so that they were hidden by daylight."],
+   n:"On the night of 5 November, after rain, the 10th East Bengal Regiment under Major Zafar Imam crossed into the bulge from India. Its companies moved silently into positions across the routes by which the Pakistani garrison could withdraw or be reinforced.",
+   w:"Darkness and surprise let a smaller force cut off a larger one.",ar:[{p:[[-110,46],[-70,44],[-40,44]],c:"mb"},{p:[[90,-10],[60,-10],[46,-10]],c:"mb"}],cam:{p:[-60,90,140],t:[0,0,20]},
+   br:{adv:"Mukti Bahini: surprise",key:"The routes out of the bulge",risk:"Being found before dawn"},tz:[{t:"band",pts:[[-50,48],[50,48]],w:8,c:"mb",l:"Blocking line"}]},
+  {t:"Surrounded",tod:"dawn",mist:1,d:"6–8 November 1971",k:["Indian divisional artillery supported the attack.","The garrison’s road and rail links to Feni were cut."],
+   n:"At daylight on 6 November the Pakistani troops found themselves surrounded. The Indian 83 Mountain Brigade attacked from the north: the 2nd Rajput captured the Belonia border outpost with Mukti Bahini fighters, and the 3rd Dogra took Parshuram.",
+   w:"Attacked from the north and blocked in the south, the garrison was trapped.",ar:[{p:[[0,-170],[2,-146],[4,-124]],c:"in"},{p:[[4,-120],[6,-100],[6,-90]],c:"in"}],smoke:[[0,-132],[-6,-80]],cam:{p:[100,80,-60],t:[0,0,-80]},
+   br:{adv:"Joint forces",key:"Belonia BOP and Parshuram",risk:"The garrison breaking out south"},tz:[{t:"circle",x:0,z:-132,r:10,c:"in",l:"Belonia BOP taken"},{t:"circle",x:-6,z:-82,r:12,c:"in",l:"Parshuram taken"},{t:"ring",x:0,z:-30,r:52,c:"mb",dash:1,l:"Garrison encircled"}]},
+  {t:"Sabres overhead",tod:"day",d:"9 November 1971",k:["Accounts differ on the dates of the air strikes, from 4 to 9 November.","Air power could not lift the siege."],
+   n:"Pakistani F-86 Sabre jets strafed the encircling positions to try to break the siege. The Mukti Bahini held, and by several accounts machine-gun fire brought down one of the jets.",
+   w:"The encirclement held even against attack from the air.",ar:[{p:[[0,-30],[0,-6]],c:"pk"}],smoke:[[-10,46]],cam:{p:[60,50,110],t:[-4,0,30]},
+   br:{adv:"Mukti Bahini holds",key:"The blocking line",risk:"Air attack"},tz:[{t:"band",pts:[[-50,48],[50,48]],w:8,c:"mb",l:"Blocking line holds"},{t:"line",pts:[[0,-30],[0,-6]],c:"pk",l:"Break-out attempt"}]},
+  {t:"Surrender",tod:"night",d:"Night of 10 November 1971",k:["The battle was fought across Parshuram, Fulgazi and Chhagalnaiya from 5 to 10 November.","It greatly raised the confidence of the freedom fighters weeks before open war."],
+   n:"With no way out, the Pakistani troops in the bulge surrendered on the night of 10 November. By several accounts it was the first time Pakistani troops had surrendered directly to the Mukti Bahini.",
+   w:"Regular Bengali battalions had planned and carried out a full encirclement.",ar:[],cam:{p:[60,40,70],t:[0,0,14]},
+   br:{adv:"Victory",key:"—",risk:"—"},tz:[{t:"circle",x:0,z:14,r:12,c:"mb",l:"First surrender to the Mukti Bahini"}]},
+  {t:"Springboard",tod:"day",d:"December 1971",k:["Feni still celebrates 6 December as its liberation day.","On 16 December the Pakistani army surrendered in Dhaka."],
+   n:"The bulge became a springboard for the joint advance in December. Feni was freed on 6 December, and the joint forces pushed on towards Chattogram.",
+   w:"From the bulge, the road to Feni and Chattogram lay open.",ar:[{p:[[4,60],[4,110],[2,160]],c:"mb"}],cam:{p:[90,100,200],t:[0,0,110]},
+   br:{adv:"Victory",key:"—",risk:"—"},tz:[{t:"line",pts:[[4,60],[2,160]],c:"mb",l:"Advance on Feni"}]}
+ ],
+ bg:["Feni lay on the main road and railway between Dhaka and Chattogram, the country’s chief port.","Sector 2, commanded by Khaled Mosharraf, covered the Comilla and Noakhali regions, including Feni.","The 10th East Bengal Regiment was raised during the war and became part of K Force."],
+ st:[["First battle (June)","Sector 2 fighters","Pakistani forces with artillery and air support"],["Second battle (November)","10 East Bengal + Indian 83 Brigade","Garrison of the bulge"],["Result","Garrison surrendered, 10 November","—"]],
+ pp:[{n:"Major Zafar Imam",r:"Commander of the 10th East Bengal Regiment; led both battles."},{n:"Khaled Mosharraf",r:"Commander of Sector 2 and K Force."},{n:"Indian 83 Mountain Brigade",r:"Captured Belonia BOP and Parshuram from the north."},{n:"Pakistani garrison",r:"Surrendered on the night of 10 November.",e:1}],
+ qh:"Remembered",
+ q:[{r:"A source of pride",t:"Freedom fighters still recall the November battle with particular pride, as the first time Pakistani troops surrendered directly to them."},{r:"Feni Liberation Day",t:"Feni marks 6 December each year, the day the town was freed."}],
+ af:["The bulge became the starting point for the advance on Feni and Chattogram.","Feni was freed on 6 December 1971.","The battle showed that the regular battalions of the Mukti Bahini could plan and carry out a full encirclement."],
+ dk:["On the map the bulge looks like a finger of land pointing into Tripura.","The scene simplifies the villages, river and railway of the bulge."],
+ tx:[{h:"Infiltration",p:"Surprise",t:"Crossing at night in the rain let the battalion reach its positions unseen."},{h:"Encirclement",p:"Manoeuvre",t:"Blocking every route out left the garrison with no escape."},{h:"Holding the ring",p:"Defence",t:"Dug-in companies held against break-out attempts and air attack."},{h:"Joint pressure",p:"Command",t:"Indian attacks from the north and Mukti Bahini blocks in the south squeezed the garrison."}]}
 
 ];
 
@@ -1333,7 +1615,7 @@ const TD={
   {br:{adv:"Muslims regain the initiative",key:"What the enemy believes",risk:"Being caught while reorganising"},tz:[{t:"circle",x:-16,z:46,r:10,c:"k",l:"Dust suggests reinforcements"},{t:"line",pts:[[28,24],[0,36],[-26,30]],c:"m",l:"Wings swapped overnight"}]},
   {br:{adv:"Muslims escape intact",key:"Order during the retreat",risk:"Pursuit in open country"},tz:[{t:"band",pts:[[0,32],[0,112]],w:30,c:"m",l:"Fighting-withdrawal corridor"},{t:"line",pts:[[-50,-2],[70,-2]],c:"b",dash:1,l:"Byzantines halt here"}]}]}
 };
-B.forEach(b=>{const t=TD[b.id];b.tx=t.tx;b.ph.forEach((p,i)=>Object.assign(p,t.ph[i]))});
+B.forEach(b=>{const t=TD[b.id]||{ph:[]};b.tx=t.tx||b.tx;b.ph.forEach((p,i)=>Object.assign(p,t.ph[i]))});
 const INS={
  badr:[
   {at:0,ph:{t:"The caravan turns away",tod:"day",n:"In Ramadan 2 AH the Prophet (ﷺ) set out from Medina with about 313 men to intercept a large Meccan caravan coming back from Syria under Abu Sufyan. Abu Sufyan learned of it, sent to Mecca for help and turned the caravan west onto the coast road. Mecca sent an army of about 1,000 anyway.",
@@ -1498,7 +1780,7 @@ const TL=[
 /* ====================== UI ====================== */
 const bar=(lab,v,c,txt,mx)=>`<div class="br"><span>${lab}</span><div class="tr"><i class="${v==null?"unk":""}" style="width:${v==null?100:Math.max(3,Math.min(100,v/mx*100))}%;background:${c}"></i></div><b>${txt}</b></div>`;
 const bars=f=>{const mx=f.e==null?f.m*3:Math.max(f.m,f.e);return bar(f.ml||"Muslims",f.m,f.mc||COL.m,f.mt||"~"+f.m.toLocaleString("en"),mx)+bar(f.en,f.e,f.ec,f.et||(f.e==null?f.eu:"~"+f.e.toLocaleString("en")),mx)};
-$("tabs").innerHTML=B.map((b,i)=>(b.era&&b.era!==B[i-1].era?`<span class="tsep">${b.era==="modern"?"Modern":"Later"}</span>`:"")+`<button role="tab" id="tab${i}" aria-selected="false" data-go="${b.id}">${b.name}<small>${b.year.replace(" CE","")}</small></button>`).join("");
+$("tabs").innerHTML=B.map((b,i)=>(b.era&&b.era!==B[i-1].era?`<span class="tsep">${b.era==="modern"?"Modern":b.era==="liberation"?"1971":"Later"}</span>`:"")+`<button role="tab" id="tab${i}" aria-selected="false" data-go="${b.id}">${b.name}<small>${b.year.replace(" CE","")}</small></button>`).join("");
 $("tl").innerHTML=TL.map(e=>e.b!=null?`<li class="b"><span class="y">${e.y}</span><span class="d"></span><div><button data-go="${B[e.b].id}">${e.b===5?"Expedition":"Battle"} of ${B[e.b].name.replace(/^The /,"the ")}</button><p>${e.d}</p></div></li>`:`<li><span class="y">${e.y}</span><span class="d"></span><div><strong>${e.t}</strong><p>${e.d}</p></div></li>`).join("");
 
 let cur=0,ph=0,tr=1,hold=0,playing=false,showLabels=true,autoCam=true,fxOn=!RM;
@@ -1507,7 +1789,7 @@ let loadBattle=()=>{},setPhase=()=>{};
 function renderMeta(b){
   $("meta").innerHTML=bars(b.f);
   $("dots").innerHTML=b.ph.map((p,i)=>`<li><button data-i="${i}"><span>${i+1}</span>${p.t}</button></li>`).join("");
-  $("cT").textContent=b.tt||(b.id==="tabuk"?"Expedition of ":"Battle of ")+b.name.replace(/^The /,"the ");$("cAr").textContent=AR[b.id];$("cD").textContent=b.date+" · "+b.place;$("cO").textContent=OUT[b.id][0];
+  $("cT").textContent=b.tt||(b.id==="tabuk"?"Expedition of ":"Battle of ")+b.name.replace(/^The /,"the ");$("cAr").textContent=AR[b.id];$("cAr").lang=b.era==="liberation"?"bn":"ar";$("cAr").dir=b.era==="liberation"?"ltr":"rtl";$("cD").textContent=b.date+" · "+b.place;$("cO").textContent=OUT[b.id][0];
   const pv=B[cur-1],nx=B[cur+1];$("cnav").innerHTML=(pv?`<button data-go="${pv.id}"><small>← Previous campaign</small><b>${pv.name}</b></button>`:`<button data-go="home"><small>← Back to</small><b>All campaigns</b></button>`)+(nx?`<button class="nx" data-go="${nx.id}"><small>Next campaign →</small><b>${nx.name}</b></button>`:`<button class="nx" data-go="timeline"><small>Next →</small><b>Timeline &amp; map</b></button>`);
   B.forEach((x,i)=>$("tab"+i).setAttribute("aria-selected",i===cur?"true":"false"));
   $("fT").textContent=b.tt?"The "+b.tt:(b.id==="tabuk"?"The Expedition of ":"The Battle of ")+b.name.replace(/^The /,"the ")+(b.id==="khandaq"?" (al-Khandaq)":"");
@@ -1534,10 +1816,10 @@ function renderPhase(){
   [...$("dots").querySelectorAll("button")].forEach((d,i)=>{d.classList.toggle("done",i<ph);if(i===ph)d.setAttribute("aria-current","step");else d.removeAttribute("aria-current")});$("dockS").textContent=`Step ${ph+1} / ${b.ph.length}`;
 }
 function updPlay(){$("play").textContent=playing?"❚❚":"▶";$("play").setAttribute("aria-label",playing?"Pause":"Play")}
-const AR={badr:"غزوة بدر",uhud:"غزوة أحد",khandaq:"غزوة الخندق",khaybar:"غزوة خيبر",mutah:"معركة مؤتة",tabuk:"غزوة تبوك",maritsa:"معركة ماريتسا",constantinople:"فتح القسطنطينية",stalingrad:"معركة ستالينغراد",kursk:"معركة كورسك"};
-const OUT={badr:["Victory","win"],uhud:["Setback","loss"],khandaq:["Siege repelled","win"],khaybar:["Victory","win"],mutah:["Fighting withdrawal",""],tabuk:["No battle",""],maritsa:["Ottoman victory","win"],constantinople:["Ottoman conquest","win"],stalingrad:["Soviet victory","win"],kursk:["Soviet victory","win"]};
+const AR={badr:"غزوة بدر",uhud:"غزوة أحد",khandaq:"غزوة الخندق",khaybar:"غزوة خيبر",mutah:"معركة مؤتة",tabuk:"غزوة تبوك",maritsa:"معركة ماريتسا",constantinople:"فتح القسطنطينية",stalingrad:"معركة ستالينغراد",kursk:"معركة كورسك",hilli:"হিলির যুদ্ধ",kamalpur:"কামালপুরের যুদ্ধ",akhaura:"আখাউড়ার যুদ্ধ",belonia:"বিলোনিয়ার যুদ্ধ"};
+const OUT={badr:["Victory","win"],uhud:["Setback","loss"],khandaq:["Siege repelled","win"],khaybar:["Victory","win"],mutah:["Fighting withdrawal",""],tabuk:["No battle",""],maritsa:["Ottoman victory","win"],constantinople:["Ottoman conquest","win"],stalingrad:["Soviet victory","win"],kursk:["Soviet victory","win"],hilli:["Joint victory","win"],kamalpur:["Joint victory","win"],akhaura:["Joint victory","win"],belonia:["Mukti Bahini victory","win"]};
 function thumb(id){
-  const P={badr:["#24425a","#e2b07a","#c99560"],uhud:["#3b4c7a","#ef9c66","#c98b5c"],khandaq:["#4f86cf","#e9d6b2","#cdb184"],khaybar:["#123f33","#c89a5e","#a88a5c"],mutah:["#5d8fd0","#ead8b0","#b9a06f"],tabuk:["#4f86cf","#f0c890","#d0a978"],maritsa:["#0b1630","#3a4a6a","#5f7048"],constantinople:["#6a7fa8","#e8c89a","#a89a70"],stalingrad:["#5a6678","#c9ced4","#e6e9ec"],kursk:["#6f8fb5","#e8dcb0","#b8a654"]}[id];
+  const P={badr:["#24425a","#e2b07a","#c99560"],uhud:["#3b4c7a","#ef9c66","#c98b5c"],khandaq:["#4f86cf","#e9d6b2","#cdb184"],khaybar:["#123f33","#c89a5e","#a88a5c"],mutah:["#5d8fd0","#ead8b0","#b9a06f"],tabuk:["#4f86cf","#f0c890","#d0a978"],maritsa:["#0b1630","#3a4a6a","#5f7048"],constantinople:["#6a7fa8","#e8c89a","#a89a70"],stalingrad:["#5a6678","#c9ced4","#e6e9ec"],kursk:["#6f8fb5","#e8dcb0","#b8a654"],hilli:["#7fa6c8","#efe2b8","#9aa84e"],kamalpur:["#5f7f9a","#d6dcc0","#6f9a4a"],akhaura:["#7fa6c8","#efe2b8","#9aa84e"],belonia:["#6a8aa8","#dfe2c4","#7aa858"]}[id];
   const palm=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0C2-20-1-40 2-58" stroke="#22301f" stroke-width="4" fill="none"/><g fill="#2f5a2a"><path d="M2-58c-16-4-28 3-35 13 12-6 23-8 35-10z"/><path d="M2-58c16-5 29 1 37 12-13-6-25-8-37-9z"/><path d="M2-58c-7-12-20-17-32-16 12 4 21 10 29 18z"/><path d="M2-58c6-13 18-19 31-19-11 5-19 12-27 21z"/></g></g>`;
   const fort=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="${c}"><rect x="-22" y="-26" width="44" height="26"/><rect x="-28" y="-36" width="12" height="36"/><rect x="16" y="-36" width="12" height="36"/><rect x="-6" y="-46" width="14" height="46"/></g>`;
   const rows=(x,y,c,n)=>Array.from({length:n},(_,i)=>`<rect x="${x+(i%8)*14}" y="${y+Math.floor(i/8)*10}" width="11" height="7" rx="1.5" fill="${c}"/>`).join("");
@@ -1548,14 +1830,15 @@ function thumb(id){
   if(id==="khaybar")f=`<ellipse cx="90" cy="132" rx="52" ry="17" fill="#6b5e4c"/><ellipse cx="262" cy="122" rx="58" ry="19" fill="#6b5e4c"/>${fort(90,126,1,"#4c4238")}${fort(262,116,1.15,"#4c4238")}${palm(28,192,.8)}${palm(172,198,.9)}${palm(334,192,.8)}${rows(132,160,"#0f6b4f",16)}`;
   if(id==="mutah")f=`<path d="M0 120 C80 100 160 112 240 98 C300 90 330 100 360 96 V200 H0Z" fill="#9c9161" opacity=".85"/>${rows(46,96,"#5d4fa3",40)}${rows(200,96,"#cf7d26",24)}${rows(120,160,"#0f6b4f",16)}<path d="M176 156V130" stroke="#3a2a20" stroke-width="2"/><path d="M176 130h14l-3 4 3 4h-14z" fill="#fff"/>`;
   if(id==="constantinople")f=`<rect x="0" y="150" width="360" height="50" fill="#3b6f86"/><path d="M196 118h40v-14h60v14h20v32h-120z" fill="#c9a27e"/><path d="M226 104a30 22 0 0 1 60 0z" fill="#7f8a86"/>${[0,1,2,3,4,5].map(i=>`<rect x="${120+i*14}" y="${96+i%2*4}" width="8" height="${30-i%2*4}" fill="#b3a68a"/>`).join("")}<rect x="112" y="112" width="96" height="18" fill="#c4b79c"/><rect x="112" y="118" width="96" height="3" fill="#9a5a40"/>${rows(10,130,"#0f6b4f",32)}${rows(40,108,"#cf7d26",16)}<circle cx="104" cy="104" r="9" fill="#cfc8bc" opacity=".8"/><circle cx="96" cy="96" r="6" fill="#cfc8bc" opacity=".6"/><path d="M300 166l26 0-6 8h-14z" fill="#4a3424"/><path d="M312 166v-18l10 12z" fill="#e8e0c8"/>`;
+  if(["hilli","kamalpur","akhaura","belonia"].includes(id)){const hills=id==="kamalpur"||id==="belonia",rail=id==="hilli"||id==="akhaura";f=`${hills?`<path d="M0 104 C50 60 100 70 140 90 C190 54 250 62 300 84 C330 70 350 76 360 80 V130 H0Z" fill="#4f6e3a"/>`:""}${[0,1,2,3,4,5,6].map(i=>`<rect x="${i*52}" y="${124+i%2*5}" width="52" height="76" fill="${["#9aa84e","#c2b05a","#7f9a48","#b8a85e","#8aa058","#a89a4c","#6f8a44"][i]}"/>`).join("")}${rail?`<path d="M0 150 H360" stroke="#5a5a58" stroke-width="3"/><path d="M0 154 H360" stroke="#5a5a58" stroke-width="2" stroke-dasharray="2 5"/>`:""}<ellipse cx="96" cy="170" rx="22" ry="6" fill="#3c6a6e"/>${[[40,128],[64,132],[220,126],[250,130]].map(([x,y])=>`<g transform="translate(${x} ${y})"><rect x="-10" y="-8" width="20" height="10" fill="#a8865c"/><path d="M-12 -8 L0 -16 L12 -8Z" fill="#9aa0a2"/></g>`).join("")}${palm(150,132,.55)}${palm(176,136,.5)}${palm(300,134,.6)}<g transform="translate(286 34)"><rect width="48" height="30" fill="#006a4e"/><circle cx="21" cy="15" r="9" fill="#f42a41"/></g>${rows(60,176,"#1b7f4c",16)}${rows(200,168,"#566480",8)}`}
   if(id==="kursk")f=`${[0,1,2,3,4,5].map(i=>`<rect x="${i*60}" y="${118+i%2*6}" width="60" height="82" fill="${["#c9a94e","#9aa04c","#b89a46","#86934a","#c2b070","#a8a35c"][i]}"/>`).join("")}<path d="M0 150 C80 142 160 156 240 146 S330 150 360 148" stroke="#3a2e22" stroke-width="3" fill="none" stroke-dasharray="10 4"/>${[[70,132],[110,140],[150,134],[230,136],[270,142]].map(([x,y],i)=>`<g transform="translate(${x} ${y})"><rect x="-12" y="-6" width="24" height="9" fill="${i<3?"#5a5f66":"#4d5a36"}"/><rect x="-6" y="-11" width="12" height="6" fill="${i<3?"#6a7078":"#5d6a42"}"/><rect x="${i<3?6:-20}" y="-10" width="14" height="2" fill="#2a2a28"/></g>`).join("")}<circle cx="190" cy="70" r="18" fill="#cfc8bc" opacity=".55"/><circle cx="210" cy="58" r="12" fill="#cfc8bc" opacity=".4"/>`;
   if(id==="stalingrad")f=`<rect x="250" y="96" width="110" height="104" fill="#5a7888"/>${[[14,70,22],[42,84,18],[66,60,26],[98,78,20],[124,66,22],[152,88,16],[176,72,24],[206,82,18]].map(([x,y,w],i)=>`<path d="M${x} 130V${y}h${w*.4}l${w*.15} 8 ${w*.2}-14 ${w*.25} 10V130z" fill="${i%2?"#4a4744":"#5e5852"}"/>`).join("")}<rect x="226" y="40" width="10" height="90" fill="#6a4a3e"/><rect x="214" y="58" width="8" height="72" fill="#5a3e34"/><path d="M0 126h250v74H0z" fill="#e6e9ec"/>${rows(40,150,"#b5302a",16)}${rows(140,140,"#55606e",16)}<circle cx="170" cy="40" r="16" fill="#cfd4da" opacity=".7"/><circle cx="190" cy="30" r="11" fill="#cfd4da" opacity=".5"/>`;
   if(id==="maritsa")f=`<path d="M70 108 C90 140 60 170 90 200 H150 C120 170 150 140 120 108Z" fill="#2c4f62"/><circle cx="300" cy="36" r="10" fill="#e9e2c8"/>${[200,230,260,290,320].map((x,i)=>`<path d="M${x-12} ${142+i%2*8}l12-16 12 16z" fill="${i%2?"#b8312a":"#e9e2d0"}"/>`).join("")}${rows(180,160,"#a8342a",24)}${rows(250,110,"#0f6b4f",8)}<path d="M240 118 C220 126 214 138 220 150" stroke="#d6ad5c" stroke-width="3" fill="none" stroke-dasharray="6 5"/>`;
   if(id==="tabuk")f=`<path d="M14 140 L36 88 H108 L130 140Z" fill="#9a5638"/><path d="M228 140 L250 78 H328 L350 140Z" fill="#8a4f36"/><ellipse cx="182" cy="150" rx="34" ry="7" fill="#2c6870"/>${palm(162,150,.6)}${palm(204,152,.7)}${rows(70,170,"#0f6b4f",40)}`;
   return `<svg viewBox="0 0 360 200" aria-hidden="true"><defs><linearGradient id="g${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P[0]}"/><stop offset="1" stop-color="${P[1]}"/></linearGradient></defs><rect width="360" height="200" fill="url(#g${id})"/><path d="M0 118 C80 104 160 112 240 106 C300 102 330 110 360 106 V200 H0Z" fill="${P[2]}"/>${f}</svg>`;
 }
-const card=b=>`<button class="card" data-go="${b.id}" aria-label="Open ${b.name} in 3D">${thumb(b.id)}<span class="cb"><span class="row"><h3>${b.name}</h3><span class="ar" lang="ar" dir="rtl">${AR[b.id]}</span></span><span class="row"><span class="tag ${OUT[b.id][1]}">${OUT[b.id][0]}</span><small>${b.date.split("·")[1].trim()}</small></span><p>${b.sum}</p><span>${bars(b.f)}</span><span class="go">Explore in 3D →</span></span></button>`;
-$("cards").innerHTML=B.filter(b=>!b.era).map(card).join("");$("cards2").innerHTML=B.filter(b=>b.era==="later").map(card).join("");$("cards3").innerHTML=B.filter(b=>b.era==="modern").map(card).join("");$("tl2").innerHTML=B.filter(b=>b.era).map(b=>`<li class="b"><span class="y">${b.year.replace(" CE","")}</span><span class="d"></span><div><button data-go="${b.id}">${b.tt||"Battle of "+b.name}</button><p>${b.sum}</p></div></li>`).join("");
+const card=b=>`<button class="card" data-go="${b.id}" aria-label="Open ${b.name} in 3D">${thumb(b.id)}<span class="cb"><span class="row"><h3>${b.name}</h3><span class="ar" lang="${b.era==="liberation"?"bn":"ar"}" dir="${b.era==="liberation"?"ltr":"rtl"}">${AR[b.id]}</span></span><span class="row"><span class="tag ${OUT[b.id][1]}">${OUT[b.id][0]}</span><small>${b.date.split("·")[1].trim()}</small></span><p>${b.sum}</p><span>${bars(b.f)}</span><span class="go">Explore in 3D →</span></span></button>`;
+$("cards").innerHTML=B.filter(b=>!b.era).map(card).join("");$("cards2").innerHTML=B.filter(b=>b.era==="later").map(card).join("");$("cards3").innerHTML=B.filter(b=>b.era==="modern").map(card).join("");$("cards4").innerHTML=B.filter(b=>b.era==="liberation").map(card).join("");$("tl2").innerHTML=B.filter(b=>b.era).map(b=>`<li class="b"><span class="y">${b.year.replace(" CE","")}</span><span class="d"></span><div><button data-go="${b.id}">${b.tt||"Battle of "+b.name}</button><p>${b.sum}</p></div></li>`).join("");
 const VIEWS=["home","camp","timeline","about"];let view="home",loaded=false,started=false;
 function show(v){view=v;for(const k of VIEWS)$("v-"+k).hidden=k!==v;document.querySelectorAll(".nav [data-go]").forEach(b=>{if(b.dataset.go===v)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});window.__viewOn=v==="camp"}
 function switchBattle(bi){const f=$("fade"),b=B[bi];$("fadeY").textContent=b.year.replace(" CE","")+(b.era==="modern"?"":" CE");$("fadeT").textContent=b.tt||(b.id==="khandaq"?"Battle of the Trench":b.id==="tabuk"?"Expedition of Tabuk":"Battle of "+b.name);
@@ -2115,6 +2398,28 @@ function trenchline(P,p){const r=rng(p.seed||9);alongWall(p.pts,2.2,(x,z,tx,tz,L
    if(p.ditch&&i%3===0)part(P,GB,"#4a3a2a",x+nx*4,y+.04,z+nz*4,2.2,.1,L*3,0,ry-(i%2?.45:-.45),0);
    if(r()<.12){part(P,GB,"#5a5a3a",x+nx*1.4,y+.45,z+nz*1.4,1.2,.5,1.2,0,ry,0);part(P,GB,"#2a2a22",x+nx*1.4,y+.55,z+nz*1.4,.9,.12,.12,0,ry,0)}})}
 function minemarks(P,p){const r=rng(p.seed||4);alongWall(p.pts,3,(x,z,tx,tz,L,i)=>{const ry=Math.atan2(tx,tz),nx=Math.cos(ry),nz=-Math.sin(ry);for(let k=0;k<3;k++){const o=(r()-.5)*7,a=x+nx*(o+(p.off||0))+(r()-.5)*2,b=z+nz*(o+(p.off||0))+(r()-.5)*2;part(P,GC,"#2e2a24",a,H(a,b)+.04,b,.5,.06,.5)}if(i%4===0){part(P,GB,"#6b5a40",x+nx*(p.off||0),H(x,z)+.5,z+nz*(p.off||0),.08,1,.08)}})}
+function hutB(P,x,z,ry,r){const y=H(x,z)-.15,wc=["#a8865c","#9a7a52","#b89a6e","#8e7450"][(r()*4)|0],rc=r()<.65?["#9aa0a2","#8a9092","#a8a4a0"][(r()*3)|0]:(r()<.5?"#8a5a3a":"#a89058");
+  part(P,GB,"#7e6a50",x,y+.25,z,4.2,.5,3.4,0,ry,0);part(P,GB,wc,x,y+1.3,z,3.6,1.7,2.8,0,ry,0);part(P,GK4,rc,x,y+2.75,z,3.6,1.3,3.1,0,ry+Math.PI/4,0);
+  part(P,GB,"#3a2a1c",x+Math.sin(ry)*1.42,y+1.05,z+Math.cos(ry)*1.42,.8,1.3,.06,0,ry,0)}
+function bvillage(P,p){const r=rng(p.seed||13),n=p.n||8,R=p.r||12;
+  const pd=[];for(let k=0;k<(p.ponds??1);k++){const a=r()*6.283,d=R*.4+r()*R*.5,x=p.x+Math.cos(a)*d,z=p.z+Math.sin(a)*d,s=4+r()*3;pd.push([x,z,s]);part(P,GB,"#6a5a40",x,H(x,z)+.03,z,s*2+1.2,.12,s*1.4+1.2);part(P,GB,"#3c6a6e",x,H(x,z)+.08,z,s*2,.12,s*1.4)}
+  let made=0;for(let t=0;t<n*6&&made<n;t++){const a=r()*6.283,d=Math.sqrt(r())*R,x=p.x+Math.cos(a)*d,z=p.z+Math.sin(a)*d;if(blocked(x,z,.6))continue;if(pd.some(q=>Math.abs(q[0]-x)<q[2]+3&&Math.abs(q[1]-z)<q[2]*.7+3))continue;hutB(P,x,z,(r()*4|0)*Math.PI/2+(r()-.5)*.3,r);made++;
+    if(r()<.35){const hx=x+3+r()*2,hz=z+(r()-.5)*4;part(P,GK,"#c9aa5a",hx,H(hx,hz)+1,hz,1.6,2,1.6)}}
+  for(let k=0;k<n*2.2;k++){const a=r()*6.283,d=R*.5+Math.sqrt(r())*R*.8,x=p.x+Math.cos(a)*d,z=p.z+Math.sin(a)*d;(r()<.45?VPOS.palm:VPOS.tree).push(r()<.45?[x,z]:[x,z])}
+  AV.push([p.x-R*.8,p.z-R*.8,p.x+R*.8,p.z+R*.8])}
+function bunkerB(P,x,z,r,c){const y=H(x,z);part(P,GB,c||"#8a7a5a",x,y+.5,z,2.8,1,2.8);part(P,GB,"#9a968a",x,y+1.05,z,2.4,.2,2.4);part(P,GB,"#1c1a18",x,y+.7,z-1.41,1.4,.25,.06);for(let k=0;k<6;k++){const a=k/6*6.283;part(P,GB,"#a8946a",x+Math.cos(a)*2,y+.25,z+Math.sin(a)*2,1,.5,.6,0,-a,0)}}
+function bunkers(P,p){const r=rng(p.seed||17);for(const [x,z] of p.pts)bunkerB(P,x,z,r)}
+function bop(P,p){const r=rng(p.seed||19),s=p.s||22,x=p.x,z=p.z,y=H(x,z);
+  for(const [dx,dz,w,d] of [[0,-s/2,s,2],[0,s/2,s,2],[-s/2,0,2,s],[s/2,0,2,s]])part(P,GB,"#7a6648",x+dx,y+.6,z+dz,w+1,1.2,d+1);
+  for(const [dx,dz] of [[-1,-1],[1,-1],[-1,1],[1,1]])bunkerB(P,x+dx*s/2,z+dz*s/2,r,"#8e8a7e");
+  part(P,GB,"#c9c0a8",x-2,y+1.5,z+2,6,3,4);part(P,GK4,"#9aa0a2",x-2,y+3.6,z+2,6,1.2,4.6,0,Math.PI/4,0);
+  for(const [dx,dz] of [[-.8,-.8],[.8,-.8],[-.8,.8],[.8,.8]])part(P,GB,"#5a4a36",x+4+dx,y+3,z-4+dz,.2,6,.2);part(P,GB,"#6a5a40",x+4,y+6.2,z-4,2.4,.3,2.4);part(P,GK4,"#7a6a50",x+4,y+7,z-4,2.6,1,2.6,0,Math.PI/4,0);
+  part(P,GC,"#ddd",x-6,y+3.5,z-5,.12,7,.12);
+  const w=s/2+5;alongWall([[x-w,z-w],[x+w,z-w],[x+w,z+w],[x-w,z+w],[x-w,z-w]],2.2,(a,b,tx,tz,L)=>{const ry=Math.atan2(tx,tz);part(P,GB,"#4a3a28",a,H(a,b)+.6,b,.12,1.2,.12);part(P,GB,"#3a3634",a,H(a,b)+.95,b,.04,.04,L,0,ry,0);part(P,GB,"#3a3634",a,H(a,b)+.55,b,.04,.04,L,0,ry,0)});
+  trenchline(P,{pts:[[x-s/2-2.5,z-s/2-2.5],[x+s/2+2.5,z-s/2-2.5],[x+s/2+2.5,z+s/2+2.5],[x-s/2-2.5,z+s/2+2.5],[x-s/2-2.5,z-s/2-2.5]],seed:p.seed||3});
+  AV.push([x-w-1,z-w-1,x+w+1,z+w+1])}
+function bridgeP(P,p){const yy=p.y??1.4;alongWall(p.pts,3,(x,z,tx,tz,L,i)=>{const ry=Math.atan2(tx,tz),nx=Math.cos(ry),nz=-Math.sin(ry);part(P,GB,"#5e5e5a",x,yy,z,3,.35,L+.05,0,ry,0);for(const s of [-1,1]){part(P,GB,"#4a4c4e",x+nx*s*1.5,yy+.9,z+nz*s*1.5,.18,1.6,L+.05,0,ry,0);part(P,GB,"#3a3634",x+nx*s*.5,yy+.25,z+nz*s*.5,.12,.12,L+.05,0,ry,0)}if(i%2===0)part(P,GC,"#6a6660",x,yy-2.2,z,.9,4.4,.9)})}
+function borderline(P,p){alongWall(p.pts,9,(x,z)=>{const y=H(x,z);part(P,GB,"#eeeae0",x,y+.6,z,.5,1.2,.5);part(P,GB,"#2a2a28",x,y+1.25,z,.55,.1,.55)})}
 function mkProp(p,r,canals){
   const P=[];let obj=null;
   if(p.k==="city"||p.k==="village"){const cols=p.k==="city"?["#d9c3a0","#cdb38a","#e3d1ae","#c7a77e"]:["#cfc1a4","#bfae8f","#d9cdb3"];let made=0;for(let t=0;t<p.n*5&&made<p.n;t++){const a=r()*6.283,d=Math.sqrt(r())*p.r,x=p.x+Math.cos(a)*d,z=p.z+Math.sin(a)*d;if(blocked(x,z,1.7))continue;house(P,x,z,r,cols);made++}}
@@ -2125,6 +2430,11 @@ function mkProp(p,r,canals){
   if(p.k==="town")town(P,p,r);
   if(p.k==="landwalls")landwalls(P,p,r);
   if(p.k==="sblocks")sblocks(P,p);
+  if(p.k==="bvillage")bvillage(P,p);
+  if(p.k==="bop")bop(P,p);
+  if(p.k==="bunkers")bunkers(P,p);
+  if(p.k==="bridgeP")bridgeP(P,p);
+  if(p.k==="borderline")borderline(P,p);
   if(p.k==="wheat")wheat(P,p);
   if(p.k==="trenchline")trenchline(P,p);
   if(p.k==="minemarks")minemarks(P,p);
@@ -2214,7 +2524,7 @@ function buildTrench(b,r){
   trenchMesh.userData={from:0,to:99,k:"tm"};trenchDeco.userData={from:0,to:99,k:"td"};propG.add(trenchMesh,trenchDeco);
 }
 let propG=new THREE.Group();scene.add(propG);
-const PRI={clear:-1,elevator:-.45,station:-.45,pavlov:-.45,univermag:-.45,airfield:-.45,watertowers:-.45,factory:-.35,sblocks:.5,rails:.6,trenchline:2.8,minemarks:2.9,wheat:3.6,rumeli:-.6,palace:-.4,landwalls:-.5,seawall:-.5,hagia:0,hippodrome:0,galata:0,church:0,mill:0,ford:0,grass:9,fortress:0,tombs:0,pavilions:2,mosque:0,fort:0,hawd:0,fields:1,grove:1,towers:2,town:2.5,city:3,village:3,wells:3,hut:3,camp:3,palms:4,trees:4,acacias:5};
+const PRI={clear:-1,elevator:-.45,station:-.45,pavlov:-.45,univermag:-.45,airfield:-.45,watertowers:-.45,factory:-.35,sblocks:.5,rails:.6,trenchline:2.8,minemarks:2.9,wheat:3.6,bop:-.42,bunkers:1,bvillage:2,bridgeP:2.7,borderline:3,rumeli:-.6,palace:-.4,landwalls:-.5,seawall:-.5,hagia:0,hippodrome:0,galata:0,church:0,mill:0,ford:0,grass:9,fortress:0,tombs:0,pavilions:2,mosque:0,fort:0,hawd:0,fields:1,grove:1,towers:2,town:2.5,city:3,village:3,wells:3,hut:3,camp:3,palms:4,trees:4,acacias:5};
 function buildProps(b){
   scene.remove(propG);disposeAll(propG);propG=new THREE.Group();const r=rng(b.seed*97);AV=[];CLR=[];VPOS={palm:[],acacia:[],tree:[],oak:[],grass:[]};CB=b;
   const canals=[],P=[];
@@ -2275,7 +2585,7 @@ const AIRH=26;
 function buildGroups(b){
   for(const g of G){scene.remove(g.mesh);g.mesh.geometry.dispose();g.mesh.material.dispose();g.lab.remove();for(const f of g.flags){scene.remove(f);disposeAll(f)}if(g.ban){scene.remove(g.ban);disposeAll(g.ban);g.bl.remove()}}
   G=b.groups.map(d=>{
-    const mesh=new THREE.InstancedMesh(d.ship?shipGeo(COL[d.col]):d.boat?boatGeo(COL[d.col]):d.air?planeGeo(COL[d.col]):d.tank?tankGeo(COL[d.col],d.col==="su"?"#4d5a36":"#5a5f66"):d.mod?modGeo(COL[d.col]):d.cav?cavGeo(COL[d.col]):infGeo(COL[d.col]),new THREE.MeshStandardMaterial({vertexColors:true,roughness:.75}),d.n);
+    const mesh=new THREE.InstancedMesh(d.ship?shipGeo(COL[d.col]):d.boat?boatGeo(COL[d.col]):d.air?planeGeo(COL[d.col]):d.tank?tankGeo(COL[d.col],d.col==="su"||d.col==="in"?"#4d5a36":d.col==="pk"?"#6b6650":"#5a5f66"):d.mod?modGeo(COL[d.col]):d.cav?cavGeo(COL[d.col]):infGeo(COL[d.col]),new THREE.MeshStandardMaterial({vertexColors:true,roughness:.75}),d.n);
     mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);mesh.castShadow=true;mesh.receiveShadow=true;mesh.frustumCulled=false;scene.add(mesh);
     const r=rng(d.n*31+d.name.length),jx=new Float32Array(d.n),jz=new Float32Array(d.n),jr=new Float32Array(d.n),dl=new Float32Array(d.n),nr=Math.max(1,Math.ceil(d.n/(d.c||8)));for(let i=0;i<d.n;i++){jx[i]=r()-.5;jz[i]=r()-.5;jr[i]=(r()-.5)*.25;dl[i]=Math.floor(i/(d.c||8))/nr*.26+r()*.08}
     {const cc=new THREE.Color();for(let i=0;i<d.n;i++){const v=.84+r()*.26;cc.setRGB(v,v*(.98+r()*.04),v*(.97+r()*.05));mesh.setColorAt(i,cc)}mesh.instanceColor.needsUpdate=true}
@@ -2391,7 +2701,7 @@ const TCN=2048,tacC=document.createElement("canvas");tacC.width=tacC.height=TCN;
 const tacTex=new THREE.CanvasTexture(tacC);tacTex.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
 const tacMat=new THREE.MeshBasicMaterial({map:tacTex,transparent:true,opacity:0,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4,toneMapped:false});tacMat.userData.keep=true;
 let tacMesh=null;
-const TC2={m:"#1f9a6a",q:"#d23b2a",q2:"#8e2a1c",g:"#e8892a",b:"#6a5acd",x:"#5f5a52",ar:"#22c07f",k:"#f2b632",su:"#e0332a",de:"#4a6a8e",ro:"#c9a23a"};
+const TC2={m:"#1f9a6a",q:"#d23b2a",q2:"#8e2a1c",g:"#e8892a",b:"#6a5acd",x:"#5f5a52",ar:"#22c07f",k:"#f2b632",su:"#e0332a",de:"#4a6a8e",ro:"#c9a23a",mb:"#1faa5c",in:"#f08a2a",pk:"#5a74a8"};
 const TX=x=>(x+SZ/2)/SZ*TCN,TZ=z=>(z+SZ/2)/SZ*TCN,TS=TCN/SZ;
 const hexA=(h,a)=>{const n=parseInt(h.slice(1),16);return `rgba(${n>>16},${n>>8&255},${n&255},${a})`};
 function tpath(pts){tq.beginPath();pts.forEach(([x,z],i)=>i?tq.lineTo(TX(x),TZ(z)):tq.moveTo(TX(x),TZ(z)))}
