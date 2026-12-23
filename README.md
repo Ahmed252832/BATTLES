@@ -23,3 +23,4 @@ Positions and movements are simplified reconstructions from the traditional sira
 ## Modern battles
 
 - **Battle of Stalingrad (1942–43)**: twelve steps from Operation Blue to the German surrender, with the ruined city, the factories, Mamayev Kurgan, the Volga crossings, Operation Uranus and the winter pocket.
+- **Battle of Kursk (1943)**: eleven steps from the salient and its defence belts through Ponyri, Prokhorovka and the Soviet counter-offensives to the liberation of Kharkov.
