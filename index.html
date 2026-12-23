@@ -385,11 +385,11 @@ table.st{width:100%;border-collapse:collapse;font-size:15.5px}
 <section class="sec"><div class="in about">
   <div>
     <h2>What this is</h2>
-    <p>An interactive history of six campaigns from the life of the Prophet Muhammad (ﷺ): Badr, Uhud, the Trench, Khaybar, Mu’tah and Tabuk. Each is rebuilt as a 3D battle map with its terrain, towns, water and armies, told in steps, with a tactical view and a fact file. Later battles, starting with Maritsa (1371), are built in the same way.</p>
+    <p>An interactive history of six campaigns from the life of the Prophet Muhammad (ﷺ): Badr, Uhud, the Trench, Khaybar, Mu’tah and Tabuk. Each is rebuilt as a 3D battle map with its terrain, towns, water and armies, told in steps, with a tactical view and a fact file. Later battles, Maritsa (1371) and the Conquest of Constantinople (1453), are built in the same way.</p>
     <h2>No people are shown</h2>
     <p>Out of respect, the Prophet (ﷺ), his companions and every other fighter appear only as formation stands, flags and labels. Animals, buildings and landscape are shown; people are not.</p>
     <h2>How the scenes were made</h2>
-    <p>Positions and movements are simplified reconstructions from the traditional accounts. Terrain is schematic and not to scale, and troop numbers are approximate; where the sources disagree, the text says so. One stand is roughly 10 fighters, except at Tabuk and Maritsa, where one stand is about 100, and the Byzantine army at Mu’tah and the defenders of Khaybar, which are drawn at a symbolic size. Al-Hijr is shown beside Tabuk, though it lies about 300 km to the south.</p>
+    <p>Positions and movements are simplified reconstructions from the traditional accounts. Terrain is schematic and not to scale, and troop numbers are approximate; where the sources disagree, the text says so. One stand is roughly 10 fighters, except at Tabuk and Maritsa, where one stand is about 100, and Constantinople, where it is about 200, and the Byzantine army at Mu’tah and the defenders of Khaybar, which are drawn at a symbolic size. Al-Hijr is shown beside Tabuk, though it lies about 300 km to the south.</p>
     <p>The tactical zones explain the traditional accounts; their sizes and distances are illustrative. Where a detail comes from Quran commentary (tafsir) instead of the Quran itself, the label says so.</p>
     <h2>Keyboard</h2>
     <table class="keys"><tbody><tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Previous or next step</td></tr><tr><td><kbd>T</kbd></td><td>Tactical view on or off</td></tr><tr><td><kbd>Esc</kbd></td><td>Stop following an army</td></tr><tr><td>Double-click</td><td>Follow an army</td></tr></tbody></table>
@@ -865,10 +865,96 @@ const B=[
   "The Bulgarian tsar Ivan Šišman and the Byzantine emperor John V Palaiologos also became vassals of Sultan Murad I.",
   "The defeat opened the Balkans to the Ottomans and led on to the Battle of Kosovo in 1389."],
  dk:["The battle is also called Chernomen, after the village; in Turkish it is Çirmen, or the Second Battle of Meriç.","Some historians think an earlier Ottoman victory on the Maritsa, known in Turkish as Sırp Sındığı, may be a confused memory of this battle.","In the scene, the burning tents, the ford and the mill are artistic details; the sources describe the panic and the drownings, not the camp’s layout."]}
+,
+{id:"constantinople",era:"later",name:"Constantinople",tt:"Conquest of Constantinople",year:"1453 CE",date:"Rabi‘ al-Awwal – Jumada al-Ula 857 AH · 6 April – 29 May 1453 CE",place:"Constantinople (today Istanbul), on the Bosphorus",
+ f:{ml:"Ottomans",m:70000,mt:"60,000–80,000",e:7000,et:"~7,000",en:"Defenders",ec:COL.b},
+ sum:"Sultan Mehmed II’s 53-day siege of the Byzantine capital. Great cannons broke the ancient walls, a fleet was hauled overland into the Golden Horn, and the city fell on 29 May 1453.",
+ cmd:"Ottomans: Sultan Mehmed II, with Zaganos Pasha, Karaca Pasha and Ishak Pasha. Defenders: Emperor Constantine XI Palaiologos, with the Genoese commander Giovanni Giustiniani.",
+ out:"Ottoman conquest. Constantine XI was killed, the Byzantine Empire ended, and the city became the Ottoman capital.",
+ cam:{p:[-150,104,150],t:[14,0,-4]},gr:["#b9a77b","#7a6a52","#9d9a66"],seed:97,
+ bumps:[[20,-30,6,26],[70,-10,7,24],[120,8,5,22],[-6,32,5,24],[90,-146,10,28],[40,-152,9,26],[-120,-112,8,30],[-132,64,6,28]],
+ water:[{pts:[[-110,-94],[-40,-86],[20,-88],[80,-92],[140,-86],[200,-72]],w:14,d:3,lvl:-1.2},{pts:[[176,-200],[168,-120],[172,-60],[180,0],[190,90],[196,200]],w:28,d:3,lvl:-1.2},{pts:[[-220,120],[-60,112],[60,116],[220,108]],w:40,d:3,lvl:-1.2}],
+ roads:[{pts:[[-180,-6],[-120,-6],[-60,-6]],w:2.4},{pts:[[-36,-6],[20,-4],[70,-2],[100,-14],[120,-20]],w:2.6}],
+ props:[{k:"landwalls",pts:[[-42,-76],[-46,-40],[-40,-6],[-44,30],[-38,62],[-34,82]],gates:[[-42,-6,0],[-45,-40,0],[-40,62,0]]},
+  {k:"seawall",pts:[[-36,-75],[20,-76],[80,-80],[136,-74],[152,-56]]},{k:"seawall",pts:[[-30,76],[40,78],[100,80],[146,70],[152,40]]},{k:"seawall",pts:[[150,-60],[154,-20],[156,20],[150,52]]},
+  {k:"hagia",x:118,z:-22},{k:"hippodrome",x:96,z:26},{k:"church",x:40,z:-40},{k:"church",x:-14,z:-52},{k:"church",x:62,z:44},{k:"galata",x:112,z:-114},
+  {k:"town",x:72,z:-2,w:150,d:140,bs:11,style:"balkan",gardens:.32,tw:0,camels:0},{k:"town",x:110,z:-118,w:48,d:24,bs:9,style:"balkan",gardens:.1,tw:.1,camels:0},
+  {k:"pavilions",x:-104,z:4,n:60,r:34,w:10,noble:3,horses:16,cols:["#f1ece0","#2e6b4a","#e6dcc4","#b8312a","#f1ece0","#c9a24a"],ncols:["#b8312a","#2e6b4a","#b8312a"]},
+  {k:"cannons",pts:[[-64,-30],[-66,-6,1],[-62,18],[-60,44],[-70,-52]]},
+  {k:"breach",x:-38,z:-6,from:1},{k:"chain",pts:[[112,-75],[112,-102]]},{k:"pontoon",pts:[[-24,-100],[-24,-74]],from:4},
+  {k:"fires",pts:[[-90,-20],[-110,10],[-96,26],[-118,-14]],from:4,to:5},{k:"fires",pts:[[-30,-8],[-22,4],[-28,-20],[-16,-12]],from:5,to:6,big:1},
+  {k:"clear",r:[-136,-66,-48,64]},{k:"clear",r:[-36,-44,4,34]},
+  {k:"trees",kind:"oak",x:-140,z:-110,n:60,r:40,r0:0},{k:"trees",kind:"tree",x:60,z:-150,n:60,r:40,r0:0},{k:"trees",kind:"oak",x:-150,z:70,n:40,r:30,r0:0},{k:"grass",n:2200}],
+ places:[{t:"Theodosian Walls",x:-56,z:56,d:"Built in the 5th century: a moat, an outer wall and a taller inner wall with towers, running about 6.5 km from the Sea of Marmara to the Golden Horn."},{t:"St Romanus Gate",x:-40,z:-10,d:"The weakest stretch, in the valley of the Lycus stream; the guns battered it, and the final assault broke through near here."},{t:"Golden Horn",x:0,z:-98,d:"The city’s harbour, closed to the Ottoman fleet by a great chain."},{t:"The chain",x:114,z:-90,d:"A floating boom of timber and iron stretched from the city to Galata."},{t:"Galata (Genoese)",x:112,z:-122,d:"A Genoese colony across the Golden Horn, officially neutral during the siege."},{t:"Hagia Sophia",x:118,z:-22,d:"Justinian’s great church of the 530s; after the conquest Mehmed II made it a mosque."},{t:"Hippodrome",x:96,z:26,d:"The old chariot-racing ground at the heart of the city."},{t:"Mehmed II’s tent",x:-96,z:-2,d:"The Sultan’s camp faced the St Romanus gate, where he expected the decisive fight."},{t:"Sea of Marmara",x:40,z:124,d:"The sea along the city’s southern walls."},{t:"Bosphorus",x:178,z:-130,d:"The strait between Europe and Asia; Mehmed’s fortress of Rumeli Hisarı, built in 1452, controlled it to the north."},{t:"Overland route",x:96,z:-156,d:"In the scene, the line the ships were hauled over the hills behind Galata on greased logs."}],
+ groups:[
+  {name:"Rumelian troops",col:"m",n:80,c:8,sp:1.6,fl:3,i:"Troops from the European provinces under Karaca Pasha, facing the northern stretch of the land walls. Here one stand is about 200 men.",s:[{x:-84,z:-44,c:8,a:-90,lo:1.2,l:"Rumelian troops (Karaca Pasha)"},{x:-66,z:-40,c:8,a:-90},{x:-66,z:-40,c:8,a:-90},{x:-66,z:-40,c:8,a:-90},{x:-66,z:-40,c:8,a:-90},{x:-56,z:-38,c:8,a:-90,f:1,l:""},{x:-8,z:-36,c:10,a:-90,lo:1.5,l:"Ottomans pour into the city"}]},
+  {name:"Anatolian troops",col:"m",n:80,c:8,sp:1.6,fl:3,i:"Troops from Anatolia under Ishak Pasha, the second wave of the final assault.",s:[{x:-86,z:40,c:8,a:-90,lo:1.2,l:"Anatolian troops (Ishak Pasha)"},{x:-66,z:38,c:8,a:-90},{x:-66,z:38,c:8,a:-90},{x:-66,z:38,c:8,a:-90},{x:-66,z:38,c:8,a:-90},{x:-56,z:10,c:8,a:-90,f:1,l:"Second wave: Anatolians"},{x:-6,z:18,c:10,a:-90,lo:1.5,l:""}]},
+  {name:"Janissaries",col:"m",n:40,c:8,sp:1.6,fl:2,i:"The Sultan’s elite infantry, held back for the decisive third wave.",s:[{x:-96,z:-4,c:8,a:-90,l:"Janissaries"},{x:-84,z:-4,c:8,a:-90},{x:-84,z:-4,c:8,a:-90},{x:-84,z:-4,c:8,a:-90},{x:-84,z:-4,c:8,a:-90},{x:-50,z:-5,c:8,a:-90,f:1,l:"Third wave: the Janissaries break in"},{x:-16,z:-6,c:8,a:-90,l:""}]},
+  {name:"Irregulars (azaps and başıbozuks)",col:"g",n:80,c:10,sp:1.6,fl:2,i:"Lightly armed irregular troops, sent first to wear the defenders down.",s:[{x:-74,z:14,c:10,a:-90,lo:1.4},{x:-64,z:16,c:10,a:-90,lo:1.3},{x:-64,z:16,c:10,a:-90,lo:1.3},{x:-64,z:16,c:10,a:-90,lo:1.3},{x:-64,z:16,c:10,a:-90,lo:1.3},{x:-50,z:-22,c:10,a:-90,f:1,n:50,l:"First wave: irregulars"},{x:-24,z:30,c:10,a:-90,lo:1.6,n:40,l:""}]},
+  {name:"Defenders (~7,000)",col:"b",n:35,c:35,sp:1.6,fl:3,i:"About 7,000 men, around 2,000 of them foreign volunteers, spread along some 20 km of walls.",s:[{x:-33,z:-8,c:35,a:-90},{x:-33,z:-8,c:35,a:-90},{x:-33,z:-8,c:35,a:-90},{x:-33,z:-8,c:35,a:-90},{x:-33,z:-8,c:35,a:-90,l:"Defenders stretched thin"},{x:-33,z:-8,c:35,a:-90,f:1,n:28},{x:24,z:0,c:12,lo:2,n:10,l:"Resistance collapses"}]},
+  {name:"Giustiniani’s Genoese (700)",col:"b",n:4,c:4,sp:1.6,fl:1,i:"Giovanni Giustiniani’s 700 professional soldiers, holding the most battered stretch of wall.",s:[{x:-30,z:-6,c:4,a:-90},{x:-30,z:-6,c:4,a:-90,l:"Giustiniani holds the breach"},{x:-30,z:-6,c:4,a:-90,l:""},{x:-30,z:-6,c:4,a:-90,l:""},{x:-30,z:-6,c:4,a:-90,l:""},{x:-28,z:-4,c:4,a:-90,f:1,l:"Giustiniani is wounded"},{x:20,z:-10,o:0}]},
+  {name:"Ottoman fleet",col:"m",ship:1,n:14,c:7,sp:4.6,fl:0,i:"Part of the Ottoman fleet; sources say around 70 ships were hauled overland into the Golden Horn.",s:[{x:170,z:-110,c:3,a:0,l:"Ottoman fleet in the Bosphorus"},{x:170,z:-110,c:3,a:0},{x:162,z:-56,c:4,a:-20,f:1,l:"The fleet attacks the relief ships"},{x:92,z:-152,c:7,a:90,l:"Ships hauled over the hills"},{x:-4,z:-88,c:7,a:90,l:"Ottoman ships in the Golden Horn"},{x:-4,z:-88,c:7,a:90,l:""},{x:-4,z:-88,c:7,a:90,l:""}]},
+  {name:"Defending fleet",col:"b",ship:1,n:6,c:3,sp:4.6,fl:0,i:"The ships of the Byzantines and their Venetian and Genoese allies, sheltering behind the chain.",s:[{x:92,z:-88,c:3,a:-90,l:"Defending ships behind the chain"},{x:92,z:-88,c:3,a:-90},{x:92,z:-88,c:3,a:-90},{x:92,z:-88,c:3,a:-90},{x:92,z:-88,c:3,a:-90},{x:92,z:-88,c:3,a:-90},{x:92,z:-88,c:3,a:-90,l:""}]},
+  {name:"Relief ships",col:"b",ship:1,n:4,c:2,sp:4.6,fl:0,i:"Three Genoese ships and a grain ship that fought their way through the Ottoman fleet on 20 April.",s:[{x:150,z:116,o:0},{x:120,z:112,c:2,a:-60,l:"Relief ships approach"},{x:168,z:-40,c:2,a:0,f:1,l:"Relief ships break through"},{x:100,z:-82,c:2,a:-90,l:""},{x:100,z:-82,c:2,a:-90,l:""},{x:100,z:-82,c:2,a:-90,l:""},{x:100,z:-82,c:2,a:-90,l:""}]}
+ ],
+ ph:[
+  {t:"The siege begins",tod:"day",n:"On 6 April 1453 the 21-year-old Sultan Mehmed II began the siege. His army, which modern historians put at 60,000–80,000 men, faced about 7,000 defenders, around 2,000 of them foreign volunteers, under Emperor Constantine XI. A great chain closed the Golden Horn to the Ottoman fleet.",
+   w:"The walls had held for a thousand years; the question was whether they could stand against gunpowder.",ar:[{p:[[-180,-6],[-150,-6],[-120,-4]],c:"m"}]},
+  {t:"The great guns",tod:"day",n:"Mehmed’s cannons pounded the land walls day after day; the largest bombard was about 9 metres long. The defenders, led at the weakest stretch by the Genoese commander Giovanni Giustiniani and his 700 men, repaired the damage each night with earth, timber and barrels.",
+   w:"Artillery on this scale was new: it turned a fortress that had never fallen into one that could be broken.",smoke:[[-58,-30],[-54,-6],[-56,18],[-54,44],[-64,-52]],cam:{p:[-96,30,32],t:[-46,0,-8]}},
+  {t:"Battle off the point",tod:"day",n:"On 20 April, three Genoese ships and a grain ship fought their way through the Ottoman fleet and reached the defenders behind the chain, a heavy blow to Ottoman morale.",
+   w:"At sea the defenders still had the advantage, so the Ottomans needed another way into the Golden Horn.",ar:[{p:[[120,112],[166,60],[170,-30]],c:"b"},{p:[[170,-104],[164,-64]],c:"m"}],cam:{p:[120,56,40],t:[160,0,-40]}},
+  {t:"Ships over the hills",tod:"night",n:"Two days later Mehmed had dozens of ships hauled on greased logs over the hills behind Galata and lowered into the Golden Horn, bypassing the chain.",
+   w:"Moving the fleet overland outflanked the chain and opened a new front along the harbour walls.",ar:[{p:[[166,-120],[140,-152],[100,-154],[56,-130],[26,-96]],c:"m"}],cam:{p:[40,64,-40],t:[90,0,-130]}},
+  {t:"The long siege",tod:"dusk",n:"Through May the Ottomans dug tunnels under the walls, which the defenders found and destroyed, and laid a pontoon bridge across the Golden Horn. Inside, the garrison was exhausted, short of food and spread thin along the walls.",
+   w:"Pressure on every side wore the small garrison down.",ar:[{p:[[-4,-96],[-24,-90],[-24,-78]],c:"m"}]},
+  {t:"The final assault",tod:"night",n:"Before dawn on 29 May, Mehmed launched the assault in waves: first the irregulars, then the Anatolian troops, then the Janissaries. When Giustiniani was badly wounded and carried away, the defence near the St Romanus gate faltered, and the Janissaries broke through.",
+   w:"Committing the best troops last, against an exhausted enemy, decided the battle.",ar:[{p:[[-70,-22],[-56,-22],[-48,-20]],c:"g"},{p:[[-74,10],[-60,10],[-50,8]],c:"m"},{p:[[-80,-5],[-60,-5],[-44,-5]],c:"m"}],smoke:[[-40,-6],[-38,-20],[-42,8]],cam:{p:[-96,36,26],t:[-44,0,-6]}},
+  {t:"The city falls",tod:"dawn",n:"Ottoman troops poured into the city. Constantine XI died fighting, and the Byzantine Empire came to an end after more than a thousand years. Mehmed II, now called the Conqueror, rode to Hagia Sophia and had it made a mosque; Constantinople became the Ottoman capital.",
+   w:"The conquest made the Ottomans a world power and is often taken to mark the end of the Middle Ages.",ar:[{p:[[-36,-6],[20,-4],[70,-4],[104,-18]],c:"m"}],cam:{p:[30,72,96],t:[64,0,-12]}}
+ ],
+ bg:["By 1450 the Byzantine Empire had shrunk to little more than Constantinople and a few scattered lands, surrounded by the Ottomans, whose capital was Edirne. Earlier Muslim armies had besieged the city, in 674–678 and 717–718, without success.",
+  "In 1452 the young Sultan Mehmed II built the fortress of Rumeli Hisarı on the Bosphorus, cutting the city off from the Black Sea, and commissioned great cannons, including one cast by the founder Orban.",
+  "Emperor Constantine XI appealed to the West, but little help came: a few Venetian and Genoese ships and soldiers, and Giovanni Giustiniani with 700 professional troops."],
+ st:[["Fighting men","60,000–80,000 (Sphrantzes: 200,000)","~7,000 (about 2,000 foreign)"],["Ships","A large fleet; estimates vary widely","About 26"],["Length of siege","53 days","—"],["Largest gun","A bombard about 9 m long","—"]],
+ pp:[
+  {n:"Sultan Mehmed II",r:"Aged 21, he planned and led the siege; afterwards known as Fatih, the Conqueror."},
+  {n:"Zaganos Pasha",r:"Commanded the Ottoman forces on the Galata side and around the Golden Horn."},
+  {n:"Karaca Pasha and Ishak Pasha",r:"Led the Rumelian (European) and Anatolian troops."},
+  {n:"Akşemseddin",r:"Mehmed’s spiritual teacher; tradition says he identified the tomb of Abu Ayyub al-Ansari outside the walls."},
+  {n:"Orban",r:"A cannon founder who cast the great bombard for Mehmed.",x:1},
+  {n:"Emperor Constantine XI Palaiologos",r:"The last Byzantine emperor; he died fighting when the city fell.",e:1},
+  {n:"Giovanni Giustiniani",r:"Genoese commander who led the defence of the land walls; his wounding broke the defenders’ resistance.",e:1},
+  {n:"Loukas Notaras",r:"The Grand Duke, commander of the city’s sea defences.",e:1},
+  {n:"Georgios Sphrantzes",r:"Courtier and eyewitness whose chronicle is a main Byzantine source.",x:1}],
+ qh:"In Islamic tradition",
+ q:[{r:"Musnad Ahmad",t:"A report attributed to the Prophet (ﷺ) praises the commander and army that would conquer Constantinople. Hadith scholars differ on its authenticity, but it inspired many attempts on the city."},
+  {r:"Abu Ayyub al-Ansari",t:"The companion who hosted the Prophet (ﷺ) in Medina died during an Arab siege of Constantinople and was buried near its walls; after 1453 Mehmed II built the Eyüp Sultan Mosque at his tomb."},
+  {r:"Ottoman and Greek chronicles",t:"Tursun Beg wrote from the Ottoman side, and Kritoboulos, a Greek who served Mehmed, wrote his history; Sphrantzes and others wrote from the defenders’ side."}],
+ af:["The Byzantine Empire, the continuation of the Roman Empire in the east, ended with the death of Constantine XI.",
+  "The city was sacked, then Mehmed set about repopulating and rebuilding it as his capital, later known as Istanbul.",
+  "Hagia Sophia became a mosque. Mehmed installed Gennadios as Orthodox Patriarch, and the Christian community continued under Ottoman rule.",
+  "The Ottomans now controlled the crossing between Europe and Asia and the route between the Black Sea and the Mediterranean.",
+  "Many historians take 1453 as the end of the Middle Ages, and Greek scholars who fled west helped feed the Renaissance."],
+ dk:["Mehmed II was only 21 when he took the city.","Rumeli Hisarı, the fortress Mehmed built to control the Bosphorus, went up in just a few months in 1452.","The scene compresses the city, Galata and the waterways; distances and coastlines are simplified."]}
 
 ];
 
 const TD={
+ constantinople:{tx:[
+  {h:"Artillery",p:"Firepower",t:"Mehmed’s great bombards battered walls that had defied every army for a thousand years."},
+  {h:"Blockade",p:"Strategy",t:"Rumeli Hisarı and the fleet cut the city off from help by sea and from the Black Sea."},
+  {h:"Outflanking the chain",p:"Manoeuvre",t:"Hauling ships overland put a fleet inside the Golden Horn and opened a new front."},
+  {h:"Waves of assault",p:"Command",t:"Irregulars and Anatolians wore the defence down before the Janissaries struck."},
+  {h:"Leadership under strain",p:"Morale",t:"When Giustiniani was carried off wounded, the defence at the breach lost heart."}],
+  ph:[
+  {br:{adv:"Ottomans: numbers and guns",key:"The land walls",risk:"Walls that had never been taken"},tz:[{t:"band",pts:[[-46,-76],[-46,-40],[-40,-6],[-44,30],[-38,62]],w:26,c:"k",l:"Triple land walls and moat"},{t:"line",pts:[[100,-75],[100,-102]],c:"b",l:"The chain"}]},
+  {br:{adv:"Ottomans",key:"The St Romanus gate",risk:"Night repairs undoing the damage"},tz:[{t:"circle",x:-40,z:-6,r:12,c:"q",l:"Weakest stretch"},{t:"band",pts:[[-64,-52],[-66,-6],[-60,44]],w:10,c:"m",l:"Gun batteries"}]},
+  {br:{adv:"Defenders at sea",key:"The mouth of the Golden Horn",risk:"Ottoman fleet blockade"},tz:[{t:"line",pts:[[120,112],[166,60],[170,-30]],c:"b",l:"Relief ships break through"},{t:"circle",x:164,z:-56,r:12,c:"m",dash:1,l:"Ottoman fleet attacks"}]},
+  {br:{adv:"Ottomans",key:"The hills behind Galata",risk:"Ships caught on land"},tz:[{t:"line",pts:[[166,-120],[140,-152],[100,-154],[56,-130],[26,-96]],c:"m",l:"Overland route"},{t:"line",pts:[[112,-75],[112,-102]],c:"b",dash:1,l:"Chain bypassed"}]},
+  {br:{adv:"Ottomans",key:"Every stretch of wall",risk:"Mines found and destroyed"},tz:[{t:"band",pts:[[-36,-75],[20,-76],[80,-80]],w:8,c:"q",dash:1,l:"New front on the harbour walls"},{t:"line",pts:[[-24,-100],[-24,-74]],c:"m",l:"Pontoon bridge"}]},
+  {br:{adv:"Ottomans",key:"The breach at St Romanus",risk:"Assault failing at the walls"},tz:[{t:"circle",x:-42,z:-6,r:12,c:"q",l:"Main assault"},{t:"ring",x:-30,z:-6,r:5,c:"k",dash:1,l:"Giustiniani wounded"}]},
+  {br:{adv:"Ottoman conquest",key:"The city",risk:"None left"},tz:[{t:"line",pts:[[-36,-6],[20,-4],[70,-4],[104,-18]],c:"m",l:"Road to Hagia Sophia"}]}]},
  maritsa:{tx:[
   {h:"Striking while the ruler is away",p:"Strategy",t:"The Serbs planned to hit Edirne while Murad I was in Anatolia, but the frontier commander did not wait for his Sultan."},
   {h:"Reconnaissance",p:"Intelligence",t:"Watching the camp first told the Ottomans where to strike and that a night attack could work."},
@@ -986,10 +1072,10 @@ let loadBattle=()=>{},setPhase=()=>{};
 function renderMeta(b){
   $("meta").innerHTML=bars(b.f);
   $("dots").innerHTML=b.ph.map((p,i)=>`<li><button data-i="${i}"><span>${i+1}</span>${p.t}</button></li>`).join("");
-  $("cT").textContent=(b.id==="tabuk"?"Expedition of ":"Battle of ")+b.name.replace(/^The /,"the ");$("cAr").textContent=AR[b.id];$("cD").textContent=b.date+" · "+b.place;$("cO").textContent=OUT[b.id][0];
+  $("cT").textContent=b.tt||(b.id==="tabuk"?"Expedition of ":"Battle of ")+b.name.replace(/^The /,"the ");$("cAr").textContent=AR[b.id];$("cD").textContent=b.date+" · "+b.place;$("cO").textContent=OUT[b.id][0];
   const pv=B[cur-1],nx=B[cur+1];$("cnav").innerHTML=(pv?`<button data-go="${pv.id}"><small>← Previous campaign</small><b>${pv.name}</b></button>`:`<button data-go="home"><small>← Back to</small><b>All campaigns</b></button>`)+(nx?`<button class="nx" data-go="${nx.id}"><small>Next campaign →</small><b>${nx.name}</b></button>`:`<button class="nx" data-go="timeline"><small>Next →</small><b>Timeline &amp; map</b></button>`);
   B.forEach((x,i)=>$("tab"+i).setAttribute("aria-selected",i===cur?"true":"false"));
-  $("fT").textContent=(b.id==="tabuk"?"The Expedition of ":"The Battle of ")+b.name.replace(/^The /,"the ")+(b.id==="khandaq"?" (al-Khandaq)":"");
+  $("fT").textContent=b.tt?"The "+b.tt:(b.id==="tabuk"?"The Expedition of ":"The Battle of ")+b.name.replace(/^The /,"the ")+(b.id==="khandaq"?" (al-Khandaq)":"");
   $("fS").textContent=b.sum;
   $("fBg").innerHTML=b.bg.map(p=>`<p>${p}</p>`).join("");
   $("fAf").innerHTML=b.af.map(p=>`<li>${p}</li>`).join("");
@@ -1010,10 +1096,10 @@ function renderPhase(){
   [...$("dots").querySelectorAll("button")].forEach((d,i)=>{d.classList.toggle("done",i<ph);if(i===ph)d.setAttribute("aria-current","step");else d.removeAttribute("aria-current")});$("dockS").textContent=`Step ${ph+1} / ${b.ph.length}`;
 }
 function updPlay(){$("play").textContent=playing?"❚❚":"▶";$("play").setAttribute("aria-label",playing?"Pause":"Play")}
-const AR={badr:"غزوة بدر",uhud:"غزوة أحد",khandaq:"غزوة الخندق",khaybar:"غزوة خيبر",mutah:"معركة مؤتة",tabuk:"غزوة تبوك",maritsa:"معركة ماريتسا"};
-const OUT={badr:["Victory","win"],uhud:["Setback","loss"],khandaq:["Siege repelled","win"],khaybar:["Victory","win"],mutah:["Fighting withdrawal",""],tabuk:["No battle",""],maritsa:["Ottoman victory","win"]};
+const AR={badr:"غزوة بدر",uhud:"غزوة أحد",khandaq:"غزوة الخندق",khaybar:"غزوة خيبر",mutah:"معركة مؤتة",tabuk:"غزوة تبوك",maritsa:"معركة ماريتسا",constantinople:"فتح القسطنطينية"};
+const OUT={badr:["Victory","win"],uhud:["Setback","loss"],khandaq:["Siege repelled","win"],khaybar:["Victory","win"],mutah:["Fighting withdrawal",""],tabuk:["No battle",""],maritsa:["Ottoman victory","win"],constantinople:["Ottoman conquest","win"]};
 function thumb(id){
-  const P={badr:["#24425a","#e2b07a","#c99560"],uhud:["#3b4c7a","#ef9c66","#c98b5c"],khandaq:["#4f86cf","#e9d6b2","#cdb184"],khaybar:["#123f33","#c89a5e","#a88a5c"],mutah:["#5d8fd0","#ead8b0","#b9a06f"],tabuk:["#4f86cf","#f0c890","#d0a978"],maritsa:["#0b1630","#3a4a6a","#5f7048"]}[id];
+  const P={badr:["#24425a","#e2b07a","#c99560"],uhud:["#3b4c7a","#ef9c66","#c98b5c"],khandaq:["#4f86cf","#e9d6b2","#cdb184"],khaybar:["#123f33","#c89a5e","#a88a5c"],mutah:["#5d8fd0","#ead8b0","#b9a06f"],tabuk:["#4f86cf","#f0c890","#d0a978"],maritsa:["#0b1630","#3a4a6a","#5f7048"],constantinople:["#6a7fa8","#e8c89a","#a89a70"]}[id];
   const palm=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0C2-20-1-40 2-58" stroke="#22301f" stroke-width="4" fill="none"/><g fill="#2f5a2a"><path d="M2-58c-16-4-28 3-35 13 12-6 23-8 35-10z"/><path d="M2-58c16-5 29 1 37 12-13-6-25-8-37-9z"/><path d="M2-58c-7-12-20-17-32-16 12 4 21 10 29 18z"/><path d="M2-58c6-13 18-19 31-19-11 5-19 12-27 21z"/></g></g>`;
   const fort=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="${c}"><rect x="-22" y="-26" width="44" height="26"/><rect x="-28" y="-36" width="12" height="36"/><rect x="16" y="-36" width="12" height="36"/><rect x="-6" y="-46" width="14" height="46"/></g>`;
   const rows=(x,y,c,n)=>Array.from({length:n},(_,i)=>`<rect x="${x+(i%8)*14}" y="${y+Math.floor(i/8)*10}" width="11" height="7" rx="1.5" fill="${c}"/>`).join("");
@@ -1023,12 +1109,13 @@ function thumb(id){
   if(id==="khandaq")f=`<path d="M0 132 C90 124 180 120 360 132" stroke="#3a2a1c" stroke-width="9" fill="none"/><path d="M0 141 C90 133 180 129 360 141" stroke="#c4a979" stroke-width="4" fill="none"/>${rows(56,148,"#0f6b4f",24)}${rows(70,96,"#a8342a",24)}${rows(214,92,"#cf7d26",24)}${[24,60,252,292,322].map(x=>`<rect x="${x}" y="172" width="24" height="16" fill="#e3d1ae"/><rect x="${x}" y="170" width="24" height="3" fill="#a88a64"/>`).join("")}${palm(196,198,.6)}`;
   if(id==="khaybar")f=`<ellipse cx="90" cy="132" rx="52" ry="17" fill="#6b5e4c"/><ellipse cx="262" cy="122" rx="58" ry="19" fill="#6b5e4c"/>${fort(90,126,1,"#4c4238")}${fort(262,116,1.15,"#4c4238")}${palm(28,192,.8)}${palm(172,198,.9)}${palm(334,192,.8)}${rows(132,160,"#0f6b4f",16)}`;
   if(id==="mutah")f=`<path d="M0 120 C80 100 160 112 240 98 C300 90 330 100 360 96 V200 H0Z" fill="#9c9161" opacity=".85"/>${rows(46,96,"#5d4fa3",40)}${rows(200,96,"#cf7d26",24)}${rows(120,160,"#0f6b4f",16)}<path d="M176 156V130" stroke="#3a2a20" stroke-width="2"/><path d="M176 130h14l-3 4 3 4h-14z" fill="#fff"/>`;
+  if(id==="constantinople")f=`<rect x="0" y="150" width="360" height="50" fill="#3b6f86"/><path d="M196 118h40v-14h60v14h20v32h-120z" fill="#c9a27e"/><path d="M226 104a30 22 0 0 1 60 0z" fill="#7f8a86"/>${[0,1,2,3,4,5].map(i=>`<rect x="${120+i*14}" y="${96+i%2*4}" width="8" height="${30-i%2*4}" fill="#b3a68a"/>`).join("")}<rect x="112" y="112" width="96" height="18" fill="#c4b79c"/><rect x="112" y="118" width="96" height="3" fill="#9a5a40"/>${rows(10,130,"#0f6b4f",32)}${rows(40,108,"#cf7d26",16)}<circle cx="104" cy="104" r="9" fill="#cfc8bc" opacity=".8"/><circle cx="96" cy="96" r="6" fill="#cfc8bc" opacity=".6"/><path d="M300 166l26 0-6 8h-14z" fill="#4a3424"/><path d="M312 166v-18l10 12z" fill="#e8e0c8"/>`;
   if(id==="maritsa")f=`<path d="M70 108 C90 140 60 170 90 200 H150 C120 170 150 140 120 108Z" fill="#2c4f62"/><circle cx="300" cy="36" r="10" fill="#e9e2c8"/>${[200,230,260,290,320].map((x,i)=>`<path d="M${x-12} ${142+i%2*8}l12-16 12 16z" fill="${i%2?"#b8312a":"#e9e2d0"}"/>`).join("")}${rows(180,160,"#a8342a",24)}${rows(250,110,"#0f6b4f",8)}<path d="M240 118 C220 126 214 138 220 150" stroke="#d6ad5c" stroke-width="3" fill="none" stroke-dasharray="6 5"/>`;
   if(id==="tabuk")f=`<path d="M14 140 L36 88 H108 L130 140Z" fill="#9a5638"/><path d="M228 140 L250 78 H328 L350 140Z" fill="#8a4f36"/><ellipse cx="182" cy="150" rx="34" ry="7" fill="#2c6870"/>${palm(162,150,.6)}${palm(204,152,.7)}${rows(70,170,"#0f6b4f",40)}`;
   return `<svg viewBox="0 0 360 200" aria-hidden="true"><defs><linearGradient id="g${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P[0]}"/><stop offset="1" stop-color="${P[1]}"/></linearGradient></defs><rect width="360" height="200" fill="url(#g${id})"/><path d="M0 118 C80 104 160 112 240 106 C300 102 330 110 360 106 V200 H0Z" fill="${P[2]}"/>${f}</svg>`;
 }
 const card=b=>`<button class="card" data-go="${b.id}" aria-label="Open ${b.name} in 3D">${thumb(b.id)}<span class="cb"><span class="row"><h3>${b.name}</h3><span class="ar" lang="ar" dir="rtl">${AR[b.id]}</span></span><span class="row"><span class="tag ${OUT[b.id][1]}">${OUT[b.id][0]}</span><small>${b.date.split("·")[1].trim()}</small></span><p>${b.sum}</p><span>${bars(b.f)}</span><span class="go">Explore in 3D →</span></span></button>`;
-$("cards").innerHTML=B.filter(b=>!b.era).map(card).join("");$("cards2").innerHTML=B.filter(b=>b.era).map(card).join("");$("tl2").innerHTML=B.filter(b=>b.era).map(b=>`<li class="b"><span class="y">${b.year.replace(" CE","")}</span><span class="d"></span><div><button data-go="${b.id}">Battle of ${b.name}</button><p>${b.sum}</p></div></li>`).join("");
+$("cards").innerHTML=B.filter(b=>!b.era).map(card).join("");$("cards2").innerHTML=B.filter(b=>b.era).map(card).join("");$("tl2").innerHTML=B.filter(b=>b.era).map(b=>`<li class="b"><span class="y">${b.year.replace(" CE","")}</span><span class="d"></span><div><button data-go="${b.id}">${b.tt||"Battle of "+b.name}</button><p>${b.sum}</p></div></li>`).join("");
 const VIEWS=["home","camp","timeline","about"];let view="home",loaded=false,started=false;
 function show(v){view=v;for(const k of VIEWS)$("v-"+k).hidden=k!==v;document.querySelectorAll(".nav [data-go]").forEach(b=>{if(b.dataset.go===v)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});window.__viewOn=v==="camp"}
 function go(r){
@@ -1138,7 +1225,7 @@ function rawH(b,x,z){
   const l=lavaAmt(b,x,z);if(l>0)h+=l*(1.1+fbm(x*.35,z*.35)*1.8);
   const ta=townAmt(b,x,z);if(ta>0)h*=1-.7*ta;
   WETV=0;
-  for(const w of b._w){const bb=w.bb;if(x<bb[0]||x>bb[2]||z<bb[1]||z>bb[3])continue;const d=polyD(x,z,w.P)[0];if(d<w.w*1.6){const f=d<w.w*.6?1:1-(d-w.w*.6)/w.w;h-=w.d*f*f*(3-2*f)}if(d<w.w*2.6)WETV=Math.max(WETV,1-d/(w.w*2.6))}
+  for(const w of b._w){const bb=w.bb;if(x<bb[0]||x>bb[2]||z<bb[1]||z>bb[3])continue;const d=polyD(x,z,w.P)[0];if(d<w.w*1.6){const f=d<w.w*.6?1:1-(d-w.w*.6)/w.w,sm=f*f*(3-2*f);if(w.lvl!=null){const tg=w.lvl-w.d;h+=(Math.min(h,tg)-h)*sm}else h-=w.d*sm}if(d<w.w*2.6)WETV=Math.max(WETV,1-d/(w.w*2.6))}
   return h;
 }
 const SZ=360,NG=300,ST=SZ/NG,NV=(NG+1)*(NG+1),HG=new Float32Array(NV),WG=new Float32Array(NV);
@@ -1383,10 +1470,10 @@ function tombs(P,p,r){
   }
 }
 function pavilions(P,p,r){
-  const cl=["#f1ece0","#b8312a","#e6dcc4","#2e4f8a","#f1ece0","#c9a24a"];let made=0;
+  const cl=p.cols||["#f1ece0","#b8312a","#e6dcc4","#2e4f8a","#f1ece0","#c9a24a"];let made=0;
   for(let k=0;k<(p.noble||0);k++){
     const a0=k/(p.noble)*6.283+.4,x=p.x+Math.cos(a0)*p.r*.45,z=p.z+Math.sin(a0)*p.r*.45;if(nearW(x,z,1.4))continue;
-    const y=H(x,z),R=2.6+r()*.8,h=2.4,c1=["#b8312a","#2e4f8a","#7a2a5a"][k%3],c2="#f1ece0";
+    const y=H(x,z),R=2.6+r()*.8,h=2.4,c1=(p.ncols||["#b8312a","#2e4f8a","#7a2a5a"])[k%3],c2="#f1ece0";
     for(let q=0;q<12;q++){const a=q/12*6.283;part(P,GB,q%2?c1:c2,x+Math.cos(a)*R,y+h/2,z+Math.sin(a)*R,2*R*Math.sin(Math.PI/12)+.06,h,.12,0,-(a+Math.PI/2),0)}
     part(P,GK,c1,x,y+h+1.2,z,R*2.35,2.4,R*2.35);
     for(let q=0;q<16;q++){const a=q/16*6.283;part(P,GB,q%2?c2:"#c9a24a",x+Math.cos(a)*(R+.1),y+h-.15,z+Math.sin(a)*(R+.1),.9,.45,.08,0,-(a+Math.PI/2),0)}
@@ -1444,6 +1531,47 @@ function oak(P,x,z,r,Y){
 }
 function grassTuft(P,r){const gc=["#7d8f45","#8a9a4c","#6b7d3a","#a59a55","#94a256","#b0a060"];for(let k=0;k<5;k++){const a=r()*6.283,d=r()*.3;part(P,GK4,gc[(r()*gc.length)|0],Math.cos(a)*d,.3,Math.sin(a)*d,.1,.6+r()*.5,.1,(r()-.5)*.7,0,(r()-.5)*.7)}}
 function ford(P,p,r){const w=CB._w[0];if(!w)return;const q=w.P.reduce((m,pt)=>Math.hypot(pt[0]-p.x,pt[1]-p.z)<Math.hypot(m[0]-p.x,m[1]-p.z)?pt:m,w.P[0]),wy=H(q[0],q[1])+w.d*.45;for(let i=0;i<46;i++){const x=p.x+(r()-.5)*w.w*1.8,z=p.z+(r()-.5)*5,s=.7+r()*.9;part(P,GD,["#8f897e","#a09a8e","#7a756c"][i%3],x,wy-.12,z,s,.45,s,r(),r()*3,0)}}
+function wlAt(x,z){for(const w of CB._w){if(w.lvl==null)continue;const bb=w.bb;if(x<bb[0]||x>bb[2]||z<bb[1]||z>bb[3])continue;if(polyD(x,z,w.P)[0]<w.w*.85)return w.lvl}return -99}
+function alongWall(pts,step,fn){const P=smooth(pts,step);for(let i=0;i<P.length-1;i++){const [x1,z1]=P[i],[x2,z2]=P[i+1],tx=x2-x1,tz=z2-z1,L=Math.hypot(tx,tz)||1;fn((x1+x2)/2,(z1+z2)/2,tx/L,tz/L,L,i,P.length-1)}}
+function landwalls(P,p,r){
+  const oc="#b9ac91",ic="#c4b79c",bc="#9a5a40",tc="#b3a68a";
+  alongWall(p.pts,2,(x,z,tx,tz,L,i,N)=>{
+    const nx=-tz,nz=tx,ry=Math.atan2(tx,tz),at=o=>[x+nx*o,z+nz*o];let a,b2,y;
+    [a,b2]=at(12.5);y=H(a,b2);part(P,GB,"#4a4334",a,y-.25,b2,5,.5,L+.06,0,ry,0);
+    [a,b2]=at(9.6);y=H(a,b2);part(P,GB,"#a89a80",a,y+.5,b2,.8,1.6,L+.06,0,ry,0);
+    [a,b2]=at(5);y=H(a,b2)-.4;part(P,GB,oc,a,y+2.7,b2,1.3,5.4,L+.06,0,ry,0);part(P,GB,bc,a,y+2.2,b2,1.34,.3,L+.06,0,ry,0);
+    if(i%2===0)part(P,GB,shade(oc,.9),a+tx*.4,y+5.7,b2+tz*.4,1.3,.6,.55,0,ry,0);
+    if(i%6===0){part(P,GB,tc,a+nx*.6,y+3.6,b2+nz*.6,3.2,7.2,3.2,0,ry,0);part(P,GB,shade(tc,.85),a+nx*.6,y+7.4,b2+nz*.6,3.5,.4,3.5,0,ry,0)}
+    [a,b2]=at(0);y=H(a,b2)-.4;part(P,GB,ic,a,y+4.3,b2,2.2,8.6,L+.06,0,ry,0);for(const hb of [2.6,5.2,7.6])part(P,GB,bc,a,y+hb,b2,2.26,.35,L+.06,0,ry,0);
+    part(P,GB,shade(ic,.9),a+nx*.8+tx*.4,y+9,b2+nz*.8+tz*.4,.6,.8,.6,0,ry,0);part(P,GB,shade(ic,.9),a+nx*.8-tx*.6,y+9,b2+nz*.8-tz*.6,.6,.8,.6,0,ry,0);
+    if(i%6===3){const oct=(i/6|0)%2;if(oct)part(P,GC,tc,a+nx*1.2,y+6,b2+nz*1.2,5,12,5);else part(P,GB,tc,a+nx*1.2,y+6,b2+nz*1.2,4.6,12,4.6,0,ry,0);part(P,GB,shade(tc,.85),a+nx*1.2,y+12.2,b2+nz*1.2,5.2,.5,5.2,0,ry,0);for(const [ex,ez] of [[-1,-1],[1,-1],[-1,1],[1,1]])part(P,GB,shade(tc,.9),a+nx*1.2+ex*2,y+12.8,b2+nz*1.2+ez*2,.7,.8,.7);part(P,GB,"#2a2018",a+nx*3.5,y+8,b2+nz*3.5,.08,.9,.3,0,ry,0)}
+  });
+  for(const g of p.gates||[]){const y=H(g[0],g[1])-.4,ry=g[2]||0;part(P,GB,"#2a2018",g[0]+.2,y+2,g[1],2.4,4,2.4,0,ry,0);part(P,GB,"#8a7a62",g[0]+8,y+.6,g[1],9,.4,3,0,ry,0)}
+  const bb=bbox(p.pts,1);AV.push([bb[0]-15,bb[1],bb[2]+3,bb[3]]);
+}
+function seawall(P,p,r){
+  const c="#bcae92";alongWall(p.pts,2,(x,z,tx,tz,L,i)=>{const ry=Math.atan2(tx,tz),y=H(x,z)-.4;part(P,GB,c,x,y+2.4,z,1.3,4.8,L+.06,0,ry,0);if(i%2===0)part(P,GB,shade(c,.9),x,y+5.1,z,1.3,.6,.55,0,ry,0);if(i%8===0){part(P,GB,shade(c,.95),x,y+3.6,z,3.2,7.2,3.2,0,ry,0);part(P,GB,shade(c,.85),x,y+7.4,z,3.5,.4,3.5,0,ry,0)}});
+}
+function hagia(P,x,z,r){
+  const y=H(x,z)-.3,c="#c9a27e",c2="#b58a66",dm="#7f8a86";
+  part(P,GB,c,x,y+4,z,24,8,22);part(P,GB,c2,x,y+8.5,z,16,1.4,16);part(P,GC,c,x,y+10,z,13,2.4,13);part(P,GS,dm,x,y+11.4,z,13.6,6.5,13.6);
+  for(let k=0;k<16;k++){const a=k/16*6.283;part(P,GB,"#2a2018",x+Math.cos(a)*6.55,y+10.2,z+Math.sin(a)*6.55,.6,.9,.08,0,-(a+Math.PI/2),0)}
+  for(const s of [-1,1]){part(P,GS,dm,x+s*8,y+8.6,z,9,4.6,10);part(P,GS,dm,x+s*12.5,y+6.6,z,5,3,6)}
+  for(const [dx,dz] of [[-9,-9],[9,-9],[-9,9],[9,9]])part(P,GB,c2,x+dx,y+6.2,z+dz,4,12.4,4);
+  part(P,GB,c,x-15,y+3,z,4,6,20);part(P,GB,shade(c,.8),x-15,y+6.2,z,4.4,.5,20.4);part(P,GB,"#2a2018",x-17.05,y+1.6,z,.1,3,2);
+  part(P,GB,"#d8c8a8",x-24,y+.2,z,12,.2,18);AV.push([x-31,z-13,x+16,z+13]);
+}
+function hippodrome(P,x,z,r){const y=H(x,z)-.3,c="#b8a98e";part(P,GB,"#cdbd9b",x,y+.15,z,52,.2,14);for(const s of [-1,1])part(P,GB,c,x,y+1.6,z+s*7.5,52,3.2,2.6);part(P,GC,c,x+26,y+1.6,z,15,3.2,15);part(P,GB,"#9a8c74",x,y+.6,z,36,1,1.2);for(const dx of [-12,0,12])part(P,GK4,"#c9b8a0",x+dx,y+4,z,.9,7,.9);AV.push([x-27,z-10,x+34,z+10])}
+function galataTower(P,x,z){const y=H(x,z)-.3,c="#bfb3a0";part(P,GC,c,x,y+9,z,5.4,18,5.4);part(P,GC,shade(c,.9),x,y+18.4,z,6.4,.8,6.4);part(P,GK,"#7a4a3a",x,y+20.8,z,6,4.2,6);for(let k=0;k<8;k++){const a=k/8*6.283;part(P,GB,"#2a2018",x+Math.cos(a)*2.72,y+14,z+Math.sin(a)*2.72,.5,1.2,.08,0,-(a+Math.PI/2),0)}AV.push([x-5,z-5,x+5,z+5])}
+function cannons(P,p,r){for(const [x,z,big] of p.pts){const y=H(x,z),L=big?10:4.6,R=big?1.15:.55;part(P,GB,"#6a4f33",x-L*.1,y+.4,z,L*.9,.8,R*3.2);part(P,GC,"#8f6c38",x,y+.9+R,z,R*2,L,R*2,0,0,Math.PI/2);part(P,GC,"#6f5228",x+L/2,y+.9+R,z,R*2.4,.5,R*2.4,0,0,Math.PI/2);part(P,GC,"#2a2018",x+L/2+.26,y+.9+R,z,R*1.4,.05,R*1.4,0,0,Math.PI/2);for(let k=0;k<3;k++)part(P,GB,"#7a5c3a",x+L/2+3.2,y+1.3,z+(k-1)*2.2,.4,2.6,2,0,0,0);for(let k=0;k<4;k++)part(P,GS,"#6f6a63",x-L/2-1+r()*2,y+.4,z+R*2+1+r(),.8,.8,.8)}}
+function breach(P,p,r){for(let k=0;k<22;k++){const x=p.x+(r()-.5)*6,z=p.z+(r()-.5)*18,y=H(x,z);part(P,GD,["#b9ac91","#a89a80","#c4b79c","#8a7d66"][k%4],x,y+.4+r()*.8,z,1.2+r()*1.6,1+r(),1.2+r()*1.6,r()*3,r()*3,0)}for(let k=0;k<14;k++){const z=p.z-8+k*1.2,x=p.x+3.5;part(P,GC,"#6a4f33",x,H(x,z)+1.3,z,.22,2.6,.22,0,0,(r()-.5)*.2);if(k%3===0)part(P,GC,"#7a5c3a",x+1,H(x+1,z)+.6,z,.9,1.2,.9)}}
+function pontoon(P,p,r){const w=CB._w.find(q=>q.lvl!=null);const lv=w?w.lvl:0;alongWall(p.pts,1.6,(x,z,tx,tz,L)=>{const ry=Math.atan2(tx,tz);part(P,GC,"#5a4330",x,lv+.1,z,1.2,3.6,1.2,0,ry,Math.PI/2);part(P,GB,"#7a5c3a",x,lv+.75,z,3.4,.18,L+.05,0,ry,0)})}
+function chainBoom(P,p,r){const w=CB._w.find(q=>q.lvl!=null);const lv=w?w.lvl:0;alongWall(p.pts,1.4,(x,z,tx,tz,L,i)=>{const ry=Math.atan2(tx,tz);part(P,GB,"#6a4f33",x,lv+.15,z,.9,.5,1.1,0,ry,0);part(P,GB,"#2a2a2a",x,lv+.42,z,.12,.12,L+.05,0,ry,0)});for(const pt of [p.pts[0],p.pts[p.pts.length-1]]){const y=H(pt[0],pt[1]);part(P,GB,"#b3a68a",pt[0],y+3,pt[1],3,6,3)}}
+function shipGeo(col){const P=[],c=LC(col);
+  part(P,GB,"#4a3424",0,.15,0,1.7,1.1,7);part(P,GB,"#5a4030",0,.75,0,1.9,.15,7.2);part(P,GK4,"#4a3424",0,.3,-4.1,1.2,1.6,1.2,-Math.PI/2,0,0);part(P,GB,"#5a4030",0,1.3,2.9,1.6,1.1,1.4);
+  part(P,GC,"#6a4f33",0,3.6,-.6,.16,6,.16);part(P,GB,"#d8cfb8",0,4.4,-.6,4.6,3.2,.06);part(P,GB,c,0,5.4,-.6,4.62,.8,.08);part(P,GB,c,0,6.9,-.6,.06,.6,.9);
+  for(const s of [-1,1])for(let k=0;k<7;k++)part(P,GB,"#3a2a1c",s*1.6,.3,-2.6+k*.85,1.8,.06,.1,0,0,s*.45);
+  return merge(P)}
 function mkProp(p,r,canals){
   const P=[];let obj=null;
   if(p.k==="city"||p.k==="village"){const cols=p.k==="city"?["#d9c3a0","#cdb38a","#e3d1ae","#c7a77e"]:["#cfc1a4","#bfae8f","#d9cdb3"];let made=0;for(let t=0;t<p.n*5&&made<p.n;t++){const a=r()*6.283,d=Math.sqrt(r())*p.r,x=p.x+Math.cos(a)*d,z=p.z+Math.sin(a)*d;if(blocked(x,z,1.7))continue;house(P,x,z,r,cols);made++}}
@@ -1452,6 +1580,15 @@ function mkProp(p,r,canals){
   if(p.k==="acacias"){let made=0;for(let t=0;t<p.n*14&&made<p.n;t++){const x=(r()-.5)*230,z=(r()-.5)*230;if(Math.abs(x)<64&&Math.abs(z)<60)continue;if(blockedV(x,z,1.2))continue;VPOS.acacia.push([x,z]);made++}}
   if(p.k==="grove"){for(let i=0;i<p.rows;i++)for(let j=0;j<p.cols;j++){const x=p.x+(j-(p.cols-1)/2)*p.sp+(r()-.5),z=p.z+(i-(p.rows-1)/2)*p.sp+(r()-.5);VPOS.tree.push([x,z])}AV.push([p.x-p.cols*p.sp/2-2,p.z-p.rows*p.sp/2-2,p.x+p.cols*p.sp/2+2,p.z+p.rows*p.sp/2+2])}
   if(p.k==="town")town(P,p,r);
+  if(p.k==="landwalls")landwalls(P,p,r);
+  if(p.k==="seawall")seawall(P,p,r);
+  if(p.k==="hagia")hagia(P,p.x,p.z,r);
+  if(p.k==="hippodrome")hippodrome(P,p.x,p.z,r);
+  if(p.k==="galata")galataTower(P,p.x,p.z);
+  if(p.k==="cannons")cannons(P,p,r);
+  if(p.k==="breach")breach(P,p,r);
+  if(p.k==="pontoon")pontoon(P,p,r);
+  if(p.k==="chain")chainBoom(P,p,r);
   if(p.k==="mill")mill(P,p.x,p.z,r);
   if(p.k==="ford")ford(P,p,r);
   if(p.k==="grass"){let made=0;for(let t=0;t<p.n*2&&made<p.n;t++){const x=(r()-.5)*290,z=(r()-.5)*290;if(blocked(x,z,1.05)||slope(x,z)>.6)continue;VPOS.grass.push([x,z,.6+r()*.7]);made++}}
@@ -1475,9 +1612,9 @@ function mkProp(p,r,canals){
   return obj;
 }
 function waterNrm(){const S=128,c=document.createElement("canvas");c.width=c.height=S;const x=c.getContext("2d"),im=x.createImageData(S,S),T=6.283/S,hh=(i,j)=>Math.sin(i*T*3+Math.sin(j*T*2)*1.5)*.5+Math.sin(j*T*5+i*T*2)*.35+Math.sin((i+j)*T*7)*.2+Math.sin((i-2*j)*T*4)*.15;for(let j=0;j<S;j++)for(let i=0;i<S;i++){const dx=(hh(i+1,j)-hh(i-1,j))*3,dz=(hh(i,j+1)-hh(i,j-1))*3,n=Math.hypot(dx,dz,1),o=(j*S+i)*4;im.data[o]=(-dx/n*.5+.5)*255;im.data[o+1]=(-dz/n*.5+.5)*255;im.data[o+2]=(1/n*.5+.5)*255;im.data[o+3]=255}x.putImageData(im,0,0);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;return t}
-const WATER=new THREE.MeshPhongMaterial({color:LC("#2c6870"),specular:new THREE.Color(.22,.24,.26),shininess:60,normalMap:waterNrm(),normalScale:new THREE.Vector2(.28,.28),transparent:true,opacity:.86});WATER.userData.keep=true;
+const WATER=new THREE.MeshPhongMaterial({color:LC("#2c6870"),specular:new THREE.Color(.22,.24,.26),shininess:60,normalMap:waterNrm(),normalScale:new THREE.Vector2(.28,.28),transparent:true,opacity:.86});WATER.userData.keep=true;const WATERC=WATER.color.clone();
 function buildWater(b,canals,P,r){
-  const list=b._w.map(w=>({P:w.P,hw:w.w*.8,Y:w.P.map(([x,z])=>H(x,z)+w.d*.45)})).concat(canals.map(c=>{const Pp=smooth(c.P,1);return {P:Pp,hw:c.hw,Y:Pp.map(([x,z])=>H(x,z)+(c.yo||.12)),nb:c.nb,canal:1}}));
+  const list=b._w.map(w=>({P:w.P,hw:w.w*.8,sea:w.lvl!=null,Y:w.P.map(([x,z])=>w.lvl!=null?w.lvl:H(x,z)+w.d*.45)})).concat(canals.map(c=>{const Pp=smooth(c.P,1);return {P:Pp,hw:c.hw,Y:Pp.map(([x,z])=>H(x,z)+(c.yo||.12)),nb:c.nb,canal:1}}));
   if(!list.length)return null;
   let nv=0;for(const w of list)nv+=w.P.length*2;
   const pos=new Float32Array(nv*3),uv=new Float32Array(nv*2),ind=[];let o=0;
@@ -1485,7 +1622,7 @@ function buildWater(b,canals,P,r){
     for(let i=0;i<n;i++){const a=w.P[Math.max(0,i-1)],c=w.P[Math.min(n-1,i+1)];let tx=c[0]-a[0],tz=c[1]-a[1];const tl=Math.hypot(tx,tz)||1;tx/=tl;tz/=tl;const nx=-tz,nz=tx,x=w.P[i][0],z=w.P[i][1];if(i>0)s+=Math.hypot(x-w.P[i-1][0],z-w.P[i-1][1]);
       for(let k=0;k<2;k++){const sg=k?1:-1,v=o+i*2+k;pos[v*3]=x+nx*w.hw*sg;pos[v*3+1]=w.Y[i];pos[v*3+2]=z+nz*w.hw*sg;uv[v*2]=k*w.hw*.35;uv[v*2+1]=s/6}
       if(w.canal&&!w.nb)for(const sg of [-1,1])part(P,GB,"#8f7452",x+nx*(w.hw+.28)*sg,H(x+nx*(w.hw+.28)*sg,z+nz*(w.hw+.28)*sg)+.12,z+nz*(w.hw+.28)*sg,.36,.3,1.08,0,Math.atan2(tx,tz),0);
-      if(!w.canal&&i%2===0)for(const sg of [-1,1]){if(r()>.6)continue;const off=w.hw*(1.05+r()*.5),bx=x+nx*off*sg,bz=z+nz*off*sg,by=H(bx,bz);const nr=2+((r()*3)|0);for(let q=0;q<nr;q++)part(P,GK,["#6d7a3c","#7f8b45","#5d6a33","#8c8a4a"][(r()*4)|0],bx+(r()-.5)*.8,by+.6,bz+(r()-.5)*.8,.16,1.1+r()*1.1,.16,(r()-.5)*.3,0,(r()-.5)*.3);if(r()<.2)part(P,GD,"#8a8170",bx+(r()-.5),by+.15,bz+(r()-.5),.7,.5,.7,r(),r(),0)}
+      if(!w.canal&&!w.sea&&i%2===0)for(const sg of [-1,1]){if(r()>.6)continue;const off=w.hw*(1.05+r()*.5),bx=x+nx*off*sg,bz=z+nz*off*sg,by=H(bx,bz);const nr=2+((r()*3)|0);for(let q=0;q<nr;q++)part(P,GK,["#6d7a3c","#7f8b45","#5d6a33","#8c8a4a"][(r()*4)|0],bx+(r()-.5)*.8,by+.6,bz+(r()-.5)*.8,.16,1.1+r()*1.1,.16,(r()-.5)*.3,0,(r()-.5)*.3);if(r()<.2)part(P,GD,"#8a8170",bx+(r()-.5),by+.15,bz+(r()-.5),.7,.5,.7,r(),r(),0)}
     }
     for(let i=0;i<n-1;i++){const a=o+i*2;ind.push(a,a+1,a+2,a+1,a+3,a+2)}o+=n*2}
   const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.BufferAttribute(pos,3));g.setAttribute("uv",new THREE.BufferAttribute(uv,2));g.setIndex(ind);g.computeVertexNormals();
@@ -1513,7 +1650,7 @@ function buildTrench(b,r){
   trenchMesh.userData={from:0,to:99,k:"tm"};trenchDeco.userData={from:0,to:99,k:"td"};propG.add(trenchMesh,trenchDeco);
 }
 let propG=new THREE.Group();scene.add(propG);
-const PRI={clear:-1,church:0,mill:0,ford:0,grass:9,fortress:0,tombs:0,pavilions:2,mosque:0,fort:0,hawd:0,fields:1,grove:1,towers:2,town:2.5,city:3,village:3,wells:3,hut:3,camp:3,palms:4,trees:4,acacias:5};
+const PRI={clear:-1,landwalls:-.5,seawall:-.5,hagia:0,hippodrome:0,galata:0,church:0,mill:0,ford:0,grass:9,fortress:0,tombs:0,pavilions:2,mosque:0,fort:0,hawd:0,fields:1,grove:1,towers:2,town:2.5,city:3,village:3,wells:3,hut:3,camp:3,palms:4,trees:4,acacias:5};
 function buildProps(b){
   scene.remove(propG);disposeAll(propG);propG=new THREE.Group();const r=rng(b.seed*97);AV=[];CLR=[];VPOS={palm:[],acacia:[],tree:[],oak:[],grass:[]};CB=b;
   const canals=[],P=[];
@@ -1572,7 +1709,7 @@ function placeLabel(e,x,y,z,op,off){V.set(x,y,z).project(camera);if(V.z>1||op<.0
 function buildGroups(b){
   for(const g of G){scene.remove(g.mesh);g.mesh.geometry.dispose();g.mesh.material.dispose();g.lab.remove();for(const f of g.flags){scene.remove(f);disposeAll(f)}if(g.ban){scene.remove(g.ban);disposeAll(g.ban);g.bl.remove()}}
   G=b.groups.map(d=>{
-    const mesh=new THREE.InstancedMesh(d.cav?cavGeo(COL[d.col]):infGeo(COL[d.col]),new THREE.MeshStandardMaterial({vertexColors:true,roughness:.75}),d.n);
+    const mesh=new THREE.InstancedMesh(d.ship?shipGeo(COL[d.col]):d.cav?cavGeo(COL[d.col]):infGeo(COL[d.col]),new THREE.MeshStandardMaterial({vertexColors:true,roughness:.75}),d.n);
     mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);mesh.castShadow=true;mesh.receiveShadow=true;mesh.frustumCulled=false;scene.add(mesh);
     const r=rng(d.n*31+d.name.length),jx=new Float32Array(d.n),jz=new Float32Array(d.n),jr=new Float32Array(d.n);for(let i=0;i<d.n;i++){jx[i]=r()-.5;jz[i]=r()-.5;jr[i]=(r()-.5)*.25}
     const nf=d.fl??Math.max(1,Math.min(5,Math.round(d.n/60))),flags=[];for(let k=0;k<nf;k++){const f=mkFlag(COL[d.col]);scene.add(f);flags.push(f)}
@@ -1776,7 +1913,7 @@ function frame(now){
     for(let i=0;i<n;i++){
       const x=g.fx[i]+(g.tx[i]-g.fx[i])*k,z=g.fz[i]+(g.tz[i]-g.fz[i])*k,s=g.fs[i]+(g.ts[i]-g.fs[i])*k;g.cx[i]=x;g.cz[i]=z;g.cs[i]=s;
       const jx=x+Math.sin(time*4+i*2.1)*amp,jz=z+Math.cos(time*3.3+i*1.3)*amp;
-      dmy.position.set(jx,H(jx,jz)-.04+Math.abs(Math.sin(time*9+i))*bob,jz);dmy.rotation.set(0,g.ca+g.jr[i]*(g.st.lo?2:1),0);dmy.scale.setScalar(Math.max(s,.0001));dmy.updateMatrix();g.mesh.setMatrixAt(i,dmy.matrix);
+      dmy.position.set(jx,(g.d.ship?Math.max(H(jx,jz),wlAt(jx,jz)-.3):H(jx,jz)-.04)+(g.d.ship?Math.sin(time*1.5+i)*.08:Math.abs(Math.sin(time*9+i))*bob),jz);dmy.rotation.set(0,g.ca+g.jr[i]*(g.st.lo?2:1),0);dmy.scale.setScalar(Math.max(s,.0001));dmy.updateMatrix();g.mesh.setMatrixAt(i,dmy.matrix);
     }
     g.mesh.instanceMatrix.needsUpdate=true;
     for(const key in g.cC)g.cC[key]=g.fC[key]+(g.tC[key]-g.fC[key])*k;
@@ -1793,7 +1930,7 @@ function frame(now){
     if(u.pulse){p.scale.setScalar(1+Math.sin(time*3)*.06);p.material.opacity=.6+Math.sin(time*3)*.3}
   }
   if(TB){const f=ph===0?growT:1;setTrench(f);if(trenchDeco)trenchDeco.visible=f>=.999}
-  WATER.normalMap.offset.y-=dt*.05;WATER.normalMap.offset.x=Math.sin(time*.3)*.02;
+  WATER.color.copy(WATERC).multiplyScalar(.4+.6*(1-todC.st));  WATER.normalMap.offset.y-=dt*.05;WATER.normalMap.offset.x=Math.sin(time*.3)*.02;
   for(const m of arrowMats)m.opacity=.9*Math.min(1,k*1.3);
   for(const t of arrowTex)t.offset.x-=dt*.9;
   stepFx(dt);dU.col.value.set("#d9c6a2").lerp(todC.top,.35*todC.st);stepDust(dt);stepFX2(dt);
