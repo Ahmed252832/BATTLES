@@ -38,3 +38,10 @@ Positions and movements are simplified reconstructions from the traditional sira
 ## How the story is told
 
 Each battle opens with a short card: who, where, why and what to watch for. Press **Start the story** and short, plain sentences appear one at a time while the armies move. The camera goes to whatever the sentence is about, names are coloured by side, hard words are explained, and the story can be read aloud. More detail for each step is under "More about this step".
+
+## Visual upgrade (Dec 2026)
+- Cinematic post-processing: bloom on fires, flashes and tracers; filmic (ACES) colour grade; vibrance, warm highlights, cool shadows, vignette.
+- New sky with a glowing sun and drifting procedural clouds; cloud cover changes with time of day and weather.
+- Richer water and more vivid day, dawn and dusk palettes.
+- Team-coloured glow on the ground under each army, so sides read at a glance.
+- Home page cards now show real 3D snapshots of each battle (in `thumbs/`), with a hover zoom; loading screens show the battle behind a dark veil.
