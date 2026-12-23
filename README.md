@@ -19,3 +19,7 @@ The 3D view uses [three.js](https://threejs.org) r128, loaded from a CDN, so an 
 ## Sources and accuracy
 
 Positions and movements are simplified reconstructions from the traditional sira and maghazi accounts (Ibn Ishaq, al-Waqidi, Ibn Sa'd) and the hadith collections. Terrain and distances are schematic, and troop numbers are approximate.
+
+## Modern battles
+
+- **Battle of Stalingrad (1942–43)**: twelve steps from Operation Blue to the German surrender, with the ruined city, the factories, Mamayev Kurgan, the Volga crossings, Operation Uranus and the winter pocket.

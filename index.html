@@ -137,6 +137,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,[t
   <h2>Later battles</h2>
   <p class="lead">Battles from later Islamic history, built in the same way.</p>
   <div class="cards" id="cards2"></div>
+  <h2 style="margin-top:44px">Modern battles</h2>
+  <p class="lead">Turning points of the 20th century, rebuilt in the same way.</p>
+  <div class="cards" id="cards3"></div>
 </div></section>
 <section class="sec" style="padding-top:0"><div class="in">
   <h2>How to explore</h2>
@@ -385,11 +388,11 @@ table.st{width:100%;border-collapse:collapse;font-size:15.5px}
 <section class="sec"><div class="in about">
   <div>
     <h2>What this is</h2>
-    <p>An interactive history of six campaigns from the life of the Prophet Muhammad (ﷺ): Badr, Uhud, the Trench, Khaybar, Mu’tah and Tabuk. Each is rebuilt as a 3D battle map with its terrain, towns, water and armies, told in steps, with a tactical view and a fact file. Later battles, Maritsa (1371) and the Conquest of Constantinople (1453), are built in the same way.</p>
+    <p>An interactive history of six campaigns from the life of the Prophet Muhammad (ﷺ): Badr, Uhud, the Trench, Khaybar, Mu’tah and Tabuk. Each is rebuilt as a 3D battle map with its terrain, towns, water and armies, told in steps, with a tactical view and a fact file. Later battles, Maritsa (1371) and the Conquest of Constantinople (1453), and the Battle of Stalingrad (1942–43) are built in the same way.</p>
     <h2>No people are shown</h2>
     <p>Out of respect, the Prophet (ﷺ), his companions and every other fighter appear only as formation stands, flags and labels. Animals, buildings and landscape are shown; people are not.</p>
     <h2>How the scenes were made</h2>
-    <p>Positions and movements are simplified reconstructions from the traditional accounts. Terrain is schematic and not to scale, and troop numbers are approximate; where the sources disagree, the text says so. One stand is roughly 10 fighters, except at Tabuk and Maritsa, where one stand is about 100, and Constantinople, where it is about 200, and the Byzantine army at Mu’tah and the defenders of Khaybar, which are drawn at a symbolic size. Al-Hijr is shown beside Tabuk, though it lies about 300 km to the south.</p>
+    <p>Positions and movements are simplified reconstructions from the traditional accounts. Terrain is schematic and not to scale, and troop numbers are approximate; where the sources disagree, the text says so. One stand is roughly 10 fighters, except at Tabuk and Maritsa, where one stand is about 100, Constantinople, where it is about 200, and Stalingrad, where a stand very roughly stands for 3,000 men, and the Byzantine army at Mu’tah and the defenders of Khaybar, which are drawn at a symbolic size. Al-Hijr is shown beside Tabuk, though it lies about 300 km to the south.</p>
     <p>The tactical zones explain the traditional accounts; their sizes and distances are illustrative. Where a detail comes from Quran commentary (tafsir) instead of the Quran itself, the label says so.</p>
     <h2>Keyboard</h2>
     <table class="keys"><tbody><tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Previous or next step</td></tr><tr><td><kbd>T</kbd></td><td>Tactical view on or off</td></tr><tr><td><kbd>Esc</kbd></td><td>Stop following an army</td></tr><tr><td>Double-click</td><td>Follow an army</td></tr></tbody></table>
@@ -404,6 +407,7 @@ table.st{width:100%;border-collapse:collapse;font-size:15.5px}
       <li><b>Ibn Sa‘d, al-Tabaqat al-Kabir</b><span>Biographies of the companions and campaign lists.</span></li>
       <li><b>Al-Tabari, Tarikh al-Rusul wa al-Muluk</b><span>The great early history that gathers many of these reports.</span></li>
       <li><b>Theophanes the Confessor, Chronographia</b><span>A Byzantine chronicle of the early 9th century that records Mu’tah.</span></li>
+      <li><b>For Stalingrad</b><span>Antony Beevor’s <i>Stalingrad</i>, David Glantz and Jonathan House’s <i>When Titans Clashed</i>, and Vasily Chuikov’s memoirs; casualty figures vary widely between sources.</span></li>
       <li><b>For Maritsa</b><span>Modern histories of the Ottoman Balkans, including John V. A. Fine’s and George Ostrogorsky’s; troop numbers there are especially uncertain.</span></li>
     </ul>
     <h2>Built with</h2>
@@ -430,10 +434,10 @@ table.st{width:100%;border-collapse:collapse;font-size:15.5px}
 <script>
 {
 const $=i=>document.getElementById(i);
-const COL={m:"#1f8a62",ar:"#7fd0a8",q:"#b8432f",q2:"#7d2418",g:"#cf7d26",b:"#5d4fa3",x:"#8f8a80"};
+const COL={m:"#1f8a62",ar:"#7fd0a8",q:"#b8432f",q2:"#7d2418",g:"#cf7d26",b:"#5d4fa3",x:"#8f8a80",su:"#b5302a",de:"#55606e",ro:"#9a8436"};
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const DUR=RM?0.01:2.6, HOLD=11;
-const TODN={day:"Day",dawn:"Dawn",dusk:"Evening",night:"Night",storm:"Night · storm"};
+const TODN={day:"Day",dawn:"Dawn",dusk:"Evening",night:"Night",storm:"Night · storm",winter:"Winter day"};
 function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 
 /* ====================== BATTLE DATA ====================== */
@@ -948,10 +952,138 @@ const B=[
   "The Ottomans now controlled the crossing between Europe and Asia and the route between the Black Sea and the Mediterranean.",
   "Many historians take 1453 as the end of the Middle Ages, and Greek scholars who fled west helped feed the Renaissance."],
  dk:["Mehmed II was only 21 when he took the city.","Rumeli Hisarı, the fortress Mehmed built to control the Bosphorus, went up in just a few months in 1452.","The scene compresses the city, Galata, Rumeli Hisarı and the waterways; distances and coastlines are simplified."]}
+,
+{id:"stalingrad",era:"modern",name:"Stalingrad",tt:"Battle of Stalingrad",year:"1942–43",date:"Second World War · 23 August 1942 – 2 February 1943",place:"Stalingrad (today Volgograd), on the Volga in the Soviet Union",
+ f:{ml:"Soviet Union",mc:COL.su,m:1140000,mt:"~1.1 million (Nov 1942)",e:1040000,et:"~1.0 million (Nov 1942)",en:"Germany & allies",ec:COL.de},
+ lg:[["Soviet forces","su"],["Axis forces","de"]],
+ sum:"Five months of fighting for the city on the Volga. The German 6th Army fought its way into the ruins, was encircled by the Soviet counter-offensive Operation Uranus, and surrendered in February 1943.",
+ cmd:"Soviet: Vasily Chuikov (62nd Army), Andrei Yeremenko (Stalingrad Front), Konstantin Rokossovsky (Don Front), with Georgy Zhukov and Aleksandr Vasilevsky planning the counter-offensive. Axis: General (later Field Marshal) Friedrich Paulus (6th Army), Hermann Hoth (4th Panzer Army), Erich von Manstein (Army Group Don).",
+ out:"Decisive Soviet victory. The German 6th Army was destroyed and about 91,000 men surrendered; the battle turned the war on the Eastern Front.",
+ cam:{p:[-150,118,160],t:[10,0,-6]},gr:["#a99d72","#6f6450","#8e8a5a"],seed:61,
+ bumps:[[46,-36,11,15],[-60,-96,4,40],[-104,64,5,40],[-20,126,3,30],[-40,-30,2.5,30],[-112,-130,4,30]],
+ water:[{pts:[[104,-200],[110,-120],[116,-40],[118,40],[114,120],[108,200]],w:22,d:3,lvl:-1.2},{pts:[[-150,-200],[-156,-90],[-148,10],[-158,110],[-150,200]],w:11,d:3,lvl:-1.2}],
+ roads:[{pts:[[-170,6],[-120,4],[-60,2],[-10,0],[30,2]],w:2.4},{pts:[[-60,-120],[-20,-84],[14,-60]],w:2},{pts:[[-80,120],[-30,100],[20,90]],w:2},{pts:[[150,-180],[152,0],[150,180]],w:2.2}],
+ props:[
+  {k:"elevator",x:68,z:88},{k:"station",x:48,z:2},{k:"pavlov",x:80,z:14},{k:"univermag",x:66,z:32},{k:"airfield",x:-62,z:2,n:4},{k:"watertowers",pts:[[44,-40],[49,-33]]},
+  {k:"rails",pts:[[42,-180],[42,-110],[38,-60],[36,-20],[38,20],[40,60],[44,120],[46,180]]},
+  {k:"factory",x:62,z:-152,w:36,d:16,seed:41,ch:5,to:0},{k:"factory",x:62,z:-152,w:36,d:16,seed:41,ch:5,ruin:.8,from:1},
+  {k:"factory",x:62,z:-120,w:34,d:16,seed:42,to:0},{k:"factory",x:62,z:-120,w:34,d:16,seed:42,ruin:.8,from:1},
+  {k:"factory",x:64,z:-88,w:32,d:16,seed:43,to:0},{k:"factory",x:64,z:-88,w:32,d:16,seed:43,ruin:.8,from:1},
+  {k:"oiltanks",pts:[[86,-64],[90,-56],[86,-48]]},
+  {k:"sblocks",x:23,z:-120,w:38,d:100,bs:8,seed:21,fl:2,to:0},{k:"sblocks",x:23,z:-120,w:38,d:100,bs:8,seed:21,fl:2,ruin:.85,from:1},
+  {k:"sblocks",x:68,z:26,w:44,d:88,bs:8,seed:22,fl:3,to:0},{k:"sblocks",x:68,z:26,w:44,d:88,bs:8,seed:22,fl:3,ruin:.85,from:1},
+  {k:"sblocks",x:69,z:122,w:42,d:96,bs:8,seed:23,fl:3,to:0},{k:"sblocks",x:69,z:122,w:42,d:96,bs:8,seed:23,fl:3,ruin:.8,from:1},
+  {k:"sblocks",x:72,z:-62,w:26,d:14,bs:8,seed:24,fl:2,to:0},{k:"sblocks",x:72,z:-62,w:26,d:14,bs:8,seed:24,fl:2,ruin:.85,from:1},
+  {k:"sblocks",x:18,z:34,w:34,d:70,bs:8,seed:25,fl:2,to:0},{k:"sblocks",x:18,z:34,w:34,d:70,bs:8,seed:25,fl:2,ruin:.9,from:1},
+  {k:"sblocks",kind:"wood",x:18,z:-55,w:30,d:30,seed:32,to:0},{k:"sblocks",kind:"wood",x:18,z:-55,w:30,d:30,seed:32,ruin:1,from:1},
+  {k:"sblocks",kind:"wood",x:-2,z:-10,w:20,d:20,seed:34,to:0},{k:"sblocks",kind:"wood",x:-2,z:-10,w:20,d:20,seed:34,ruin:1,from:1},
+  {k:"sblocks",kind:"wood",x:24,z:126,w:40,d:90,seed:33,to:0},{k:"sblocks",kind:"wood",x:24,z:126,w:40,d:90,seed:33,ruin:1,from:1},
+  {k:"sblocks",kind:"wood",x:-124,z:24,w:22,d:20,seed:35},{k:"sblocks",kind:"wood",x:168,z:-10,w:14,d:40,seed:36},
+  {k:"pontoon",pts:[[-166,6],[-132,6]]},
+  {k:"fieldguns",pts:[[148,-120],[150,-80],[148,-40],[152,0],[148,40,"k"],[150,80,"k"],[154,-60,"k"],[150,120]]},
+  {k:"rubble",x:56,z:-20,w:66,d:320,n:260,seed:9,from:1},
+  {k:"steelwreck",pts:[[48,-140,.5],[34,-104,2],[20,-60,1],[-20,-30,3],[30,60,4]],from:5},{k:"steelwreck",pts:[[-110,-140,1],[-96,-150,2.5],[-50,150,3],[-120,140,.4],[-60,20,2],[-30,-10,5]],from:8},
+  {k:"fires",pts:[[60,-150],[58,-120],[66,-90],[86,-58],[88,-64],[70,30],[60,50],[74,100],[66,-6],[30,-100],[20,30],[60,120],[76,70]],from:1,to:2,big:1},
+  {k:"fires",pts:[[64,-30],[70,20],[60,90],[50,-120]],from:3,to:4},{k:"fires",pts:[[60,-150],[58,-120],[66,-90]],from:5,to:6,big:1},
+  {k:"fires",pts:[[-110,-144],[-40,158]],from:7,to:7,big:1},{k:"fires",pts:[[20,-20],[40,10],[-20,0],[30,-60]],from:10,to:10},
+  {k:"clear",r:[-4,-182,98,182]},{k:"clear",r:[-74,-34,-50,36]},{k:"clear",r:[140,-130,160,130]},
+  {k:"trees",kind:"tree",x:166,z:-110,n:40,r:26,r0:0},{k:"trees",kind:"tree",x:166,z:60,n:50,r:30,r0:0},{k:"trees",kind:"tree",x:164,z:150,n:24,r:20,r0:0},
+  {k:"trees",kind:"oak",x:-60,z:-150,n:20,r:24,r0:0},{k:"trees",kind:"oak",x:-130,z:-60,n:24,r:30,r0:0},{k:"trees",kind:"tree",x:-170,z:90,n:24,r:20,r0:0},{k:"grass",n:1800}],
+ places:[{t:"The Volga",x:126,z:-150,d:"Europe’s longest river, about 1.5 km wide here. Every soldier and shell for the defenders came across it."},{t:"Mamayev Kurgan",x:46,z:-38,d:"An ancient burial mound, the highest point in the city, fought over from September to January."},{t:"Tractor Factory",x:62,z:-160,d:"The Dzerzhinsky Tractor Factory, which built tanks until the fighting reached it in October."},{t:"Barrikady",x:62,z:-128,d:"The Barrikady gun factory."},{t:"Red October",x:64,z:-96,d:"The Red October steel works."},{t:"Central Station",x:44,z:-6,d:"Stalingrad-1 station changed hands many times in September."},{t:"Pavlov’s House",x:80,z:10,d:"A four-storey apartment building held by Sergeant Yakov Pavlov’s platoon for 58 days."},{t:"Univermag",x:66,z:26,d:"The central department store; its basement became Paulus’s last headquarters."},{t:"Grain elevator",x:68,z:72,d:"A huge concrete silo in the south of the city, defended floor by floor in September."},{t:"Don & Kalach",x:-150,z:-8,d:"The Don river and the town of Kalach, where the Soviet pincers met. Much closer than the real 70 km."},{t:"Pitomnik airfield",x:-62,z:-30,d:"The main airfield of the pocket during the airlift; lost on 16 January 1943."},{t:"East-bank guns",x:156,z:-90,d:"Soviet artillery and Katyusha rockets on the east bank, out of reach of German tanks."},{t:"Beketovka",x:64,z:160,d:"The southern suburb held by the 64th Army throughout the battle."}],
+ groups:[
+  {name:"German 6th Army (infantry)",col:"de",mod:1,n:64,c:12,sp:1.7,fl:3,i:"Germany’s largest field army, under General Friedrich Paulus. Here one stand is very roughly 3,000 men; stands show where forces were, not their exact size.",s:[{x:-118,z:-6,a:-90,l:"German 6th Army crosses the Don"},{x:-56,z:-6,a:-90},{x:-14,z:-16,a:-90,l:"6th Army closes on the city"},{x:26,z:-18,a:-90,lo:1.3,f:1,l:"Germans storm the centre"},{x:44,z:24,c:10,a:-90,lo:1.4,f:1,l:"Street fighting in the centre"},{x:32,z:-118,c:10,a:-90,lo:1.4,f:1,l:"Assault on the factories"},{x:46,z:-100,c:10,a:-90,lo:1.4,f:1,l:"Operation Hubertus"},{x:34,z:-30,a:-90,lo:1.3,l:"6th Army still in the city"},{x:18,z:-20,a:-90,lo:1.3,l:"6th Army trapped"},{x:12,z:-14,a:-90,lo:1.4,l:"Starving in the pocket"},{x:30,z:-20,c:10,a:90,lo:1.5,n:36,f:1,l:"The pocket is crushed"},{x:40,z:0,o:0}]},
+  {name:"Panzer divisions",col:"de",tank:1,n:24,c:6,sp:3.2,fl:2,i:"German tank units of the 6th Army’s XIV Panzer Corps.",s:[{x:-122,z:-44,a:-90,l:"Panzers"},{x:-50,z:-110,a:-120,l:"XIV Panzer Corps drives east"},{x:76,z:-168,a:-90,l:"Panzers reach the Volga at Rynok"},{x:16,z:-70,a:-90,l:""},{x:20,z:-80,a:-90,l:""},{x:44,z:-140,a:-90,f:1,l:"Panzers at the Tractor Factory"},{x:40,z:-136,a:-90,l:""},{x:-40,z:-50,a:90,l:"Panzers turn west"},{x:-76,z:-24,a:90,l:""},{x:-88,z:40,a:135,l:"Waiting for a breakout order"},{x:-20,z:0,a:90,n:10,lo:1.3,l:""},{x:-20,z:0,o:0}]},
+  {name:"4th Panzer Army",col:"de",mod:1,n:30,c:10,sp:1.7,fl:2,i:"Hermann Hoth’s army, attacking from the south-west.",s:[{x:-80,z:130,a:-60,l:"4th Panzer Army from the south-west"},{x:-24,z:124,a:-70},{x:22,z:124,a:-70,l:""},{x:46,z:100,a:-90,f:1,lo:1.3,l:"Fighting for the southern city"},{x:50,z:84,a:-90,f:1,lo:1.3,l:"The grain elevator falls"},{x:46,z:78,a:-90,lo:1.3,l:""},{x:46,z:78,a:-90,lo:1.3,l:""},{x:36,z:70,a:-90,lo:1.3,l:""},{x:20,z:60,a:-90,lo:1.3,l:""},{x:10,z:56,a:-90,lo:1.4,l:""},{x:40,z:50,a:-90,lo:1.5,n:12,f:1,l:""},{x:40,z:50,o:0}]},
+  {name:"Romanian 3rd Army",col:"ro",mod:1,n:30,c:15,sp:1.7,fl:2,i:"Holding the long Don flank north-west of the city, with too few anti-tank guns.",s:[{x:-110,z:-150,o:0},{x:-110,z:-150,o:0},{x:-110,z:-150,o:0},{x:-110,z:-150,o:0},{x:-110,z:-150,a:0,l:"Romanian 3rd Army holds the Don flank"},{x:-110,z:-150,a:0,l:""},{x:-110,z:-150,a:0},{x:-116,z:-140,a:0,lo:1.6,f:1,n:20,l:"The Romanian front collapses"},{x:-150,z:-166,c:8,lo:2,n:8,l:""},{x:-170,z:-176,o:0},{x:-170,z:-176,o:0},{x:-170,z:-176,o:0}]},
+  {name:"Romanian 4th Army",col:"ro",mod:1,n:20,c:10,sp:1.7,fl:2,i:"Holding the steppe south of the city.",s:[{x:-40,z:162,o:0},{x:-40,z:162,o:0},{x:-40,z:162,o:0},{x:-40,z:162,o:0},{x:-40,z:162,a:180},{x:-40,z:162,a:180,l:""},{x:-40,z:162,a:180},{x:-46,z:160,a:180,lo:1.6,f:1,n:12,l:"Romanian 4th Army breaks"},{x:-90,z:172,lo:2,n:6,l:""},{x:-90,z:172,o:0},{x:-90,z:172,o:0},{x:-90,z:172,o:0}]},
+  {name:"Soviet 62nd Army",col:"su",mod:1,n:30,c:10,sp:1.7,fl:3,i:"The army that held the city, under Vasily Chuikov from 12 September.",s:[{x:-80,z:-12,a:90,l:"62nd Army falls back"},{x:-24,z:-12,a:90},{x:22,z:-14,a:90,l:"62nd Army falls back into the city"},{x:68,z:-30,c:20,a:90,lo:1.4,f:1,l:"62nd Army (Chuikov)"},{x:76,z:-40,c:26,a:90,lo:1.8,f:1,l:"Holding a strip by the Volga"},{x:80,z:-104,c:26,a:90,lo:1.6,f:1,l:"Defending the factories"},{x:84,z:-96,c:26,a:90,lo:1.5,n:22,f:1,l:"Pressed against the river"},{x:80,z:-70,c:26,a:90,lo:2,l:""},{x:80,z:-60,c:26,a:90,lo:2,l:""},{x:78,z:-60,c:26,a:90,lo:2,l:"62nd Army"},{x:60,z:-40,c:16,a:90,lo:1.5,f:1,l:"62nd Army attacks west"},{x:62,z:-20,c:16,lo:1.4,l:""}]},
+  {name:"Soviet 64th Army",col:"su",mod:1,n:20,c:10,sp:1.7,fl:2,i:"Held the southern suburbs around Beketovka.",s:[{x:-56,z:96,a:135,l:"64th Army"},{x:-6,z:106,a:135},{x:40,z:146,a:180,l:"64th Army holds the south"},{x:62,z:156,a:180,l:""},{x:62,z:156,a:180,l:""},{x:62,z:156,a:180,l:""},{x:62,z:156,a:180,l:""},{x:62,z:156,a:180,l:""},{x:62,z:156,a:180,l:""},{x:62,z:156,a:180,l:""},{x:52,z:110,a:0,f:1,lo:1.3,l:"64th Army attacks north"},{x:56,z:70,a:0,lo:1.3,l:""}]},
+  {name:"13th Guards Rifle Division",col:"su",mod:1,n:6,c:6,sp:1.7,fl:1,i:"About 10,000 men under General Alexander Rodimtsev, ferried across on 14–15 September; most were killed or wounded in the first days.",s:[{x:150,z:-6,o:0},{x:150,z:-6,o:0},{x:150,z:-6,o:0},{x:54,z:-30,a:90,f:1,l:"13th Guards cross and counter-attack"},{x:76,z:24,a:90,f:1,l:"13th Guards hold the centre"},{x:76,z:24,a:90,l:""},{x:76,z:24,a:90,l:""},{x:76,z:24,a:90,l:""},{x:76,z:24,a:90,l:""},{x:76,z:24,a:90,l:""},{x:66,z:24,a:90,f:1,l:""},{x:66,z:26,l:""}]},
+  {name:"Volga ferries",col:"su",boat:1,n:8,c:4,sp:5,fl:0,i:"Ferries, barges and boats of the Volga Flotilla, crossing mostly at night under fire.",s:[{x:124,z:0,o:0},{x:124,z:0,o:0},{x:124,z:0,o:0},{x:120,z:-8,a:90,l:"Ferries cross under fire"},{x:118,z:12,a:90,l:""},{x:116,z:-80,a:90,l:"Night crossings to the factories"},{x:118,z:-70,c:2,n:4,a:90,l:"Ice floes on the Volga"},{x:124,z:-40,o:0},{x:124,z:-40,o:0},{x:124,z:-40,o:0},{x:124,z:-40,o:0},{x:124,z:-40,o:0}]},
+  {name:"Southwestern and Don Fronts",col:"su",tank:1,n:30,c:6,sp:3.2,fl:2,i:"Soviet tank and rifle armies of the northern pincer of Operation Uranus.",s:[{x:-70,z:-176,o:0},{x:-70,z:-176,o:0},{x:-70,z:-176,o:0},{x:-70,z:-176,o:0},{x:-70,z:-176,o:0},{x:-70,z:-176,o:0},{x:-70,z:-176,o:0},{x:-96,z:-148,a:135,f:1,l:"Southwestern Front breaks through"},{x:-140,z:-16,a:180,l:"The pincers meet at Kalach"},{x:-118,z:-50,a:-90,l:"Holding the ring"},{x:-70,z:-50,a:-90,f:1,lo:1.2,l:"Don Front attacks (Operation Ring)"},{x:-30,z:-40,a:-90,l:""}]},
+  {name:"Stalingrad Front",col:"su",tank:1,n:24,c:6,sp:3.2,fl:2,i:"The southern pincer of Operation Uranus, under Andrei Yeremenko.",s:[{x:20,z:170,o:0},{x:20,z:170,o:0},{x:20,z:170,o:0},{x:20,z:170,o:0},{x:20,z:170,o:0},{x:20,z:170,o:0},{x:20,z:170,o:0},{x:-6,z:150,a:45,f:1,l:"Stalingrad Front strikes from the south"},{x:-140,z:26,a:90,l:""},{x:-104,z:122,a:135,f:1,l:"Blocking the relief"},{x:-46,z:50,a:-45,f:1,l:""},{x:-20,z:40,a:-45,l:""}]},
+  {name:"Luftwaffe",col:"de",air:1,n:12,c:4,sp:7,fl:0,i:"German bombers and transport aircraft. During the airlift they delivered only a fraction of the supplies needed.",s:[{x:-170,z:-40,o:0},{x:60,z:-10,a:-90,l:"Luftwaffe raid, 23 August"},{x:40,z:-120,a:-90,l:""},{x:30,z:-30,a:-60,l:"German air superiority"},{x:50,z:30,a:-90,l:""},{x:60,z:-110,a:-90,l:"Stukas over the factories"},{x:-100,z:-40,o:0},{x:-100,z:-40,o:0},{x:-110,z:20,a:-90,n:8,l:"Airlift to Pitomnik"},{x:-70,z:4,a:-90,n:6,l:"The airlift falls short"},{x:-150,z:40,o:0},{x:-150,z:40,o:0}]},
+  {name:"Manstein’s relief force",col:"de",tank:1,n:14,c:7,sp:3.2,fl:2,i:"The LVII Panzer Corps of Army Group Don, attacking from Kotelnikovo in Operation Winter Storm.",s:[{x:-172,z:176,o:0},{x:-172,z:176,o:0},{x:-172,z:176,o:0},{x:-172,z:176,o:0},{x:-172,z:176,o:0},{x:-172,z:176,o:0},{x:-172,z:176,o:0},{x:-172,z:176,o:0},{x:-172,z:176,o:0},{x:-122,z:146,a:-45,f:1,l:"Manstein’s relief, halted about 48 km away"},{x:-176,z:178,o:0},{x:-176,z:178,o:0}]},
+  {name:"Pavlov’s House",col:"su",mod:1,n:1,c:1,sp:1.7,fl:1,i:"Sergeant Yakov Pavlov’s platoon of the 42nd Guards Rifle Regiment.",s:[{x:80,z:8,o:0},{x:80,z:8,o:0},{x:80,z:8,o:0},{x:80,z:8,o:0},{x:80,z:8,l:"Pavlov’s House (58 days)"},{x:80,z:8,l:""},{x:80,z:8,l:""},{x:80,z:8,l:""},{x:80,z:8,o:0},{x:80,z:8,o:0},{x:80,z:8,o:0},{x:80,z:8,o:0}]},
+  {name:"Lyudnikov’s Island",col:"su",mod:1,n:2,c:2,sp:1.7,fl:1,i:"Colonel Ivan Lyudnikov’s 138th Rifle Division, cut off on a strip of riverbank behind the Barrikady factory from 11 November.",s:[{x:86,z:-122,o:0},{x:86,z:-122,o:0},{x:86,z:-122,o:0},{x:86,z:-122,o:0},{x:86,z:-122,o:0},{x:86,z:-122,o:0},{x:86,z:-122,l:"Lyudnikov’s Island"},{x:86,z:-122,l:""},{x:86,z:-122,l:""},{x:86,z:-122,l:""},{x:86,z:-122,o:0},{x:86,z:-122,o:0}]},
+  {name:"Prisoners",col:"x",mod:1,n:30,c:10,sp:1.7,fl:0,i:"About 91,000 Axis soldiers surrendered; only about 5,000–6,000 ever returned home.",s:[{x:30,z:6,o:0},{x:30,z:6,o:0},{x:30,z:6,o:0},{x:30,z:6,o:0},{x:30,z:6,o:0},{x:30,z:6,o:0},{x:30,z:6,o:0},{x:30,z:6,o:0},{x:30,z:6,o:0},{x:30,z:6,o:0},{x:30,z:6,o:0},{x:30,z:6,a:-90,lo:1.3,l:"About 91,000 prisoners"}]}
+ ],
+ ph:[
+  {t:"Operation Blue",tod:"day",n:"In summer 1942 Hitler’s offensive in southern Russia, Operation Blue, sent the German 6th Army under General Friedrich Paulus across the steppe towards Stalingrad, an industrial city stretched along the Volga. On 23 July Hitler made taking the city a goal in itself, and on 28 July Stalin’s Order No. 227, ‘Not one step back!’, forbade retreat without orders. In August Paulus beat Soviet forces west of Kalach and crossed the Don.",
+   w:"Stalingrad controlled the Volga, a vital route for oil and supplies, and it carried Stalin’s name.",ar:[{p:[[-176,-6],[-140,-6],[-106,-6]],c:"de"},{p:[[-176,-44],[-150,-44],[-130,-44]],c:"de"},{p:[[-94,-12],[-70,-12],[-50,-12]],c:"su"}],cam:{p:[-176,104,130],t:[-40,0,-10]}},
+  {t:"The Luftwaffe strikes",tod:"dusk",n:"On 23 August the Luftwaffe launched a massive raid on the city, and the bombing went on over the following days. Oil tanks burned, much of the city was reduced to rubble, and thousands of civilians were killed; many of the city’s people had not been evacuated.",
+   w:"The rubble later became a fortress for the defenders, where German tanks could not move freely.",ar:[{p:[[-60,-10],[0,-10],[40,-10]],c:"de"}],smoke:[[60,-150],[58,-120],[66,-90],[86,-58],[70,30],[60,50],[74,100],[66,-6],[30,-100],[20,30]],cam:{p:[150,74,70],t:[56,0,-20]}},
+  {t:"To the Volga",tod:"day",n:"The same day, the German XIV Panzer Corps broke through to the Volga at Rynok, just north of the city. The Soviet 62nd and 64th Armies fell back into Stalingrad itself, and on 12 September General Vasily Chuikov took command of the 62nd Army, with orders to hold the city at all costs.",
+   w:"With the river at their backs, the defenders had nowhere left to retreat.",ar:[{p:[[-50,-110],[10,-150],[70,-166]],c:"de"},{p:[[-24,-12],[0,-14],[18,-14]],c:"su"},{p:[[-6,106],[20,130],[36,144]],c:"su"}],smoke:[[60,-150],[66,-90],[70,30]],cam:{p:[-90,110,40],t:[30,0,-60]}},
+  {t:"Into the city",tod:"night",n:"On 13 September the Germans attacked the city centre, took Mamayev Kurgan and fought towards the central landing stage. On the night of 14–15 September General Alexander Rodimtsev’s 13th Guards Rifle Division was ferried across the Volga under fire and went straight into action. It suffered terrible losses, but helped retake the hill and saved the landing stage.",
+   w:"Fresh troops from across the river arrived just in time; the city could be held only as long as the crossings worked.",ar:[{p:[[150,-6],[120,-8],[96,-14],[66,-26]],c:"su"},{p:[[-14,-16],[10,-18],[30,-20]],c:"de"}],smoke:[[46,-36],[60,-10],[64,20]],flash:[[146.7,-40],[150.7,0],[146.7,40],[148.7,80]],impact:[[34,-30],[30,-10],[44,20],[50,90]],cam:{p:[140,54,40],t:[60,0,-16]}},
+  {t:"War in the ruins",tod:"day",n:"Through September and October the fighting went from street to street and house to house; German soldiers called it the ‘war of the rats’. Sergeant Yakov Pavlov’s platoon held an apartment building for 58 days, the grain elevator was fought over floor by floor, and snipers such as Vasily Zaitsev hunted in the ruins. Chuikov kept his men close to the enemy so the Luftwaffe could not bomb them without hitting German troops too.",
+   w:"In the ruins small groups mattered more than tanks, and German air power counted for less.",ar:[{p:[[30,24],[40,24],[52,24]],c:"de"},{p:[[40,104],[46,94],[52,86]],c:"de"}],smoke:[[70,20],[60,90],[52,-30]],cam:{p:[108,42,46],t:[62,0,22]}},
+  {t:"The factory district",tod:"day",n:"On 14 October the Germans launched their biggest assault yet, against the Tractor Factory, the Barrikady gun works and the Red October steel plant. The Tractor Factory fell, and the defenders were pushed back to strips of riverbank a few hundred metres deep, supplied at night across the Volga and backed by artillery and Katyusha rockets firing from the east bank.",
+   w:"Guns across the river, out of reach of German tanks, kept the bridgeheads alive.",ar:[{p:[[10,-118],[24,-118],[40,-118]],c:"de"},{p:[[0,-80],[30,-140],[44,-146]],c:"de"},{p:[[150,-100],[130,-90],[104,-84]],c:"su"}],smoke:[[60,-150],[58,-120],[66,-90]],flash:[[146.7,-120],[148.7,-80],[146.7,-40],[152.7,-60]],impact:[[50,-150],[44,-118],[48,-90],[40,-140]],cam:{p:[150,66,-56],t:[62,0,-116]}},
+  {t:"The last push",tod:"dusk",snow:.25,n:"On 11 November Paulus launched a final assault, Operation Hubertus, and reached the Volga south of the Barrikady factory, cutting off Colonel Ivan Lyudnikov’s 138th Rifle Division on a tiny strip of bank, ‘Lyudnikov’s Island’. Ice floes on the river made the crossings ever harder. The Germans now held about nine-tenths of the city.",
+   w:"The 6th Army was worn out, and its long flanks were held by weaker Romanian armies.",ar:[{p:[[30,-100],[50,-104],[72,-108]],c:"de"}],smoke:[[66,-110],[70,-90]],mist:1,cam:{p:[136,52,-60],t:[72,0,-112]}},
+  {t:"Operation Uranus",tod:"winter",snow:.55,n:"On 19 November, after weeks of secret preparation planned by Zhukov and Vasilevsky, the Southwestern and Don Fronts struck the Romanian 3rd Army north-west of the city. The next day the Stalingrad Front attacked the Romanian 4th Army in the south. Both Romanian armies broke, and Soviet tank corps raced into the German rear.",
+   w:"The Soviets struck where the Axis line was weakest, far from the city.",ar:[{p:[[-70,-178],[-100,-140],[-130,-80],[-146,-20]],c:"su"},{p:[[20,172],[-30,140],[-90,80],[-136,24]],c:"su"}],smoke:[[-110,-144],[-40,158]],fx:"snow",cam:{p:[60,190,190],t:[-50,0,0]}},
+  {t:"The ring closes",tod:"winter",snow:.75,n:"On 23 November the two Soviet pincers met near Kalach on the Don, trapping the 6th Army and part of the 4th Panzer Army: roughly 250,000–300,000 Axis troops. Hitler forbade a breakout after Göring promised to supply the pocket by air, but the transports delivered only a small part of the hundreds of tonnes a day that were needed.",
+   w:"Encirclement turned the attackers into the besieged.",ar:[{p:[[-130,-80],[-140,-30]],c:"su"},{p:[[-110,50],[-136,26]],c:"su"},{p:[[-176,40],[-140,30],[-90,14]],c:"de"}],cam:{p:[60,190,170],t:[-50,0,0]}},
+  {t:"Winter Storm",tod:"night",snow:.9,n:"On 12 December Field Marshal Erich von Manstein’s relief attack, Operation Winter Storm, drove north-east from Kotelnikovo and came within about 48 km of the pocket. Paulus did not break out to meet it, and when a new Soviet offensive, Little Saturn, smashed the Italian 8th Army further north, the relief force had to pull back.",
+   w:"The last real chance to save the 6th Army passed.",ar:[{p:[[-176,178],[-150,160],[-126,148]],c:"de"},{p:[[-60,90],[-90,112],[-102,120]],c:"su"}],fx:"snow",cam:{p:[-14,78,70],t:[-112,0,130]}},
+  {t:"Operation Ring",tod:"winter",snow:1,n:"On 10 January 1943, after Paulus rejected a surrender offer, the Don Front under Konstantin Rokossovsky began to crush the pocket. Pitomnik airfield fell on 16 January and Gumrak on 22 January. On 26 January Soviet troops from the west met the 62nd Army near Mamayev Kurgan, splitting the pocket in two. Starving, frozen German soldiers fought on in the ruins.",
+   w:"Once the airfields were lost, the pocket could not survive.",ar:[{p:[[-110,-50],[-80,-50],[-50,-48]],c:"su"},{p:[[-80,70],[-60,58],[-36,44]],c:"su"},{p:[[52,140],[52,120],[52,100]],c:"su"},{p:[[70,-40],[60,-40],[50,-38]],c:"su"}],smoke:[[20,-20],[40,10],[-20,0],[-62,2]],cam:{p:[-130,104,120],t:[0,0,-8]}},
+  {t:"Surrender",tod:"dawn",snow:1,n:"Hitler promoted Paulus to field marshal on 30 January, expecting him to fight to the death: no German field marshal had ever been captured. The next day Paulus surrendered in the basement of the Univermag department store, and the northern pocket gave up on 2 February. About 91,000 men were taken prisoner; only about 5,000–6,000 ever returned home.",
+   w:"Stalingrad turned the tide in the east; from now on the Red Army was advancing.",ar:[{p:[[30,6],[50,10],[70,14],[96,16]],c:"x"}],cam:{p:[118,62,96],t:[60,0,18]}}
+ ],
+ bg:["In June 1941 Germany invaded the Soviet Union. The attack was stopped before Moscow in the winter, and in 1942 Hitler turned south, towards the oilfields of the Caucasus and the Volga.",
+  "Stalingrad, formerly Tsaritsyn, was a long industrial city on the west bank of the Volga, with huge factories that built tractors, tanks and guns. Cutting the Volga there would block a main route for oil and Allied supplies.",
+  "Hitler split his forces: one army group drove for the Caucasus while the 6th Army, Germany’s largest, headed for Stalingrad. Its flanks along the Don were left to Romanian, Italian and Hungarian armies."],
+ st:[["Fighting men (Nov 1942)","~1.1 million","~1.0 million, with allies"],["Trapped in the pocket","—","~250,000–300,000"],["Taken prisoner at the end","—","~91,000"],["Casualties (estimates vary)","~1.1 million","~0.8 million or more"],["Civilians","Tens of thousands killed","—"]],
+ pp:[
+  {n:"Vasily Chuikov",r:"Commander of the 62nd Army, which held the city; he later accepted the surrender of Berlin in 1945."},
+  {n:"Georgy Zhukov and Aleksandr Vasilevsky",r:"Planned Operation Uranus for the Soviet high command."},
+  {n:"Andrei Yeremenko",r:"Commander of the Stalingrad Front."},
+  {n:"Konstantin Rokossovsky",r:"Commander of the Don Front, which destroyed the pocket in Operation Ring."},
+  {n:"Alexander Rodimtsev",r:"Commander of the 13th Guards Rifle Division, ferried into the city in mid-September."},
+  {n:"Yakov Pavlov",r:"Sergeant whose platoon held ‘Pavlov’s House’ for 58 days."},
+  {n:"Vasily Zaitsev",r:"Soviet sniper credited with killing more than 200 enemy soldiers in the battle."},
+  {n:"Friedrich Paulus",r:"Commander of the 6th Army; promoted field marshal the day before he surrendered.",e:1},
+  {n:"Hermann Hoth",r:"Commander of the 4th Panzer Army.",e:1},
+  {n:"Erich von Manstein",r:"Led Operation Winter Storm, the failed attempt to relieve the pocket.",e:1},
+  {n:"Hermann Göring",r:"Head of the Luftwaffe, who promised an airlift it could not deliver.",e:1}],
+ qh:"Words from the battle",
+ q:[{r:"Order No. 227, 28 July 1942",t:"Stalin’s order, remembered by its words ‘Not one step back!’, forbade retreat without orders and set up penal units and blocking detachments behind the lines."},
+  {r:"Vasily Chuikov",t:"The 62nd Army’s commander later described the battle with the phrase ‘time is blood’: every hour held cost the enemy dearly and bought time for the counter-offensive."},
+  {r:"The Sword of Stalingrad",t:"King George VI had a ceremonial sword made for the citizens of Stalingrad; Winston Churchill presented it to Stalin at the Tehran Conference in November 1943."}],
+ af:["The German 6th Army, Germany’s largest, was destroyed; Germany declared three days of national mourning.",
+  "The Red Army went over to the offensive. Despite later setbacks, such as at Kharkov in early 1943, the initiative on the Eastern Front never fully returned to Germany.",
+  "Of about 91,000 prisoners, most died in captivity; Paulus was released in 1953 and settled in East Germany.",
+  "The city was almost completely destroyed and was rebuilt after the war. It was renamed Volgograd in 1961.",
+  "Mamayev Kurgan became a vast memorial, crowned by the statue ‘The Motherland Calls’."],
+ dk:["Pavlov’s House still stands in Volgograd, with a memorial wall built from its original bricks.","The battle is often called the bloodiest in history; estimates of total deaths range from over one million upwards.","The scene compresses the city, the Don and the steppe: Kalach is really about 70 km from Stalingrad."]}
 
 ];
 
 const TD={
+ stalingrad:{tx:[
+  {h:"Hugging the enemy",p:"Urban warfare",t:"Chuikov kept his lines so close to the Germans that their aircraft and artillery could not strike without hitting their own men."},
+  {h:"Storm groups",p:"Tactics",t:"Small assault groups with grenades, sub-machine guns and engineers fought for single buildings, cellars and floors."},
+  {h:"River crossings",p:"Logistics",t:"Everything the defenders needed came across the Volga at night; holding the landing stages was holding the city."},
+  {h:"Artillery across the river",p:"Firepower",t:"Massed guns and Katyusha rockets on the east bank broke up German attacks while staying out of reach."},
+  {h:"Striking the weak flanks",p:"Operational art",t:"Operation Uranus hit the Romanian armies on the flanks, far from the city, and encircled the 6th Army."},
+  {h:"No retreat, no breakout",p:"Command",t:"Hitler’s refusal to let the 6th Army break out, and trust in an impossible airlift, doomed it."}],
+  ph:[
+  {br:{adv:"Germans: momentum",key:"The Don crossing",risk:"Soviet armies destroyed before the city"},tz:[{t:"line",pts:[[-176,-6],[-100,-6],[-40,-8]],c:"de",l:"6th Army drives east"},{t:"band",pts:[[-150,-120],[-148,10],[-156,110]],w:10,c:"k",l:"The Don"}]},
+  {br:{adv:"Germans: air power",key:"The city itself",risk:"Civilians trapped in the city"},tz:[{t:"circle",x:56,z:-20,r:60,c:"de",dash:1,l:"Bombing of 23–26 August"},{t:"circle",x:88,z:-58,r:8,c:"k",l:"Oil tanks burning"}]},
+  {br:{adv:"Germans",key:"The Volga bank",risk:"The city cut off from the north"},tz:[{t:"circle",x:80,z:-168,r:12,c:"de",l:"Germans reach the Volga at Rynok"},{t:"band",pts:[[20,-160],[26,-60],[30,40],[40,140]],w:12,c:"su",l:"Defenders fall back into the city"}]},
+  {br:{adv:"In the balance",key:"Mamayev Kurgan and the landing stage",risk:"Losing the crossings"},tz:[{t:"circle",x:46,z:-36,r:15,c:"k",l:"Mamayev Kurgan"},{t:"line",pts:[[150,-6],[120,-8],[96,-14]],c:"su",l:"13th Guards cross"},{t:"circle",x:92,z:-6,r:7,c:"su",dash:1,l:"Central landing stage"}]},
+  {br:{adv:"Stalemate in the ruins",key:"Every building",risk:"Being cut into isolated pockets"},tz:[{t:"circle",x:80,z:12,r:6,c:"su",l:"Pavlov’s House"},{t:"circle",x:68,z:88,r:10,c:"de",dash:1,l:"Grain elevator fought over"},{t:"band",pts:[[78,-160],[80,-60],[82,40]],w:10,c:"su",l:"Defenders cling to the riverbank"}]},
+  {br:{adv:"Germans, slowly",key:"The factories",risk:"Being driven into the Volga"},tz:[{t:"circle",x:62,z:-152,r:14,c:"de",l:"Tractor Factory falls"},{t:"band",pts:[[84,-150],[86,-100],[86,-70]],w:6,c:"su",l:"Strips of riverbank"},{t:"band",pts:[[150,-130],[150,-30]],w:10,c:"su",l:"East-bank artillery"}]},
+  {br:{adv:"Germans hold ~90% of the city",key:"The last bridgeheads",risk:"The weak Romanian flanks"},tz:[{t:"circle",x:86,z:-122,r:6,c:"su",l:"Lyudnikov’s Island"},{t:"band",pts:[[-150,-150],[-80,-162]],w:14,c:"ro",dash:1,l:"Weak Romanian flank (north)"},{t:"band",pts:[[-80,162],[0,164]],w:14,c:"ro",dash:1,l:"Weak Romanian flank (south)"}]},
+  {br:{adv:"Soviets",key:"The Axis flanks",risk:"The breakthrough stalling"},tz:[{t:"line",pts:[[-70,-178],[-100,-140],[-130,-80],[-146,-20]],c:"su",l:"Northern pincer"},{t:"line",pts:[[20,172],[-30,140],[-90,80],[-136,24]],c:"su",l:"Southern pincer"}]},
+  {br:{adv:"Soviets",key:"Air supply",risk:"A German breakout"},tz:[{t:"ring",x:-20,z:0,r:104,c:"su",l:"The pocket (Kessel)"},{t:"circle",x:-62,z:2,r:10,c:"de",l:"Pitomnik airfield"},{t:"circle",x:-146,z:6,r:10,c:"k",l:"Pincers meet at Kalach"}]},
+  {br:{adv:"Soviets",key:"The gap between the pocket and the relief",risk:"The two German forces joining up"},tz:[{t:"line",pts:[[-176,178],[-150,160],[-126,148]],c:"de",l:"Winter Storm"},{t:"band",pts:[[-118,140],[-90,104]],w:12,c:"k",dash:1,l:"The last 48 km"},{t:"ring",x:-20,z:0,r:104,c:"su",dash:1,l:"Pocket"}]},
+  {br:{adv:"Soviets",key:"The airfields",risk:"None left for the Germans"},tz:[{t:"ring",x:10,z:-6,r:64,c:"su",l:"The shrinking pocket"},{t:"circle",x:46,z:-36,r:10,c:"k",l:"Pocket split, 26 January"}]},
+  {br:{adv:"Soviet victory",key:"—",risk:"—"},tz:[{t:"circle",x:66,z:32,r:9,c:"k",l:"Paulus surrenders at the Univermag"}]}]},
  constantinople:{tx:[
   {h:"Isolation first",p:"Strategy",t:"Rumeli Hisarı and the fleet cut the city off from help by sea and from the Black Sea before the siege began."},
   {h:"Artillery",p:"Firepower",t:"Mehmed’s great bombards battered walls that had defied every army for a thousand years."},
@@ -1145,8 +1277,8 @@ const TL=[
 
 /* ====================== UI ====================== */
 const bar=(lab,v,c,txt,mx)=>`<div class="br"><span>${lab}</span><div class="tr"><i class="${v==null?"unk":""}" style="width:${v==null?100:Math.max(3,Math.min(100,v/mx*100))}%;background:${c}"></i></div><b>${txt}</b></div>`;
-const bars=f=>{const mx=f.e==null?f.m*3:Math.max(f.m,f.e);return bar(f.ml||"Muslims",f.m,COL.m,f.mt||"~"+f.m.toLocaleString("en"),mx)+bar(f.en,f.e,f.ec,f.et||(f.e==null?f.eu:"~"+f.e.toLocaleString("en")),mx)};
-$("tabs").innerHTML=B.map((b,i)=>(b.era&&!B[i-1].era?`<span class="tsep">Later</span>`:"")+`<button role="tab" id="tab${i}" aria-selected="false" data-go="${b.id}">${b.name}<small>${b.year.replace(" CE","")}</small></button>`).join("");
+const bars=f=>{const mx=f.e==null?f.m*3:Math.max(f.m,f.e);return bar(f.ml||"Muslims",f.m,f.mc||COL.m,f.mt||"~"+f.m.toLocaleString("en"),mx)+bar(f.en,f.e,f.ec,f.et||(f.e==null?f.eu:"~"+f.e.toLocaleString("en")),mx)};
+$("tabs").innerHTML=B.map((b,i)=>(b.era&&b.era!==B[i-1].era?`<span class="tsep">${b.era==="modern"?"Modern":"Later"}</span>`:"")+`<button role="tab" id="tab${i}" aria-selected="false" data-go="${b.id}">${b.name}<small>${b.year.replace(" CE","")}</small></button>`).join("");
 $("tl").innerHTML=TL.map(e=>e.b!=null?`<li class="b"><span class="y">${e.y}</span><span class="d"></span><div><button data-go="${B[e.b].id}">${e.b===5?"Expedition":"Battle"} of ${B[e.b].name.replace(/^The /,"the ")}</button><p>${e.d}</p></div></li>`:`<li><span class="y">${e.y}</span><span class="d"></span><div><strong>${e.t}</strong><p>${e.d}</p></div></li>`).join("");
 
 let cur=0,ph=0,tr=1,hold=0,playing=false,showLabels=true,autoCam=true,fxOn=!RM;
@@ -1164,7 +1296,7 @@ function renderMeta(b){
   $("fAf").innerHTML=b.af.map(p=>`<li>${p}</li>`).join("");
   $("fDk").innerHTML=b.dk.map(p=>`<li>${p}</li>`).join("");
   $("fSt").innerHTML=`<thead><tr><th></th><th>${b.f.ml||"Muslims"}</th><th>${b.f.en}</th></tr></thead><tbody>${b.st.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</tbody>`;
-  $("fPp").innerHTML=b.pp.map(p=>`<div style="--c:${p.e?b.f.ec:p.x?COL.x:COL.m}"><b>${p.n}</b><span>${p.r}</span></div>`).join("");
+  $("fPp").innerHTML=b.pp.map(p=>`<div style="--c:${p.e?b.f.ec:p.x?COL.x:(b.f.mc||COL.m)}"><b>${p.n}</b><span>${p.r}</span></div>`).join("");
   $("fQh").textContent=b.qh;
   $("fQ").innerHTML=b.q.map(q=>`<div><b>${q.r}</b>${q.t}</div>`).join("");
   $("fTx").innerHTML=(b.tx||[]).map(t=>`<div><i>${t.p}</i><b>${t.h}</b>${t.t}</div>`).join("");
@@ -1179,10 +1311,10 @@ function renderPhase(){
   [...$("dots").querySelectorAll("button")].forEach((d,i)=>{d.classList.toggle("done",i<ph);if(i===ph)d.setAttribute("aria-current","step");else d.removeAttribute("aria-current")});$("dockS").textContent=`Step ${ph+1} / ${b.ph.length}`;
 }
 function updPlay(){$("play").textContent=playing?"❚❚":"▶";$("play").setAttribute("aria-label",playing?"Pause":"Play")}
-const AR={badr:"غزوة بدر",uhud:"غزوة أحد",khandaq:"غزوة الخندق",khaybar:"غزوة خيبر",mutah:"معركة مؤتة",tabuk:"غزوة تبوك",maritsa:"معركة ماريتسا",constantinople:"فتح القسطنطينية"};
-const OUT={badr:["Victory","win"],uhud:["Setback","loss"],khandaq:["Siege repelled","win"],khaybar:["Victory","win"],mutah:["Fighting withdrawal",""],tabuk:["No battle",""],maritsa:["Ottoman victory","win"],constantinople:["Ottoman conquest","win"]};
+const AR={badr:"غزوة بدر",uhud:"غزوة أحد",khandaq:"غزوة الخندق",khaybar:"غزوة خيبر",mutah:"معركة مؤتة",tabuk:"غزوة تبوك",maritsa:"معركة ماريتسا",constantinople:"فتح القسطنطينية",stalingrad:"معركة ستالينغراد"};
+const OUT={badr:["Victory","win"],uhud:["Setback","loss"],khandaq:["Siege repelled","win"],khaybar:["Victory","win"],mutah:["Fighting withdrawal",""],tabuk:["No battle",""],maritsa:["Ottoman victory","win"],constantinople:["Ottoman conquest","win"],stalingrad:["Soviet victory","win"]};
 function thumb(id){
-  const P={badr:["#24425a","#e2b07a","#c99560"],uhud:["#3b4c7a","#ef9c66","#c98b5c"],khandaq:["#4f86cf","#e9d6b2","#cdb184"],khaybar:["#123f33","#c89a5e","#a88a5c"],mutah:["#5d8fd0","#ead8b0","#b9a06f"],tabuk:["#4f86cf","#f0c890","#d0a978"],maritsa:["#0b1630","#3a4a6a","#5f7048"],constantinople:["#6a7fa8","#e8c89a","#a89a70"]}[id];
+  const P={badr:["#24425a","#e2b07a","#c99560"],uhud:["#3b4c7a","#ef9c66","#c98b5c"],khandaq:["#4f86cf","#e9d6b2","#cdb184"],khaybar:["#123f33","#c89a5e","#a88a5c"],mutah:["#5d8fd0","#ead8b0","#b9a06f"],tabuk:["#4f86cf","#f0c890","#d0a978"],maritsa:["#0b1630","#3a4a6a","#5f7048"],constantinople:["#6a7fa8","#e8c89a","#a89a70"],stalingrad:["#5a6678","#c9ced4","#e6e9ec"]}[id];
   const palm=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0C2-20-1-40 2-58" stroke="#22301f" stroke-width="4" fill="none"/><g fill="#2f5a2a"><path d="M2-58c-16-4-28 3-35 13 12-6 23-8 35-10z"/><path d="M2-58c16-5 29 1 37 12-13-6-25-8-37-9z"/><path d="M2-58c-7-12-20-17-32-16 12 4 21 10 29 18z"/><path d="M2-58c6-13 18-19 31-19-11 5-19 12-27 21z"/></g></g>`;
   const fort=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="${c}"><rect x="-22" y="-26" width="44" height="26"/><rect x="-28" y="-36" width="12" height="36"/><rect x="16" y="-36" width="12" height="36"/><rect x="-6" y="-46" width="14" height="46"/></g>`;
   const rows=(x,y,c,n)=>Array.from({length:n},(_,i)=>`<rect x="${x+(i%8)*14}" y="${y+Math.floor(i/8)*10}" width="11" height="7" rx="1.5" fill="${c}"/>`).join("");
@@ -1193,12 +1325,13 @@ function thumb(id){
   if(id==="khaybar")f=`<ellipse cx="90" cy="132" rx="52" ry="17" fill="#6b5e4c"/><ellipse cx="262" cy="122" rx="58" ry="19" fill="#6b5e4c"/>${fort(90,126,1,"#4c4238")}${fort(262,116,1.15,"#4c4238")}${palm(28,192,.8)}${palm(172,198,.9)}${palm(334,192,.8)}${rows(132,160,"#0f6b4f",16)}`;
   if(id==="mutah")f=`<path d="M0 120 C80 100 160 112 240 98 C300 90 330 100 360 96 V200 H0Z" fill="#9c9161" opacity=".85"/>${rows(46,96,"#5d4fa3",40)}${rows(200,96,"#cf7d26",24)}${rows(120,160,"#0f6b4f",16)}<path d="M176 156V130" stroke="#3a2a20" stroke-width="2"/><path d="M176 130h14l-3 4 3 4h-14z" fill="#fff"/>`;
   if(id==="constantinople")f=`<rect x="0" y="150" width="360" height="50" fill="#3b6f86"/><path d="M196 118h40v-14h60v14h20v32h-120z" fill="#c9a27e"/><path d="M226 104a30 22 0 0 1 60 0z" fill="#7f8a86"/>${[0,1,2,3,4,5].map(i=>`<rect x="${120+i*14}" y="${96+i%2*4}" width="8" height="${30-i%2*4}" fill="#b3a68a"/>`).join("")}<rect x="112" y="112" width="96" height="18" fill="#c4b79c"/><rect x="112" y="118" width="96" height="3" fill="#9a5a40"/>${rows(10,130,"#0f6b4f",32)}${rows(40,108,"#cf7d26",16)}<circle cx="104" cy="104" r="9" fill="#cfc8bc" opacity=".8"/><circle cx="96" cy="96" r="6" fill="#cfc8bc" opacity=".6"/><path d="M300 166l26 0-6 8h-14z" fill="#4a3424"/><path d="M312 166v-18l10 12z" fill="#e8e0c8"/>`;
+  if(id==="stalingrad")f=`<rect x="250" y="96" width="110" height="104" fill="#5a7888"/>${[[14,70,22],[42,84,18],[66,60,26],[98,78,20],[124,66,22],[152,88,16],[176,72,24],[206,82,18]].map(([x,y,w],i)=>`<path d="M${x} 130V${y}h${w*.4}l${w*.15} 8 ${w*.2}-14 ${w*.25} 10V130z" fill="${i%2?"#4a4744":"#5e5852"}"/>`).join("")}<rect x="226" y="40" width="10" height="90" fill="#6a4a3e"/><rect x="214" y="58" width="8" height="72" fill="#5a3e34"/><path d="M0 126h250v74H0z" fill="#e6e9ec"/>${rows(40,150,"#b5302a",16)}${rows(140,140,"#55606e",16)}<circle cx="170" cy="40" r="16" fill="#cfd4da" opacity=".7"/><circle cx="190" cy="30" r="11" fill="#cfd4da" opacity=".5"/>`;
   if(id==="maritsa")f=`<path d="M70 108 C90 140 60 170 90 200 H150 C120 170 150 140 120 108Z" fill="#2c4f62"/><circle cx="300" cy="36" r="10" fill="#e9e2c8"/>${[200,230,260,290,320].map((x,i)=>`<path d="M${x-12} ${142+i%2*8}l12-16 12 16z" fill="${i%2?"#b8312a":"#e9e2d0"}"/>`).join("")}${rows(180,160,"#a8342a",24)}${rows(250,110,"#0f6b4f",8)}<path d="M240 118 C220 126 214 138 220 150" stroke="#d6ad5c" stroke-width="3" fill="none" stroke-dasharray="6 5"/>`;
   if(id==="tabuk")f=`<path d="M14 140 L36 88 H108 L130 140Z" fill="#9a5638"/><path d="M228 140 L250 78 H328 L350 140Z" fill="#8a4f36"/><ellipse cx="182" cy="150" rx="34" ry="7" fill="#2c6870"/>${palm(162,150,.6)}${palm(204,152,.7)}${rows(70,170,"#0f6b4f",40)}`;
   return `<svg viewBox="0 0 360 200" aria-hidden="true"><defs><linearGradient id="g${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P[0]}"/><stop offset="1" stop-color="${P[1]}"/></linearGradient></defs><rect width="360" height="200" fill="url(#g${id})"/><path d="M0 118 C80 104 160 112 240 106 C300 102 330 110 360 106 V200 H0Z" fill="${P[2]}"/>${f}</svg>`;
 }
 const card=b=>`<button class="card" data-go="${b.id}" aria-label="Open ${b.name} in 3D">${thumb(b.id)}<span class="cb"><span class="row"><h3>${b.name}</h3><span class="ar" lang="ar" dir="rtl">${AR[b.id]}</span></span><span class="row"><span class="tag ${OUT[b.id][1]}">${OUT[b.id][0]}</span><small>${b.date.split("·")[1].trim()}</small></span><p>${b.sum}</p><span>${bars(b.f)}</span><span class="go">Explore in 3D →</span></span></button>`;
-$("cards").innerHTML=B.filter(b=>!b.era).map(card).join("");$("cards2").innerHTML=B.filter(b=>b.era).map(card).join("");$("tl2").innerHTML=B.filter(b=>b.era).map(b=>`<li class="b"><span class="y">${b.year.replace(" CE","")}</span><span class="d"></span><div><button data-go="${b.id}">${b.tt||"Battle of "+b.name}</button><p>${b.sum}</p></div></li>`).join("");
+$("cards").innerHTML=B.filter(b=>!b.era).map(card).join("");$("cards2").innerHTML=B.filter(b=>b.era==="later").map(card).join("");$("cards3").innerHTML=B.filter(b=>b.era==="modern").map(card).join("");$("tl2").innerHTML=B.filter(b=>b.era).map(b=>`<li class="b"><span class="y">${b.year.replace(" CE","")}</span><span class="d"></span><div><button data-go="${b.id}">${b.tt||"Battle of "+b.name}</button><p>${b.sum}</p></div></li>`).join("");
 const VIEWS=["home","camp","timeline","about"];let view="home",loaded=false,started=false;
 function show(v){view=v;for(const k of VIEWS)$("v-"+k).hidden=k!==v;document.querySelectorAll(".nav [data-go]").forEach(b=>{if(b.dataset.go===v)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});window.__viewOn=v==="camp"}
 function go(r){
@@ -1275,8 +1408,10 @@ const TOD={
  dawn:{top:"#4b6496",hor:"#eab48a",sunC:"#ffc690",d:[.9,.22,.32],si:1.9,hs:"#c2c8e0",hg:"#6a4a30",hi:.5,st:.08,ex:.98},
  dusk:{top:"#3a4c80",hor:"#dd9a70",sunC:"#ffb27a",d:[-.88,.22,.3],si:1.7,hs:"#b0b8d8",hg:"#5c4028",hi:.5,st:.15,ex:.98},
  night:{top:"#081128",hor:"#2a3a5e",sunC:"#c2d4ff",d:[-.35,.72,-.3],si:.85,hs:"#6c7fb0",hg:"#1d1812",hi:.55,st:1,ex:1.05},
+ winter:{top:"#7d8fa6",hor:"#d3d8de",sunC:"#eef1f5",d:[.4,.42,.5],si:1.25,hs:"#cdd6e2",hg:"#6a6660",hi:.78,st:0,ex:.92},
  storm:{top:"#30353f",hor:"#857b6c",sunC:"#cfc6b4",d:[.3,.8,.2],si:.8,hs:"#8b939e",hg:"#3a3024",hi:.7,st:0,ex:1.1}};
 const mk=p=>({top:new THREE.Color(p.top),hor:new THREE.Color(p.hor),sunC:new THREE.Color(p.sunC),d:new THREE.Vector3(...p.d).normalize(),si:p.si,hs:LC(p.hs),hg:LC(p.hg),hi:p.hi,st:p.st,ex:p.ex});
+let snF=0,snT=0;
 let todF=mk(TOD.day),todT=mk(TOD.day);const todC=mk(TOD.day),tmpC=new THREE.Color();
 function applyTod(k){
   for(const key of ["top","hor","sunC","hs","hg"])todC[key].copy(todF[key]).lerp(todT[key],k);
@@ -1321,7 +1456,7 @@ function disposeAll(o){o.traverse(n=>{if(n.geometry&&!n.isSprite&&!n.geometry.us
 const GRAIN=(()=>{const c0=document.createElement("canvas");c0.width=c0.height=64;const x0=c0.getContext("2d"),im=x0.createImageData(64,64),r=rng(77);for(let i=0;i<4096;i++){const v=90+r()*120;im.data[i*4]=im.data[i*4+1]=im.data[i*4+2]=v;im.data[i*4+3]=255}x0.putImageData(im,0,0);const c=document.createElement("canvas");c.width=c.height=256;const x=c.getContext("2d");x.imageSmoothingEnabled=true;x.drawImage(c0,0,0,256,256);x.globalAlpha=.35;const im2=x.getImageData(0,0,256,256);for(let i=0;i<65536;i++){const n=(r()-.5)*60;im2.data[i*4]+=n;im2.data[i*4+1]+=n;im2.data[i*4+2]+=n}x.putImageData(im2,0,0);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(70,70);return t})();
 function tcolAt(x,z){const i=Math.max(0,Math.min(NG,Math.round((x+SZ/2)/ST))),j=Math.max(0,Math.min(NG,Math.round((z+SZ/2)/ST))),k=(j*(NG+1)+i)*3;return new THREE.Color(TCOL[k],TCOL[k+1],TCOL[k+2])}
 function buildTerrain(b){
-  b._t=b.props.filter(p=>p.k==="town");
+  b._t=b.props.filter(p=>p.k==="town"||p.k==="sblocks"||p.k==="factory");
   b._w=(b.water||[]).map(w=>{const P=smooth(w.pts,1.5);return {...w,P,bb:bbox(P,w.w*2.7)}});
   for(let j=0;j<=NG;j++)for(let i=0;i<=NG;i++){const k=j*(NG+1)+i;HG[k]=rawH(b,-SZ/2+i*ST,-SZ/2+j*ST);WG[k]=WETV}
   if(terrain){scene.remove(terrain);disposeAll(terrain)}
@@ -1343,7 +1478,7 @@ function buildTerrain(b){
     const nU=grab();idx.forEach((v,k)=>p.setY(v,hc[k]));g.computeVertexNormals();const nD=grab();
     TB={idx,s,h0,hc,ring,rs,nU,nD,geo:g,last:-1};
   }
-  terrain=new THREE.Mesh(g,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.97,bumpMap:GRAIN,bumpScale:.22}));terrain.receiveShadow=true;scene.add(terrain);
+  {const tm=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.97,bumpMap:GRAIN,bumpScale:.22});snowify(tm);terrain=new THREE.Mesh(g,tm)}terrain.receiveShadow=true;scene.add(terrain);
 }
 function setTrench(f){
   if(!TB||TB.last===f)return;TB.last=f;const p=TB.geo.attributes.position,n=TB.geo.attributes.normal;
@@ -1365,7 +1500,7 @@ function part(P,geo,col,x,y,z,sx,sy,sz,rx=0,ry=0,rz=0){
   g.setAttribute("color",new THREE.BufferAttribute(a,3));P.push(g);
 }
 function merge(P){let n=0;for(const g of P)n+=g.attributes.position.count;const pos=new Float32Array(n*3),nor=new Float32Array(n*3),col=new Float32Array(n*3);let o=0;for(const g of P){const c=g.attributes.position.count;pos.set(g.attributes.position.array,o*3);nor.set(g.attributes.normal.array,o*3);col.set(g.attributes.color.array,o*3);o+=c;g.dispose()}const m=new THREE.BufferGeometry();m.setAttribute("position",new THREE.BufferAttribute(pos,3));m.setAttribute("normal",new THREE.BufferAttribute(nor,3));m.setAttribute("color",new THREE.BufferAttribute(col,3));m.computeBoundingSphere();return m}
-const VMAT=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.88});VMAT.userData.keep=true;
+const VMAT=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.88});VMAT.userData.keep=true;snowify(VMAT);
 const shade=(h,f)=>LC(h).multiplyScalar(f);
 
 /* props */
@@ -1665,6 +1800,82 @@ function siegeTower(P,x,z,r){const y=H(x,z);part(P,GB,"#7a5a3a",x,y+6,z,4.4,12,4
 function mines(P,p,r){for(const [x,z] of p.pts){const y=H(x,z);part(P,GB,"#2a2018",x,y+.6,z,1.6,1.4,.8);part(P,GB,"#5a4330",x-.85,y+.9,z,.2,1.8,.2);part(P,GB,"#5a4330",x+.85,y+.9,z,.2,1.8,.2);part(P,GB,"#5a4330",x,y+1.85,z,2,.22,.3);for(let k=0;k<6;k++)part(P,GD,"#7a6448",x-2-r()*3,y+.3,z+(r()-.5)*3,1.4,1,1.4,r(),r(),0);for(let k=0;k<2;k++)part(P,GC,"#7a5c3a",x+2+k,y+.4,z-1.5,.6,.8,.6)}}
 function minaret(P,x,z){const y=H(x,z)-.3,c="#e9e2d0";part(P,GC,c,x,y+8,z,1.7,16,1.7);part(P,GC,shade(c,.9),x,y+12.6,z,2.6,.4,2.6);part(P,GK,"#7f8a86",x,y+17.4,z,1.9,3,1.9);part(P,GB,"#d6ad5c",x,y+19.2,z,.1,.8,.1)}
 function palace(P,x,z,r){const y=H(x,z)-.3,c="#c9b394",bk="#9a5a40";part(P,GB,c,x,y+5,z,12,10,8);for(const hb of [3,6.5])part(P,GB,bk,x,y+hb,z,12.06,.3,8.06);for(let k=0;k<4;k++)part(P,GB,"#2a2018",x-4.5+k*3,y+7.6,z+4.03,1.1,1.8,.06);for(const s of [-1,1])part(P,GB,shade(c,.92),x+s*6.5,y+6,z-2,3,12,3);part(P,GB,shade(c,.8),x,y+10.2,z,12.4,.4,8.4);AV.push([x-9,z-6,x+9,z+6])}
+/* ---- 20th-century models (Stalingrad) ---- */
+const STUC=["#cfc6b4","#bfb4a0","#d8cbb0","#b9a58a","#c9b9a0","#c2b9ad","#b4aa9a"];
+function dmg(c,ru,r){return ru>0?shade(c,.62+r()*.3):c}
+function aptB(P,x,z,w,d,fl,ry,c,ru,r){
+  const y=H(x,z)-.4,fh=1.7,Hh=fl*fh+.4,ca=Math.cos(ry),sa=Math.sin(ry),W=(lx,lz)=>[x+lx*ca+lz*sa,z-lx*sa+lz*ca];
+  if(!ru){part(P,GB,c,x,y+Hh/2,z,w,Hh,d,0,ry,0);part(P,GB,shade(c,.8),x,y+Hh+.12,z,w+.3,.24,d+.3,0,ry,0);
+    for(let f=0;f<fl;f++){const yy=y+.9+f*fh+.5;for(const s of [-1,1]){const [a,b2]=W(0,s*(d/2+.03));part(P,GB,"#3a3a3e",a,yy,b2,w*.86,.62,.06,0,ry,0)}for(const s of [-1,1]){const [a,b2]=W(s*(w/2+.03),0);part(P,GB,"#3a3a3e",a,yy,b2,.06,.62,d*.7,0,ry,0)}}
+    const np=Math.max(2,Math.floor(w/1.6));for(let k=1;k<np;k++)for(const s of [-1,1]){const [a,b2]=W(-w/2+k*w/np,s*(d/2+.06));part(P,GB,c,a,y+Hh/2,b2,.22,Hh-.3,.08,0,ry,0)}
+    part(P,GB,shade(c,.9),x,y+.45,z,w+.1,.9,d+.1,0,ry,0);
+    if(r()<.6){const [a,b2]=W((r()-.5)*w*.6,0);part(P,GB,"#8a5a44",a,y+Hh+.8,b2,.6,1.2,.6)}return}
+  const ns=Math.max(2,Math.round(w/2.6)),sw=w/ns;
+  for(let k=0;k<ns;k++){if(r()<.22*ru)continue;const hf=Math.max(.15,1-ru*r()*1.1),hh=Math.max(1,Hh*hf),[a,b2]=W(-w/2+sw*(k+.5),0),cc=dmg(c,ru,r);
+    for(const s of [-1,1]){const [a2,b3]=W(-w/2+sw*(k+.5),s*(d/2-.25));const h2=hh*(.75+r()*.25);part(P,GB,cc,a2,y+h2/2,b3,sw*.98,h2,.5,0,ry,0);for(let f=0;f<fl;f++){const yy=y+.9+f*fh+.5;if(yy>y+h2-.4)break;const [a3,b4]=W(-w/2+sw*(k+.5),s*(d/2+.02));part(P,GB,"#1c1a1a",a3,yy,b4,sw*.55,.7,.06,0,ry,0)}}
+    if(r()<.5){const hh3=hh*(.3+r()*.4);part(P,GB,shade(cc,.85),a,y+hh3/2,b2,.4,hh3,d-.6,0,ry,0)}}
+  for(const s of [-1,1]){if(r()<.3)continue;const [a,b2]=W(s*(w/2-.25),0),h=Hh*(.3+r()*.7);part(P,GB,dmg(c,ru,r),a,y+h/2,b2,.5,h,d,0,ry,0)}
+  for(let k=0;k<6+ru*8;k++){const [a,b2]=W((r()-.5)*(w+3),(r()-.5)*(d+3));part(P,GD,r()<.5?shade(c,.75):"#7d6f62",a,H(a,b2)+.2,b2,.8+r()*1.4,.5+r()*.8,.8+r()*1.4,r()*3,r()*3,0)}
+}
+function woodB(P,x,z,ry,ru,r){const y=H(x,z)-.2,c=["#8a6a48","#9a7a56","#7a6a52","#a08a68"][(r()*4)|0];
+  if(ru){part(P,GB,"#2e2a26",x,y+.2,z,4,.4,3.2,0,ry,0);part(P,GB,"#8a4a38",x+(r()-.5),y+2,z+(r()-.5),.7,4,.7);for(let k=0;k<3;k++)part(P,GD,"#3a3430",x+(r()-.5)*4,y+.3,z+(r()-.5)*3,.8,.5,.8,r(),r(),0);return}
+  part(P,GB,c,x,y+1.1,z,4,2.2,3.2,0,ry,0);part(P,GK4,"#6e6a62",x,y+2.9,z,3.3,1.4,2.8,0,ry+Math.PI/4,0);part(P,GB,"#8a4a38",x+.8,y+3.4,z,.4,1,.4);
+  for(const s of [-1,1])part(P,GB,"#2e2a26",x,y+1.2,z+s*1.62,.7,.7,.05,0,ry,0);if(r()<.5)VPOS.tree.push([x+3*(r()-.5)+2.5,z+2.5*(r()-.5)])}
+const SBK={};
+function sblocks(P,p){const seed=p.seed||7,bs=p.bs||10,st=3,step=bs+st,nx=Math.max(1,Math.floor(p.w/step)),nz=Math.max(1,Math.floor(p.d/step)),ru=p.ruin||0,key=CB.id+":"+seed;
+  const fresh=!SBK[key];if(fresh)SBK[key]=[];const bl=SBK[key];
+  for(let i=0;i<nx;i++)for(let j=0;j<nz;j++){const cx=p.x-p.w/2+step*(i+.5),cz=p.z-p.d/2+step*(j+.5),ci=i*nz+j;if(fresh)bl[ci]=blocked(cx,cz,.6);if(bl[ci])continue;
+    const r=rng(seed*7919+i*131+j*17),rd=rng(seed*31+i*7+j*3+(ru?999:0));
+    if(p.kind==="wood"){for(const [dx,dz] of [[-2.6,-2.4],[2.6,-2.4],[-2.6,2.4],[2.6,2.4]]){if(r()<.2)continue;woodB(P,cx+dx,cz+dz,r()<.5?0:Math.PI/2,ru,rd)}continue}
+    const ry=r()<.5?0:Math.PI/2,fl=(p.fl||3)+((r()*3)|0),c=STUC[(r()*STUC.length)|0],one=r()<.35,two=r()<.8,c2=STUC[(r()*STUC.length)|0];
+    if(one){aptB(P,cx,cz,bs,bs*.42,fl,ry,c,ru,rd)}else{const o=bs*.27;aptB(P,cx+(ry?o:0),cz+(ry?0:-o),bs,bs*.36,fl,ry,c,ru,rd);if(two)aptB(P,cx-(ry?o:0),cz+(ry?0:o),bs*.8,bs*.36,Math.max(2,fl-1),ry,c2,ru,rd)}
+    if(ru&&rd()<.35)part(P,GC,"#3b342c",cx+(rd()-.5)*bs,H(cx,cz)+.02,cz+(rd()-.5)*bs,2.4,.08,2.4)}
+  AV.push([p.x-p.w/2,p.z-p.d/2,p.x+p.w/2,p.z+p.d/2])}
+function factory(P,p){let r=rng(p.seed||11);const ru=p.ruin||0,y0=H(p.x,p.z)-.4,bc=["#9a6a52","#a87a5e","#8e6450"],nh=Math.max(2,Math.floor(p.w/9));
+  for(let i=0;i<nh;i++){r=rng((p.seed||11)*97+i*13);const x=p.x-p.w/2+9*(i+.5),L=p.d*(.7+r()*.25),h=5+r()*2.5,c=bc[i%3];
+    if(!ru){part(P,GB,c,x,y0+h/2,p.z,8,h,L);const nt=Math.floor(L/3);for(let k=0;k<nt;k++){const z=p.z-L/2+3*(k+.5);part(P,GB,"#5e6466",x,y0+h+.7,z-.4,8,.12,2.2,-.55,0,0);part(P,GB,"#cfd6d8",x,y0+h+.7,z+.9,7.8,1.2,.08)}for(const s of [-1,1])for(let k=0;k<Math.floor(L/2.4);k++)part(P,GB,"#2e3236",x+s*4.02,y0+h*.6,p.z-L/2+2.4*(k+.5),.06,h*.45,1.4)}
+    else{const ns=Math.floor(L/3);for(const s of [-1,1])for(let k=0;k<ns;k++){if(r()<.3*ru)continue;const z=p.z-L/2+3*(k+.5),hh=h*(.35+r()*.65);part(P,GB,dmg(c,ru,r),x+s*3.8,y0+hh/2,z,.5,hh,3)}
+      for(let k=0;k<ns;k++){if(r()<.55)continue;const z=p.z-L/2+3*(k+.5);part(P,GB,"#3a3c3e",x,y0+h-.2,z,7.6,.18,.18,0,0,(r()-.5)*.3);if(r()<.4)part(P,GB,"#4a4e52",x+(r()-.5)*3,y0+h*.5,z,.2,h,.2,0,0,(r()-.5)*.8)}
+      for(let k=0;k<10;k++)part(P,GD,r()<.5?"#7a5a48":"#5a5450",x+(r()-.5)*8,y0+.4,p.z+(r()-.5)*L,1+r()*1.8,.6+r(),1+r()*1.8,r()*3,r()*3,0)}}
+  r=rng((p.seed||11)*53);for(let k=0;k<(p.ch||4);k++){const x=p.x-p.w/2+4+r()*(p.w-8),z=p.z+(r()<.5?-1:1)*(p.d/2+2),full=18+r()*6,br=r(),bf=r(),h=ru&&br<.6?full*(.4+bf*.4):full;part(P,GC,"#8a5a44",x,y0+h/2,z,1.7,h,1.7);part(P,GC,"#3a2a24",x,y0+h+.2,z,1.9,.4,1.9);for(const hb of [.35,.7])if(hb*full<h)part(P,GC,"#6a4434",x,y0+full*hb,z,1.82,.3,1.82)}
+  for(const s of [-1,1])for(let k=0;k<Math.floor(p.w/3);k++){if(ru&&r()<.4)continue;part(P,GB,"#8f7f70",p.x-p.w/2+3*(k+.5),y0+.9,p.z+s*(p.d/2+5),3,1.8,.35)}
+  AV.push([p.x-p.w/2-2,p.z-p.d/2-6,p.x+p.w/2+2,p.z+p.d/2+6])}
+function elevator(P,x,z){const y=H(x,z)-.4,c="#cfcac0",c2="#b8b2a6";for(let i=0;i<7;i++)for(const s of [-1,1])part(P,GC,i%2?c:c2,x+s*1.7,y+10,z-9+i*3,3.3,20,3.3);part(P,GB,c2,x,y+20.4,z,7.4,.8,22);part(P,GB,c,x,y+15,z-13.5,7,30,5);part(P,GB,shade(c,.8),x,y+30.3,z-13.5,7.4,.6,5.4);
+  for(let k=0;k<8;k++)part(P,GB,"#1c1a1a",x+3.52*(k%2?1:-1),y+18+((k*7)%11),z-14+(k%3),.08,1.1+k%2,1.2);part(P,GB,c2,x,y+9,z+12.5,5,18,3);for(let k=0;k<8;k++)part(P,GD,"#a8a296",x+(r0=>r0)(Math.sin(k*3.1)*6),y+.4,z+Math.cos(k*2.3)*12,1.4,1,1.4,k,k*2,0);AV.push([x-6,z-18,x+6,z+16])}
+function station(P,x,z){const y=H(x,z)-.4,c="#d6cdb9";part(P,GB,c,x,y+3,z,22,6,7);part(P,GB,shade(c,.85),x,y+6.2,z,22.4,.4,7.4);part(P,GB,c,x,y+5,z,6,10,7.6);part(P,GB,shade(c,.8),x,y+10.2,z,6.4,.5,8);part(P,GK4,"#6e7670",x,y+11.4,z,4.4,2,5.4,0,Math.PI/4,0);
+  for(let k=0;k<7;k++)for(const s of [-1,1])part(P,GB,"#2a2a2e",x-9+k*3,y+3,z+s*3.53,1.2,2.4,.06);part(P,GB,"#9a948a",x-14,y+.5,z,4,1,24);for(const s of [-1,1])part(P,GB,"#7a7268",x-14,y+3,z+s*8,4.4,.3,6);AV.push([x-17,z-13,x+12,z+5])}
+function pavlov(P,x,z){const y=H(x,z)-.4,c="#c4a888",cc=shade(c,.75);part(P,GB,c,x,y+3.6,z,16,7.2,5);part(P,GB,c,x-6,y+3.6,z+5,4,7.2,7);
+  for(let f=0;f<4;f++)for(let k=0;k<9;k++){part(P,GB,"#1c1a1a",x-7+k*1.75,y+1.1+f*1.7,z-2.53,.8,.9,.06);part(P,GB,"#1c1a1a",x-7+k*1.75,y+1.1+f*1.7,z+2.53,.8,.9,.06)}
+  for(let k=0;k<6;k++)part(P,GD,cc,x-7+k*2.8,y+7.2,z,1.6,.9,4,k,k,0);for(let k=0;k<14;k++)part(P,GB,"#8a7a5a",x-8+k*1.2,y+.35,z-3.6,1.1,.7,.6);part(P,GB,"#3a3430",x+5,y+5.5,z-2.56,2.2,2,.08);AV.push([x-9,z-4,x+9,z+9])}
+function univermag(P,x,z){const y=H(x,z)-.4,c="#bfae96";part(P,GB,c,x,y+3.8,z,18,7.6,12);for(let k=0;k<9;k++){part(P,GB,shade(c,1.1),x-8+k*2,y+3.6,z-6.15,.5,7,.3);for(let f=0;f<3;f++)part(P,GB,"#1c1a1a",x-7+k*2,y+1.4+f*2.3,z-6.05,1.2,1.4,.06)}part(P,GB,shade(c,.8),x,y+7.8,z,18.4,.4,12.4);for(let k=0;k<5;k++)part(P,GD,shade(c,.7),x-6+k*3,y+8.2,z+(k%2?2:-3),1.8,1,1.8,k,k,0);AV.push([x-10,z-7,x+10,z+7])}
+function oiltanks(P,p){for(const [x,z] of p.pts){const y=H(x,z)-.2;part(P,GC,"#b6b2a8",x,y+1.6,z,5,3.2,5);part(P,GC,"#8a8880",x,y+3.3,z,5.2,.2,5.2)}}
+function rails(P,p){alongWall(p.pts,2,(x,z,tx,tz,L)=>{const ry=Math.atan2(tx,tz),y=H(x,z);part(P,GB,"#6e665c",x,y+.06,z,2.4,.14,L+.05,0,ry,0);for(const s of [-.5,.5])part(P,GB,"#3a3634",x+s*Math.cos(ry),y+.2,z-s*Math.sin(ry),.12,.12,L+.05,0,ry,0);part(P,GB,"#4a3a2a",x,y+.15,z,1.8,.06,.3,0,ry,0)})}
+function watertowers(P,p){for(const [x,z] of p.pts){const y=H(x,z);for(const [dx,dz] of [[-1,-1],[1,-1],[-1,1],[1,1]])part(P,GB,"#4a4a4c",x+dx*1.1,y+3,z+dz*1.1,.25,6,.25);part(P,GC,"#7a7a74",x,y+7.2,z,3.6,2.6,3.6);part(P,GK,"#5e5e5a",x,y+8.9,z,3.8,.9,3.8)}}
+function tankParts(P,col,body,x,y,z,ry){const c=LC(col),B2=body,W=(lx,lz)=>[x+lx*Math.cos(ry)+lz*Math.sin(ry),z-lx*Math.sin(ry)+lz*Math.cos(ry)];
+  part(P,GB,B2,x,y+.48,z,1.5,.42,2.3,0,ry,0);for(const s of [-1,1]){const [a,b2]=W(s*.8,0);part(P,GB,"#2a2a28",a,y+.28,b2,.36,.5,2.45,0,ry,0)}
+  const [tx,tz]=W(0,.15);part(P,GB,shade(B2,1.08),tx,y+.86,tz,.98,.36,1.05,0,ry,0);part(P,GB,c,tx,y+.86,tz,1.0,.08,1.07,0,ry,0);const [bx,bz]=W(0,-.85);part(P,GC,"#3a3c3a",bx,y+.88,bz,.11,1.5,.11,Math.PI/2,ry,0)}
+function tankGeo(col,body){const P=[];tankParts(P,col,body,0,0,0,0);return merge(P)}
+function planeParts(P,col,x,y,z,ry,big){const c="#6c7276",s=big?1.3:1,W=(lx,lz)=>[x+(lx*Math.cos(ry)+lz*Math.sin(ry))*s,z+(-lx*Math.sin(ry)+lz*Math.cos(ry))*s];
+  part(P,GC,c,x,y,z,.7*s,4.6*s,.7*s,Math.PI/2,ry,0);let [a,b2]=W(0,-2.5);part(P,GK,shade(c,.8),a,y,b2,.7*s,.6*s,.7*s,-Math.PI/2,ry,0);
+  [a,b2]=W(0,-.4);part(P,GB,c,a,y-.05,b2,7.4*s,.12*s,1.3*s,0,ry,0);part(P,GB,LC(col),a,y+.02,b2,.8*s,.14*s,1.32*s,0,ry,0);
+  [a,b2]=W(0,2.1);part(P,GB,c,a,y+.1,b2,2.6*s,.1*s,.8*s,0,ry,0);part(P,GB,c,a,y+.55,b2,.1*s,.9*s,.8*s,0,ry,0);
+  for(const sx of [-1.5,1.5]){[a,b2]=W(sx,-.9);part(P,GC,"#4a4e52",a,y-.05,b2,.45*s,1.3*s,.45*s,Math.PI/2,ry,0)}
+  [a,b2]=W(0,.8);part(P,GB,LC(col),a,y,b2,.74*s,.74*s,.3*s,0,ry,0)}
+function planeGeo(col){const P=[];planeParts(P,col,0,0,0,0,true);return merge(P)}
+function boatGeo(col){const P=[];part(P,GB,"#4c5054",0,.25,0,1.6,.6,4.4);part(P,GK4,"#4c5054",0,.25,-2.7,1.1,1.2,.9,-Math.PI/2,Math.PI/4,0);part(P,GB,"#6a6e70",0,.85,.8,1.1,.7,1.5);part(P,GB,LC(col),0,1.25,.8,1.12,.12,1.52);part(P,GC,"#2e3032",0,.8,-1.2,.1,1.2,.1,Math.PI/2,0,0);return merge(P)}
+function modGeo(col){const P=[],c=LC(col);part(P,GB,"#3d3a30",0,.08,0,1.26,.16,1.26);part(P,GB,c.clone().multiplyScalar(.55).lerp(LC("#5a5a46"),.5),0,.44,0,1.0,.56,.84);part(P,GB,c,0,.76,0,1.02,.1,.86);
+  for(const k of [-.3,0,.3]){part(P,GS,"#4a4e3a",k,.88,-.12,.26,.18,.26);part(P,GB,"#2a2622",k+.08,.95,.18,.05,.05,.8,-.9,0,0)}return merge(P)}
+function fieldguns(P,p){for(const [x,z,kind,ry0] of p.pts){const y=H(x,z),ry=ry0||Math.PI/2;
+  if(kind==="k"){part(P,GB,"#4a5534",x,y+.9,z,1.8,1.2,4.4,0,ry,0);part(P,GB,"#3e4a2c",x+Math.sin(ry)*-1.4,y+1.7,z+Math.cos(ry)*-1.4,1.6,1,1.4,0,ry,0);for(let k=0;k<4;k++)part(P,GB,"#2e3226",x+Math.sin(ry)*.8+Math.cos(ry)*(k-1.5)*.35,y+2.2,z+Math.cos(ry)*.8-Math.sin(ry)*(k-1.5)*.35,.12,.12,3,-.6,ry,0);for(const s of [-1,1])for(const t of [-1.2,1.2])part(P,GC,"#222",x+Math.cos(ry)*s*.95+Math.sin(ry)*t,y+.45,z-Math.sin(ry)*s*.95+Math.cos(ry)*t,.9,.3,.9,0,ry,Math.PI/2);continue}
+  part(P,GB,"#4a5534",x,y+.9,z,1.4,1.1,.12,0,ry,0);part(P,GC,"#3a3c3a",x+Math.sin(ry)*-1.3,y+1.3,z+Math.cos(ry)*-1.3,.18,3,.18,Math.PI/2-.3,ry,0);for(const s of [-1,1])part(P,GC,"#2a2a28",x+Math.cos(ry)*s*.7,y+.5,z-Math.sin(ry)*s*.7,1,.15,1,0,ry,Math.PI/2);part(P,GB,"#4a5534",x+Math.sin(ry)*1.2,y+.3,z+Math.cos(ry)*1.2,.2,.2,2.6,0,ry,0);
+  for(let k=0;k<6;k++){const a=k/6*6.283;part(P,GB,"#8a7a5a",x+Math.cos(a)*2.2,y+.35,z+Math.sin(a)*2.2,1.2,.7,.6,0,-a,0)}}}
+function airfield(P,p){const y=H(p.x,p.z);part(P,GB,"#b9b2a2",p.x,y+.04,p.z,6,.1,60,0,p.ry||0,0);for(let k=0;k<(p.n||4);k++){const z=p.z-18+k*9,x=p.x+7;planeParts(P,"#5d6168",x,H(x,z)+.8,z,Math.PI/2,false)}for(let k=0;k<3;k++)part(P,GB,"#7a7468",p.x-9,y+1,p.z-12+k*10,5,2,4);AV.push([p.x-12,p.z-32,p.x+12,p.z+32])}
+function rubble(P,p){const r=rng(p.seed||3);for(let k=0;k<(p.n||60);k++){const x=p.x+(r()-.5)*p.w,z=p.z+(r()-.5)*p.d;if(r()<.4){part(P,GC,"#3b342c",x,H(x,z)+.03,z,1.6+r()*2,.06,1.6+r()*2);continue}part(P,GD,["#8a7d6c","#6e6458","#9a8c7a"][k%3],x,H(x,z)+.2,z,.8+r()*1.4,.5+r()*.6,.8+r()*1.4,r()*3,r()*3,0)}}
+function steelwreck(P,p){const r=rng(p.seed||5);for(const [x,z,ry] of p.pts){tankParts(P,"#2a2a28",["#3b3a36","#46423c"][(r()*2)|0],x,H(x,z)-.1,z,ry||r()*6)}}
+/* snow */
+const SNOW={value:0};const ICEC=LC("#cfd9df");
+function snowify(m){m.onBeforeCompile=sh=>{sh.uniforms.uSnow=SNOW;sh.vertexShader=sh.vertexShader.replace("#include <common>","#include <common>\nvarying float vNy;").replace("#include <beginnormal_vertex>","#include <beginnormal_vertex>\nvNy=objectNormal.y;");sh.fragmentShader=sh.fragmentShader.replace("#include <common>","#include <common>\nvarying float vNy;uniform float uSnow;").replace("#include <color_fragment>","#include <color_fragment>\n{float sn=uSnow*smoothstep(.3,.8,vNy);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.78,.82,.88),sn);}")};m.customProgramCacheKey=()=>"snow"}
+
 function mkProp(p,r,canals){
   const P=[];let obj=null;
   if(p.k==="city"||p.k==="village"){const cols=p.k==="city"?["#d9c3a0","#cdb38a","#e3d1ae","#c7a77e"]:["#cfc1a4","#bfae8f","#d9cdb3"];let made=0;for(let t=0;t<p.n*5&&made<p.n;t++){const a=r()*6.283,d=Math.sqrt(r())*p.r,x=p.x+Math.cos(a)*d,z=p.z+Math.sin(a)*d;if(blocked(x,z,1.7))continue;house(P,x,z,r,cols);made++}}
@@ -1674,6 +1885,19 @@ function mkProp(p,r,canals){
   if(p.k==="grove"){for(let i=0;i<p.rows;i++)for(let j=0;j<p.cols;j++){const x=p.x+(j-(p.cols-1)/2)*p.sp+(r()-.5),z=p.z+(i-(p.rows-1)/2)*p.sp+(r()-.5);VPOS.tree.push([x,z])}AV.push([p.x-p.cols*p.sp/2-2,p.z-p.rows*p.sp/2-2,p.x+p.cols*p.sp/2+2,p.z+p.rows*p.sp/2+2])}
   if(p.k==="town")town(P,p,r);
   if(p.k==="landwalls")landwalls(P,p,r);
+  if(p.k==="sblocks")sblocks(P,p);
+  if(p.k==="factory")factory(P,p);
+  if(p.k==="elevator")elevator(P,p.x,p.z);
+  if(p.k==="station")station(P,p.x,p.z);
+  if(p.k==="pavlov")pavlov(P,p.x,p.z);
+  if(p.k==="univermag")univermag(P,p.x,p.z);
+  if(p.k==="oiltanks")oiltanks(P,p);
+  if(p.k==="rails")rails(P,p);
+  if(p.k==="watertowers")watertowers(P,p);
+  if(p.k==="fieldguns")fieldguns(P,p);
+  if(p.k==="airfield")airfield(P,p);
+  if(p.k==="rubble")rubble(P,p);
+  if(p.k==="steelwreck")steelwreck(P,p);
   if(p.k==="rumeli")rumeliHisari(P,p.x,p.z,r);
   if(p.k==="siegetower")siegeTower(P,p.x,p.z,r);
   if(p.k==="mines")mines(P,p,r);
@@ -1748,7 +1972,7 @@ function buildTrench(b,r){
   trenchMesh.userData={from:0,to:99,k:"tm"};trenchDeco.userData={from:0,to:99,k:"td"};propG.add(trenchMesh,trenchDeco);
 }
 let propG=new THREE.Group();scene.add(propG);
-const PRI={clear:-1,rumeli:-.6,palace:-.4,landwalls:-.5,seawall:-.5,hagia:0,hippodrome:0,galata:0,church:0,mill:0,ford:0,grass:9,fortress:0,tombs:0,pavilions:2,mosque:0,fort:0,hawd:0,fields:1,grove:1,towers:2,town:2.5,city:3,village:3,wells:3,hut:3,camp:3,palms:4,trees:4,acacias:5};
+const PRI={clear:-1,elevator:-.45,station:-.45,pavlov:-.45,univermag:-.45,airfield:-.45,watertowers:-.45,factory:-.35,sblocks:.5,rails:.6,rumeli:-.6,palace:-.4,landwalls:-.5,seawall:-.5,hagia:0,hippodrome:0,galata:0,church:0,mill:0,ford:0,grass:9,fortress:0,tombs:0,pavilions:2,mosque:0,fort:0,hawd:0,fields:1,grove:1,towers:2,town:2.5,city:3,village:3,wells:3,hut:3,camp:3,palms:4,trees:4,acacias:5};
 function buildProps(b){
   scene.remove(propG);disposeAll(propG);propG=new THREE.Group();const r=rng(b.seed*97);AV=[];CLR=[];VPOS={palm:[],acacia:[],tree:[],oak:[],grass:[]};CB=b;
   const canals=[],P=[];
@@ -1804,10 +2028,11 @@ function mkLabel(text,cls,col){const e=document.createElement("div");e.className
 const V=new THREE.Vector3();let W=1,HH=1;
 function placeLabel(e,x,y,z,op,off){V.set(x,y,z).project(camera);if(V.z>1||op<.03||!showLabels||Math.abs(V.x)>1.2||Math.abs(V.y)>1.2){e.style.opacity=0;e.style.visibility="hidden";return}e.style.visibility="visible";e.style.opacity=op;e.style.transform=`translate(${((V.x*.5+.5)*W).toFixed(1)}px,${((-V.y*.5+.5)*HH-(off||0)).toFixed(1)}px) translate(-50%,-100%)`}
 
+const AIRH=26;
 function buildGroups(b){
   for(const g of G){scene.remove(g.mesh);g.mesh.geometry.dispose();g.mesh.material.dispose();g.lab.remove();for(const f of g.flags){scene.remove(f);disposeAll(f)}if(g.ban){scene.remove(g.ban);disposeAll(g.ban);g.bl.remove()}}
   G=b.groups.map(d=>{
-    const mesh=new THREE.InstancedMesh(d.ship?shipGeo(COL[d.col]):d.cav?cavGeo(COL[d.col]):infGeo(COL[d.col]),new THREE.MeshStandardMaterial({vertexColors:true,roughness:.75}),d.n);
+    const mesh=new THREE.InstancedMesh(d.ship?shipGeo(COL[d.col]):d.boat?boatGeo(COL[d.col]):d.air?planeGeo(COL[d.col]):d.tank?tankGeo(COL[d.col],d.col==="su"?"#4d5a36":"#5a5f66"):d.mod?modGeo(COL[d.col]):d.cav?cavGeo(COL[d.col]):infGeo(COL[d.col]),new THREE.MeshStandardMaterial({vertexColors:true,roughness:.75}),d.n);
     mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);mesh.castShadow=true;mesh.receiveShadow=true;mesh.frustumCulled=false;scene.add(mesh);
     const r=rng(d.n*31+d.name.length),jx=new Float32Array(d.n),jz=new Float32Array(d.n),jr=new Float32Array(d.n);for(let i=0;i<d.n;i++){jx[i]=r()-.5;jz[i]=r()-.5;jr[i]=(r()-.5)*.25}
     const nf=d.fl??Math.max(1,Math.min(5,Math.round(d.n/60))),flags=[];for(let k=0;k<nf;k++){const f=mkFlag(COL[d.col]);scene.add(f);flags.push(f)}
@@ -1886,11 +2111,11 @@ function stepDust(dt){for(let i=0;i<DN;i++){if(dL[i]>0){dL[i]-=dt;const t=1-dL[i
 const WN=1500,wPos=new Float32Array(WN*6),wGeo=new THREE.BufferGeometry();wGeo.setAttribute("position",new THREE.BufferAttribute(wPos,3));
 const wMat=new THREE.LineBasicMaterial({color:0xaec4dc,transparent:true,opacity:0,depthWrite:false});const wLines=new THREE.LineSegments(wGeo,wMat);wLines.frustumCulled=false;wLines.visible=false;scene.add(wLines);
 let fxMode=null,fxC=[0,0];
-function seedW(i,init){const r=Math.random,j=i*6;let x,y,z;if(fxMode==="rain"){x=-90+r()*180;y=init?r()*70:70;z=-90+r()*150;wPos[j]=x;wPos[j+1]=y;wPos[j+2]=z;wPos[j+3]=x+.15;wPos[j+4]=y-1.8;wPos[j+5]=z}else{x=init?-130+r()*260:-130;y=1+r()*18;z=-125+r()*140;wPos[j]=x;wPos[j+1]=y;wPos[j+2]=z;wPos[j+3]=x+4;wPos[j+4]=y;wPos[j+5]=z-.8}}
-function setFx(m,c){fxMode=m||null;fxC=c||[0,0];wLines.visible=fxOn&&(fxMode==="rain"||fxMode==="wind");wMat.opacity=0;if(wLines.visible){for(let i=0;i<WN;i++)seedW(i,true);wMat.color.set(fxMode==="rain"?0xaec4dc:0xe6d8bb);wGeo.attributes.position.needsUpdate=true}}
+function seedW(i,init){const r=Math.random,j=i*6;let x,y,z;if(fxMode==="snow"){const t=controls.target;x=t.x-90+r()*180;y=init?r()*55:55;z=t.z-90+r()*180;wPos[j]=x;wPos[j+1]=y;wPos[j+2]=z;wPos[j+3]=x+.12;wPos[j+4]=y-.35;wPos[j+5]=z;return}if(fxMode==="rain"){x=-90+r()*180;y=init?r()*70:70;z=-90+r()*150;wPos[j]=x;wPos[j+1]=y;wPos[j+2]=z;wPos[j+3]=x+.15;wPos[j+4]=y-1.8;wPos[j+5]=z}else{x=init?-130+r()*260:-130;y=1+r()*18;z=-125+r()*140;wPos[j]=x;wPos[j+1]=y;wPos[j+2]=z;wPos[j+3]=x+4;wPos[j+4]=y;wPos[j+5]=z-.8}}
+function setFx(m,c){fxMode=m||null;fxC=c||[0,0];wLines.visible=fxOn&&(fxMode==="rain"||fxMode==="wind"||fxMode==="snow");wMat.opacity=0;if(wLines.visible){for(let i=0;i<WN;i++)seedW(i,true);wMat.color.set(fxMode==="snow"?0xf4f7fb:fxMode==="rain"?0xaec4dc:0xe6d8bb);wGeo.attributes.position.needsUpdate=true}}
 function stepFx(dt){
   if(!fxOn||!fxMode)return;
-  if(wLines.visible){wMat.opacity=Math.min(fxMode==="rain"?.55:.4,wMat.opacity+dt*.5);for(let i=0;i<WN;i++){const j=i*6;if(fxMode==="rain"){wPos[j+1]-=60*dt;wPos[j+4]-=60*dt;if(wPos[j+4]<-2)seedW(i)}else{const s=(55+(i%7)*6)*dt;wPos[j]+=s;wPos[j+3]+=s;if(wPos[j]>130)seedW(i)}}wGeo.attributes.position.needsUpdate=true}
+  if(wLines.visible){wMat.opacity=Math.min(fxMode==="snow"?.85:fxMode==="rain"?.55:.4,wMat.opacity+dt*.5);for(let i=0;i<WN;i++){const j=i*6;if(fxMode==="snow"){const dx=(Math.sin(time*.7+i)*1.2+2)*dt,dy=6*dt;wPos[j]+=dx;wPos[j+3]+=dx;wPos[j+1]-=dy;wPos[j+4]-=dy;if(wPos[j+4]<-2)seedW(i);continue}if(fxMode==="rain"){wPos[j+1]-=60*dt;wPos[j+4]-=60*dt;if(wPos[j+4]<-2)seedW(i)}else{const s=(55+(i%7)*6)*dt;wPos[j]+=s;wPos[j+3]+=s;if(wPos[j]>130)seedW(i)}}wGeo.attributes.position.needsUpdate=true}
   if(fxMode==="wind"&&Math.random()<.9){for(let k=0;k<3;k++){const x=-120+Math.random()*80,z=-110+Math.random()*90;puff(x,H(x,z)+1,z,4+Math.random()*4,30+Math.random()*15,1,-4,2.6)}}
   if(fxMode==="dust"){for(let k=0;k<2;k++){const x=fxC[0]+(Math.random()-.5)*16,z=fxC[1]+(Math.random()-.5)*8;puff(x,H(x,z)+.6,z,4+Math.random()*4,(Math.random()-.5)*2,1.4,(Math.random()-.5)*2,3.2)}}
 }
@@ -1922,7 +2147,7 @@ const TCN=2048,tacC=document.createElement("canvas");tacC.width=tacC.height=TCN;
 const tacTex=new THREE.CanvasTexture(tacC);tacTex.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
 const tacMat=new THREE.MeshBasicMaterial({map:tacTex,transparent:true,opacity:0,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4,toneMapped:false});tacMat.userData.keep=true;
 let tacMesh=null;
-const TC2={m:"#1f9a6a",q:"#d23b2a",q2:"#8e2a1c",g:"#e8892a",b:"#6a5acd",x:"#5f5a52",ar:"#22c07f",k:"#f2b632"};
+const TC2={m:"#1f9a6a",q:"#d23b2a",q2:"#8e2a1c",g:"#e8892a",b:"#6a5acd",x:"#5f5a52",ar:"#22c07f",k:"#f2b632",su:"#e0332a",de:"#4a6a8e",ro:"#c9a23a"};
 const TX=x=>(x+SZ/2)/SZ*TCN,TZ=z=>(z+SZ/2)/SZ*TCN,TS=TCN/SZ;
 const hexA=(h,a)=>{const n=parseInt(h.slice(1),16);return `rgba(${n>>16},${n>>8&255},${n&255},${a})`};
 function tpath(pts){tq.beginPath();pts.forEach(([x,z],i)=>i?tq.lineTo(TX(x),TZ(z)):tq.moveTo(TX(x),TZ(z)))}
@@ -1984,6 +2209,7 @@ setPhase=(i,snap)=>{
     g.lab.textContent=st.l||g.d.name;if(g.bl)g.bl.textContent=st.bl||"";
   }
   if(TB&&ph===0&&!snap)growT=0;
+  snT=P.snow||0;snF=snap?snT:SNOW.value;
   const tt=mk(TOD[P.tod]||TOD.day);if(snap){todF=tt;todT=tt}else{todF=mk(TOD.day);for(const key of ["top","hor","sunC","hs","hg"])todF[key].copy(todC[key]);todF.d.copy(todC.d);for(const key of ["si","hi","st","ex"])todF[key]=todC[key];todT=tt}
   buildArrows(P.ar||[]);setFx(P.fx,P.fxc);
   if((autoCam&&!followG)||snap)aimCam(P.cam||b.cam,snap);
@@ -1991,6 +2217,7 @@ setPhase=(i,snap)=>{
 };
 loadBattle=i=>{
   cur=i;const b=B[i];
+  {const lg=b.lg||[["Muslim area of control","m"],["Opponents","q"]],sp=$("tlegend").querySelectorAll("span");lg.forEach((L,j)=>{sp[j].innerHTML=`<i style="background:${TC2[L[1]]}"></i>${L[0]}`})}
   stopFollow();buildTerrain(b);buildProps(b);buildGroups(b);
   if(tacMesh)scene.remove(tacMesh);tacMesh=new THREE.Mesh(terrain.geometry,tacMat);tacMesh.renderOrder=1;scene.add(tacMesh);buildMiniBase(b);
   placeLabs.forEach(p=>p.e.remove());
@@ -2011,21 +2238,21 @@ function frame(now){
   else if(playing){hold+=dt*spd;if(hold>HOLD){if(ph<B[cur].ph.length-1)setPhase(ph+1);else{playing=false;updPlay()}}}
   prog.style.width=(playing&&tr>=1?Math.min(1,hold/HOLD)*100:0)+"%";
   growT=Math.min(1,growT+dt/(RM?.01:3.4));
-  const k=ease(tr);applyTod(k);
+  const k=ease(tr);applyTod(k);SNOW.value=snF+(snT-snF)*k;
   for(const g of G){
     const n=g.d.n,fight=g.st&&g.st.f,amp=fight?.3*Math.min(1,k*1.4):0,da=((g.ta-g.fa+Math.PI*3)%(Math.PI*2))-Math.PI,moving=tr<1&&g.mv>3,bob=moving?.12:0;g.ca=g.fa+da*k;
     for(let i=0;i<n;i++){
       const x=g.fx[i]+(g.tx[i]-g.fx[i])*k,z=g.fz[i]+(g.tz[i]-g.fz[i])*k,s=g.fs[i]+(g.ts[i]-g.fs[i])*k;g.cx[i]=x;g.cz[i]=z;g.cs[i]=s;
       const jx=x+Math.sin(time*4+i*2.1)*amp,jz=z+Math.cos(time*3.3+i*1.3)*amp;
-      dmy.position.set(jx,(g.d.ship?Math.max(H(jx,jz),wlAt(jx,jz)-.3):H(jx,jz)-.04)+(g.d.ship?Math.sin(time*1.5+i)*.08:Math.abs(Math.sin(time*9+i))*bob),jz);dmy.rotation.set(0,g.ca+g.jr[i]*(g.st.lo?2:1),0);dmy.scale.setScalar(Math.max(s,.0001));dmy.updateMatrix();g.mesh.setMatrixAt(i,dmy.matrix);
+      const wat=g.d.ship||g.d.boat;dmy.position.set(jx,g.d.air?Math.max(H(jx,jz),0)+AIRH+Math.sin(time*.9+i*1.7)*.6:(wat?Math.max(H(jx,jz),wlAt(jx,jz)-.3):H(jx,jz)-.04)+(wat?Math.sin(time*1.5+i)*.08:Math.abs(Math.sin(time*9+i))*bob),jz);dmy.rotation.set(0,g.ca+g.jr[i]*(g.st.lo?2:1),0);dmy.scale.setScalar(Math.max(s,.0001));dmy.updateMatrix();g.mesh.setMatrixAt(i,dmy.matrix);
     }
     g.mesh.instanceMatrix.needsUpdate=true;
     for(const key in g.cC)g.cC[key]=g.fC[key]+(g.tC[key]-g.fC[key])*k;
     g.co=g.fo+(g.to-g.fo)*k;g.cv=g.fv+(g.tv-g.fv)*k;
-    if(fxOn&&(moving||fight)&&g.cv>.5){const rate=moving?Math.min(5,1+n/60):Math.min(3,.5+n/120);for(let e=0;e<rate;e++){if(Math.random()>.6)continue;const idx=(Math.random()*n)|0;if(g.cs[idx]<.5)continue;const x=g.cx[idx],z=g.cz[idx];puff(x+(Math.random()-.5),H(x,z)+.4,z+(Math.random()-.5),moving?2.2:2.8,(Math.random()-.5)*1.5,.9+Math.random(),(Math.random()-.5)*1.5,moving?1.8:2.4)}}
+    if(fxOn&&(moving||fight)&&g.cv>.5&&!g.d.air&&!g.d.boat){const rate=moving?Math.min(5,1+n/60):Math.min(3,.5+n/120);for(let e=0;e<rate;e++){if(Math.random()>.6)continue;const idx=(Math.random()*n)|0;if(g.cs[idx]<.5)continue;const x=g.cx[idx],z=g.cz[idx];puff(x+(Math.random()-.5),H(x,z)+.4,z+(Math.random()-.5),moving?2.2:2.8,(Math.random()-.5)*1.5,.9+Math.random(),(Math.random()-.5)*1.5,moving?1.8:2.4)}}
     const sa=Math.sin(g.ca),ca2=Math.cos(g.ca),nf=g.flags.length;
     g.flags.forEach((f,j)=>{const ox=(nf===1?0:(j/(nf-1)-.5))*g.cC.w*.8,oz=g.cC.fo+.6,x=g.cC.x+ox*ca2+oz*sa,z=g.cC.z-ox*sa+oz*ca2;f.position.set(x,H(x,z),z);f.scale.setScalar(Math.max(.001,g.cv));f.visible=g.cv>.02;waveFlag(f,time)});
-    placeLabel(g.lab,g.cC.x,H(g.cC.x,g.cC.z)+4.6,g.cC.z,g.co);
+    placeLabel(g.lab,g.cC.x,H(g.cC.x,g.cC.z)+(g.d.air?AIRH+4:4.6),g.cC.z,g.co);
     if(g.ban){g.ban.visible=g.cv>.02;g.ban.position.set(g.cC.bx,H(g.cC.bx,g.cC.bz),g.cC.bz);waveFlag(g.ban,time);placeLabel(g.bl,g.cC.bx,H(g.cC.bx,g.cC.bz)+8.6,g.cC.bz,g.cv>.5&&g.bl.textContent?1:0)}
   }
   for(const p of propG.children){
@@ -2034,7 +2261,7 @@ function frame(now){
     if(u.pulse){p.scale.setScalar(1+Math.sin(time*3)*.06);p.material.opacity=.6+Math.sin(time*3)*.3}
   }
   if(TB){const f=ph===0?growT:1;setTrench(f);if(trenchDeco)trenchDeco.visible=f>=.999}
-  WATER.color.copy(WATERC).multiplyScalar(.4+.6*(1-todC.st));  WATER.normalMap.offset.y-=dt*.05;WATER.normalMap.offset.x=Math.sin(time*.3)*.02;
+  WATER.color.copy(WATERC).lerp(ICEC,SNOW.value*.55).multiplyScalar(.4+.6*(1-todC.st));  WATER.normalMap.offset.y-=dt*.05;WATER.normalMap.offset.x=Math.sin(time*.3)*.02;
   for(const m of arrowMats)m.opacity=.9*Math.min(1,k*1.3);
   for(const t of arrowTex)t.offset.x-=dt*.9;
   stepFx(dt);dU.col.value.set("#d9c6a2").lerp(todC.top,.35*todC.st);stepDust(dt);stepFX2(dt);stepFlash();
