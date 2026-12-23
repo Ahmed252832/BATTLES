@@ -24,6 +24,7 @@ Positions and movements are simplified reconstructions from the traditional sira
 
 - **Battle of the Somme (1916)**: twelve steps from the week-long bombardment and the mines of 1 July, through the woods, Pozières and the first tanks, to the mud and snow of November.
 - **Battle of Stalingrad (1942–43)**: twelve steps from Operation Blue to the German surrender, with the ruined city, the factories, Mamayev Kurgan, the Volga crossings, Operation Uranus and the winter pocket.
+- **The 1948 Arab–Israeli War**: twelve steps from the UN partition plan to the 1949 armistice lines, including the Palestinian refugee exodus (the Nakba).
 - **Battle of Kursk (1943)**: eleven steps from the salient and its defence belts through Ponyri, Prokhorovka and the Soviet counter-offensives to the liberation of Kharkov.
 
 ## Liberation War 1971
