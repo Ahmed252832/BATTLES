@@ -39,9 +39,13 @@ Positions and movements are simplified reconstructions from the traditional sira
 
 Each battle opens with a short card: who, where, why and what to watch for. Press **Start the story** and short, plain sentences appear one at a time while the armies move. The camera goes to whatever the sentence is about, names are coloured by side, hard words are explained, and the story can be read aloud. More detail for each step is under "More about this step".
 
-## Visual upgrade (Dec 2026)
-- Cinematic post-processing: bloom on fires, flashes and tracers; filmic (ACES) colour grade; vibrance, warm highlights, cool shadows, vignette.
-- New sky with a glowing sun and drifting procedural clouds; cloud cover changes with time of day and weather.
-- Richer water and more vivid day, dawn and dusk palettes.
-- Team-coloured glow on the ground under each army, so sides read at a glance.
-- Home page cards now show real 3D snapshots of each battle (in `thumbs/`), with a hover zoom; loading screens show the battle behind a dark veil.
+## Arab–Israeli wars section
+A new section groups six wars between Israel and its Arab neighbours, each mapped from real latitude and longitude and told step by step:
+- **1948 Arab–Israeli War** (War of Independence / Nakba)
+- **1956 Suez Crisis** (Tripartite Aggression / Sinai Campaign): nationalisation, the secret Sèvres plan, Mitla Pass, Abu Ageila, Gaza, Sharm el-Sheikh, the Port Said landings, the ceasefire and withdrawal.
+- **1967 Six-Day War** (Naksa): the May crisis, Operation Focus, Sinai, Jerusalem and the West Bank, the canal, the Golan, Resolution 242.
+- **1973 Yom Kippur / October War**: the Bar-Lev Line, the canal crossing, the Golan and the Valley of Tears, the 14 October tank battle, the Deversoir crossing and the Chinese Farm, the encircled Third Army, the road to peace.
+- **1982 Lebanon War**: the invasion on three axes, Beaufort, Tyre and Sidon, the Bekaa air battle, Sultan Yacoub, the siege of Beirut, the PLO's departure, Sabra and Shatila, and the aftermath.
+- **2006 Lebanon War** (Second Lebanon War / July War): the border raid, the bombing of Lebanon, the rockets on Israel, Maroun al-Ras, Bint Jbeil, Qana, Wadi Saluki and Resolution 1701.
+
+Each war gives the names both sides use, disputed figures as ranges, and civilian losses on every side.
